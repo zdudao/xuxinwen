@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>老许聊实体 · 2026年11月月度深读</title>
+<meta name="description" content="2026年11月实体商业月度深读：三条主线、十大话题、信号合流与下月预判。">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../donate.css">
+<style>
+  /* ── 特稿版 · 杂志长读（与日报同一视觉语言：纸面 + 印章红 + 衬线） ── */
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  :root{--bg:#FBF7F0;--ink:#201B16;--muted:#776B5E;--faint:#A99C8B;
+    --hair:rgba(32,27,22,.15);--accent:#A8321F;--wash:rgba(168,50,31,.06);--card:#FFFFFF;--w:720px;
+    --serif:'Noto Serif SC','Songti SC',serif;--sans:'Inter','Noto Sans SC',-apple-system,'Microsoft YaHei',sans-serif}
+  body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:2.0;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  a{color:inherit;text-decoration:none}
+  img,svg,video{max-width:100%;height:auto}
+  ::selection{background:var(--accent);color:#fff}
+  .container{max-width:var(--w);margin:0 auto;padding:0 30px 110px}
+  .rule{height:1px;background:var(--hair)}
+  .masthead{padding:72px 0 30px;text-align:center}
+  .kicker{font-size:11px;letter-spacing:.42em;color:var(--muted);text-transform:uppercase;padding:16px 0 12px;font-weight:500}
+  .wordmark{font-family:var(--serif);font-weight:900;font-size:clamp(34px,6.6vw,52px);letter-spacing:.03em;line-height:1.06}
+  .wordmark .dot{color:var(--accent)}
+  .edition{font-size:12.5px;letter-spacing:.15em;color:var(--faint);padding:14px 0 16px;font-variant-numeric:tabular-nums}
+  .lead{position:relative;padding:34px 0 30px 30px;margin:6px 0;border-left:3px solid var(--accent)}
+  .lead-label{font-size:11px;letter-spacing:.32em;color:var(--accent);font-weight:600;margin-bottom:14px;text-transform:uppercase}
+  .lead-title{font-family:var(--serif);font-weight:700;font-size:clamp(23px,4.6vw,32px);line-height:1.32;margin-bottom:14px}
+  .lead-body{font-size:16.5px;color:var(--muted);line-height:2.05;max-width:46em}
+  .lead-body::first-letter{font-family:var(--serif);float:left;font-size:62px;line-height:.84;padding:8px 12px 0 0;color:var(--accent);font-weight:900}
+  .nav-chips{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0 2px}
+  .chip{font-size:12px;letter-spacing:.05em;color:var(--muted);border:1px solid var(--hair);border-radius:999px;padding:5px 13px}
+  .chip b{color:var(--accent);font-weight:600;margin-right:7px;font-family:var(--serif)}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin:64px 0 22px}
+  .sec-head .en{font-size:10px;letter-spacing:.4em;color:var(--faint);text-transform:uppercase;font-weight:500}
+  .sec-head h2{font-family:var(--serif);font-size:25px;font-weight:700;letter-spacing:.02em}
+  .sec-head::after{content:"";flex:1;height:1px;background:var(--hair)}
+  .note{font-size:12.5px;color:var(--faint);border:1px dashed var(--hair);padding:12px 16px;margin-top:18px;border-radius:4px}
+  .trend{padding:34px 0;border-bottom:1px solid var(--hair)}
+  .trend:last-of-type{border-bottom:none}
+  .t-head{display:flex;align-items:flex-start;gap:16px;margin-bottom:14px}
+  .t-num{font-family:var(--serif);font-size:13px;color:var(--accent);letter-spacing:.14em;font-weight:700;flex-shrink:0;padding-top:6px}
+  .t-title{font-family:var(--serif);font-size:23px;font-weight:700;line-height:1.45}
+  .t-desc{font-size:15.5px;color:var(--muted);line-height:1.9;margin-bottom:12px}
+  .t-field{display:grid;grid-template-columns:74px 1fr;gap:16px;padding:9px 0 9px 2px;margin-top:4px}
+  .f-lbl{font-size:10.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;padding-top:5px;color:var(--muted)}
+  .t-field.judge .f-lbl{color:var(--accent)}
+  .f-body{font-size:14.5px;line-height:2.0;max-width:46em}
+  .t-field.judge .f-body{color:var(--muted)}
+  .t-field.act .f-body{border-left:2px solid var(--accent);padding-left:14px}
+  .topic{display:grid;grid-template-columns:34px 1fr;gap:14px;padding:17px 0;border-bottom:1px solid var(--hair)}
+  .topic:last-of-type{border-bottom:none}
+  .tp-num{font-family:var(--serif);font-size:14px;color:var(--faint);font-weight:700;padding-top:4px;font-variant-numeric:tabular-nums}
+  .tp-title{font-family:var(--serif);font-size:18px;font-weight:700;line-height:1.5;margin-bottom:7px}
+  .tp-judge{font-size:14.5px;color:var(--muted);line-height:1.9}
+  .tp-act{font-size:13px;color:var(--accent);line-height:1.75;margin-top:7px;padding-left:12px;border-left:2px solid var(--accent)}
+  .pull{font-family:var(--serif);font-size:23px;font-weight:700;line-height:1.6;padding:34px 0 34px 30px;border-left:3px solid var(--accent);margin:24px 0 10px;color:var(--ink)}
+  .chain{background:var(--card);border:1px solid var(--hair);border-left:3px solid var(--accent);border-radius:4px;padding:20px 22px;margin-bottom:14px;box-shadow:0 1px 3px rgba(32,27,22,.05)}
+  .chain h4{font-family:var(--serif);font-size:16px;font-weight:700;margin-bottom:9px}
+  .chain p{font-size:14px;color:var(--muted);line-height:1.9}
+  .fc-call{background:var(--wash);border-left:3px solid var(--accent);padding:20px 22px;font-size:16px;line-height:1.95;margin-bottom:16px}
+  .fc-watch{list-style:none}
+  .fc-watch li{position:relative;padding:12px 0 12px 22px;border-bottom:1px solid var(--hair);font-size:14px;line-height:1.8}
+  .fc-watch li::before{content:'▸';position:absolute;left:0;color:var(--accent)}
+  .ins{padding:22px 24px;margin-bottom:14px;background:var(--card);border:1px solid var(--hair);border-left:3px solid var(--accent);border-radius:4px;box-shadow:0 1px 3px rgba(32,27,22,.05)}
+  .ins .i-label{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:10px}
+  .ins .i-label .zh{margin-left:10px;letter-spacing:.12em;color:var(--muted);font-size:12px}
+  .ins p{font-size:14.5px;line-height:1.95}
+  .index{display:flex;flex-wrap:wrap;gap:6px 16px}
+  .ix{font-size:12.5px;color:var(--muted);display:inline-flex;gap:8px;padding:5px 0;max-width:340px}
+  .ix .ix-date{color:var(--accent);font-variant-numeric:tabular-nums;font-weight:600;flex-shrink:0}
+  .ix:hover{color:var(--ink)}
+  .footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--hair);text-align:center;font-size:12px;color:var(--faint);letter-spacing:.08em}
+  /* ── 自适应：同一页面按屏幕宽度自动重排（桌面 / 平板 / 手机） ── */
+  @media (max-width:900px){
+    .container{padding:0 26px 96px}
+    .masthead{padding:56px 0 26px}
+    .sec-head{margin:52px 0 20px}
+    .lead{padding:30px 0 26px 24px}
+    .lead-body{font-size:16px;line-height:1.95}
+    .t-field{grid-template-columns:68px 1fr;gap:14px}
+  }
+  @media (max-width:600px){
+    .container{padding:0 18px 72px}
+    body{line-height:1.85}
+    .masthead{padding:38px 0 22px}
+    .kicker{letter-spacing:.3em;padding:12px 0 10px}
+    .edition{letter-spacing:.1em}
+    .nav-chips{gap:7px;margin:18px 0 2px}
+    .chip{font-size:11.5px;padding:5px 11px}
+    .lead{padding:24px 0 22px 16px;margin:6px 0;border-left-width:2px}
+    .lead-label{letter-spacing:.24em;margin-bottom:10px}
+    .lead-title{font-size:clamp(20px,5.8vw,25px);line-height:1.34}
+    .lead-body{font-size:15.5px;line-height:1.85}
+    .lead-body::first-letter{font-size:46px;padding:6px 10px 0 0}
+    .sec-head{margin:42px 0 16px;gap:10px}
+    .sec-head .en{letter-spacing:.28em}
+    .sec-head h2{font-size:21px}
+    .trend{padding:26px 0}
+    .t-head{gap:12px;margin-bottom:11px}
+    .t-title{font-size:20px;line-height:1.42}
+    .t-desc{font-size:15px;line-height:1.8;margin-bottom:10px}
+    .t-field{grid-template-columns:1fr;gap:2px;padding:8px 0 8px 2px}
+    .f-lbl{letter-spacing:.18em;padding-top:0}
+    .f-body{font-size:14.5px;line-height:1.85}
+    .t-field.act .f-body{padding-left:12px}
+    .topic{grid-template-columns:26px 1fr;gap:10px;padding:15px 0}
+    .tp-title{font-size:17px;line-height:1.45}
+    .tp-judge{font-size:14px;line-height:1.8}
+    .tp-act{font-size:12.5px;line-height:1.7;padding-left:10px}
+    .pull{font-size:18px;line-height:1.55;padding:26px 0 26px 16px;margin:20px 0 8px;border-left-width:2px}
+    .chain{padding:16px;border-radius:3px}
+    .chain h4{font-size:15px}
+    .chain p{font-size:13.5px;line-height:1.8}
+    .fc-call{padding:16px;font-size:15px;line-height:1.85}
+    .fc-watch li{padding:10px 0 10px 18px;font-size:13.5px;line-height:1.75}
+    .ins{padding:17px;border-radius:3px}
+    .ins p{font-size:14px;line-height:1.8}
+    .ins .i-label{letter-spacing:.2em;margin-bottom:8px}
+    .index{gap:4px 12px}
+    .ix{max-width:100%;font-size:13px;padding:7px 0}
+    .footer{margin-top:46px;padding-top:22px}
+  }
+  @media (max-width:380px){
+    .container{padding:0 14px 60px}
+    .wordmark{letter-spacing:.02em}
+    .lead-body::first-letter{font-size:40px;padding:5px 8px 0 0}
+    .topic{grid-template-columns:22px 1fr;gap:8px}
+    .t-num,.tp-num{font-size:12px}
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="masthead">
+    <div class="rule"></div>
+    <div class="kicker">实体商业 · 月度深读</div>
+    <h1 class="wordmark">2026年11月<span class="dot">·</span>实体月读</h1>
+    <div class="edition">2026.11.01 — 11.30　·　共 30 期　·　老许聊实体</div>
+    <div class="rule"></div>
+  </header>
+  <section class="lead">
+    <div class="lead-label">卷首 · The Month in One Line</div>
+    <h2 class="lead-title">成本三杀：房租+社保+金税</h2>
+    <p class="lead-body">房租上涨（上海二手房创新高）、社保全额缴、金税四期叠加四川严查合规，实体店刚性成本全面上升。同时牛肉涨价27%、陈皮涨8倍推高食材成本，而终端消费价格难涨，利润被两头挤压。西贝质押、足力健创始人成老赖是现金流断裂的先兆。结论：粗放经营时代结束，现金流管理是生死线。</p>
+    <div class="nav-chips"><span class="chip"><b>01</b>低价内卷吞噬实体</span><span class="chip"><b>02</b>信任危机倒逼透明</span><span class="chip"><b>03</b>成本三杀逼近实体</span></div>
+  </section>
+  
+  <div class="sec-head"><span class="en">Mainlines</span><h2>本月三条主线</h2></div>
+<article class="trend">
+  <div class="t-head"><span class="t-num">01</span><h3 class="t-title">低价内卷吞噬实体</h3></div>
+  <p class="t-desc">零元面馆、10元快剪、低价咖啡、2元店消失等新闻频出，县城消费超一线，消费降级声音不断。</p>
+  <div class="t-field judge"><span class="f-lbl">判断</span><p class="f-body">表面是消费降级，本质是供给过剩与信息透明下的价格战。实体店被线上比价和同质化竞争夹击，没有特色的小店被零元模式挤垮，但消费者并非没钱，而是更追求性价比和情绪价值。</p></div>
+  <div class="t-field act"><span class="f-lbl">动作</span><p class="f-body">重新审视定价与价值主张，要么极致性价比，要么做高附加值体验，别在中间地带硬撑。</p></div>
+</article>
+<article class="trend">
+  <div class="t-head"><span class="t-num">02</span><h3 class="t-title">信任危机倒逼透明</h3></div>
+  <p class="t-desc">胖东来维权、假洋牌卖爆、天价小票被查、摆拍营销立案、仅退款薅羊毛被刑拘，门店信任危机频发。</p>
+  <div class="t-field judge"><span class="f-lbl">判断</span><p class="f-body">流量红利见顶后，消费者对套路免疫，监管也在收紧。实体店靠信息不对称赚钱的时代结束，透明定价、真实选品、合规经营成为生存底线。胖东来模式被热议，说明信任本身能溢价。</p></div>
+  <div class="t-field act"><span class="f-lbl">动作</span><p class="f-body">立即自查定价、宣传和售后，把“透明”做成卖点，建立可追溯的供应链故事。</p></div>
+</article>
+<article class="trend">
+  <div class="t-head"><span class="t-num">03</span><h3 class="t-title">成本三杀逼近实体</h3></div>
+  <p class="t-desc">社保全额缴、金税四期、房租涨，叠加牛肉涨价27%、陈皮涨8倍，四川严查实体合规，60天账期落地。</p>
+  <div class="t-field judge"><span class="f-lbl">判断</span><p class="f-body">合规成本、食材成本、房租成本同时上升，而终端价格难涨，利润被两头挤。实体店从粗放经营转向精细化管理，现金流稍有不慎就断裂。西贝质押、足力健创始人成老赖就是警示。</p></div>
+  <div class="t-field act"><span class="f-lbl">动作</span><p class="f-body">本周起严控现金流，重新谈判房租，优化人效，砍掉不赚钱的SKU和门店。</p></div>
+</article>
+  <div class="sec-head"><span class="en">Topics</span><h2>十大热门话题</h2></div>
+<article class="topic">
+  <div class="tp-num">01</div>
+  <div>
+    <h3 class="tp-title">零元面馆搅局餐饮</h3>
+    <p class="tp-judge">零元面馆、7元暖面等极致低价模式出现，挤压周边小店，随后收口。　低价引流模式短期有效，但难以持续，且会破坏区域价格生态。小店主跟风降价是死路，应聚焦差异化和复购。</p>
+    <p class="tp-act">别跟风价格战，做透社区熟客，用套餐和会员锁客。</p>
+  </div>
+</article>
+<article class="topic">
+  <div class="tp-num">02</div>
+  <div>
+    <h3 class="tp-title">胖东来信任溢价</h3>
+    <p class="tp-judge">胖东来维权、成本公开、高薪、撤店、闭店余波，持续上热搜。　胖东来证明透明和善待员工能换来消费者信任，但扩张受限于管理半径。实体店学不会全部，但可学其选品和售后。</p>
+    <p class="tp-act">公开部分成本或选品标准，把信任转化为复购。</p>
+  </div>
+</article>
+<article class="topic">
+  <div class="tp-num">03</div>
+  <div>
+    <h3 class="tp-title">山姆低价爆款逻辑</h3>
+    <p class="tp-judge">山姆399羽绒服断货、20元泡面争议、卖机票、渠道价差。　会员店用爆款和低价心智收割中产，传统商超和品牌店被比价。实体店需思考如何成为“目的地”，而非被动比价。</p>
+    <p class="tp-act">打造1-2款引流爆品，用会员制锁定长期价值。</p>
+  </div>
+</article>
+<article class="topic">
+  <div class="tp-num">04</div>
+  <div>
+    <h3 class="tp-title">羽绒服市场撕裂</h3>
+    <p class="tp-judge">北大399元羽绒服断货、波司登卖不动、羽绒服价格撕裂。　消费者不再为单纯品牌溢价买单，性价比和专业保暖成为核心。高价品牌需讲清新故事，低价白牌靠渠道和信任。</p>
+    <p class="tp-act">服装店调整SKU，增加高性价比基础款，减少虚高定价款。</p>
+  </div>
+</article>
+<article class="topic">
+  <div class="tp-num">05</div>
+  <div>
+    <h3 class="tp-title">金价波动与黄金抄底</h3>
+    <p class="tp-judge">金价大跌、金饰破1200后跌破1100，黄金抄底声音出现。　金价波动影响金店客流和库存，消费者观望情绪浓。但婚庆刚需仍在，投资金条热可能分流首饰消费。</p>
+    <p class="tp-act">金店可推小克重、低工费产品，搭配回购服务降低决策门槛。</p>
+  </div>
+</article>
+<article class="topic">
+  <div class="tp-num">06</div>
+  <div>
+    <h3 class="tp-title">县城消费与慢生活</h3>
+    <p class="tp-judge">县城消费超一线、小县城慢生活走红、县城空房变现潮。　一线城市消费疲软，县城因低房价和闲暇时间显现消费韧性。但县城人口外流，生意需聚焦本地高频刚需。</p>
+    <p class="tp-act">下沉市场开店先调研人口结构和消费习惯，做小而美。</p>
+  </div>
+</article>
+<article class="topic">
+  <div class="tp-num">07</div>
+  <div>
+    <h3 class="tp-title">餐饮性价比与烟火榜</h3>
+    <p class="tp-judge">餐饮性价比、烟火榜、炸鸡靠梗出圈、低价螺蛳粉爆卖、通辽烧烤出圈。　餐饮进入性价比和情绪价值双驱动时代，网红梗能带火小店但生命周期短。产品力和复购才是长久之计。</p>
+    <p class="tp-act">餐饮店打磨1-2款招牌菜，用短视频放大烟火气。</p>
+  </div>
+</article>
+<article class="topic">
+  <div class="tp-num">08</div>
+  <div>
+    <h3 class="tp-title">合规监管收紧</h3>
+    <p class="tp-judge">四川严查实体合规、仅退款薅羊毛被刑拘、摆拍营销立案、天价小票被查。　监管对虚假宣传、价格欺诈、恶意退款等行为零容忍，实体店合规成本上升。但公平环境利好诚信经营者。</p>
+    <p class="tp-act">检查广告用语、明码标价和退款规则，避免踩红线。</p>
+  </div>
+</article>
+<article class="topic">
+  <div class="tp-num">09</div>
+  <div>
+    <h3 class="tp-title">零售渠道变革</h3>
+    <p class="tp-judge">永辉扭亏、山姆断货、娃哈哈停产清空、旺仔滞销、可口可乐去日期。　传统大单品和渠道面临挑战，消费者转向新鲜、健康、性价比。经销商需调整品类，零售商强化供应链。</p>
+    <p class="tp-act">零售店减少长保滞销品，增加短保和本地特色商品。</p>
+  </div>
+</article>
+<article class="topic">
+  <div class="tp-num">10</div>
+  <div>
+    <h3 class="tp-title">二手经济与以旧换新</h3>
+    <p class="tp-judge">二手经济升温、以旧换新、家电过冬、小家电涨停。　消费理性化催生二手交易和以旧换新需求，但回收链条不完善。实体店可切入服务环节，赚服务费。</p>
+    <p class="tp-act">家电/手机店增加以旧换新服务，与回收平台合作。</p>
+  </div>
+</article>
+  <blockquote class="pull">结论：粗放经营时代结束，现金流管理是生死线。</blockquote>
+<div class="sec-head"><span class="en">Convergence</span><h2>信号合流 · 新闻之间的因果</h2></div>
+<div class="chain"><h4>成本三杀：房租+社保+金税</h4><p>房租上涨（上海二手房创新高）、社保全额缴、金税四期叠加四川严查合规，实体店刚性成本全面上升。同时牛肉涨价27%、陈皮涨8倍推高食材成本，而终端消费价格难涨，利润被两头挤压。西贝质押、足力健创始人成老赖是现金流断裂的先兆。结论：粗放经营时代结束，现金流管理是生死线。</p></div>
+<div class="chain"><h4>信任重建：透明对抗套路</h4><p>胖东来成本公开、维权上热搜，山姆低价爆款断货，零元面馆被收口，假洋牌卖爆但被曝光，天价小票被查，仅退款薅羊毛被刑拘。这些看似无关的事件共同指向：消费者对套路免疫，监管收紧，信息透明成为竞争壁垒。实体店靠信息不对称赚钱的路走到头，信任资产能换复购。</p></div>
+<div class="chain"><h4>消费分级：低价与体验并行</h4><p>零元面馆、10元快剪、低价螺蛳粉爆卖，同时胖东来高薪、山姆399羽绒服断货、县城慢生活走红、二手经济升温。消费不是简单降级，而是分级：基础消费极致性价比，情绪消费愿付溢价。实体店必须明确站位，中间态最危险。</p></div>
+<div class="sec-head"><span class="en">Forecast</span><h2>下月预判 · 盯住这几个信号</h2></div>
+<div class="fc-call">12月成本压力继续发酵，社保合规和食材涨价传导到更多小店，关店率可能上升。消费分级更明显，低价引流模式退潮，信任和透明成为营销主线。年底旺季，餐饮零售会有一波促销战，但利润更薄。</div>
+<ul class="fc-watch"><li>本地餐饮小店关店率与转让数量</li>
+<li>社保合规稽查落地细则与案例</li>
+<li>牛肉、猪肉等核心食材批发价走势</li></ul>
+  <div class="sec-head"><span class="en">Insights</span><h2>行业洞察与建议</h2></div>
+<div class="ins"><div class="i-label">Opportunity<span class="zh">机会点</span></div><p>社区信任生意：学胖东来公开选品和成本，做社区熟客会员制；二手和以旧换新服务：切入回收链条赚服务费；县城和社区性价比餐饮：低租金+高频刚需，用爆品锁客。</p></div>
+<div class="ins"><div class="i-label">Risk<span class="zh">风险提示</span></div><p>现金流断裂：成本上升+账期拉长，备足3个月现金流；合规风险：广告用语、明码标价、退款规则被罚；价格战陷阱：跟风低价引流，伤客伤利润。</p></div>
+<div class="ins"><div class="i-label">Action<span class="zh">行动建议</span></div><p>本周盘点现金流和成本结构，砍掉亏损SKU；检查门店定价和宣传合规；与房东谈降租或缓交；上线一个会员锁客动作。</p></div>
+  <div class="sec-head"><span class="en">Archive</span><h2>本期日期索引</h2></div>
+  <div class="index">
+<a class="ix" href="2026-11-01/16-28.html"><span class="ix-date">11-01</span>房产重税, 占座纠纷, 两元店消失, 金价大跌, 天…</a>
+<a class="ix" href="2026-11-02/16-40.html"><span class="ix-date">11-02</span>上海二手房创6年新高，40年房贷遇冷，商场人气回升，…</a>
+<a class="ix" href="2026-11-03/17-02.html"><span class="ix-date">11-03</span>今日实体商业要闻</a>
+<a class="ix" href="2026-11-04/16-21.html"><span class="ix-date">11-04</span>14套房收租,高校食堂爆款,零食网红,奶茶含糖,香飘…</a>
+<a class="ix" href="2026-11-05/16-46.html"><span class="ix-date">11-05</span>14套房收租退休，山姆卖始祖鸟，金饰破1200，幸运…</a>
+<a class="ix" href="2026-11-06/16-48.html"><span class="ix-date">11-06</span>快剪10元、零元面馆、瑞幸联名翻车、消费降级、武康大…</a>
+<a class="ix" href="2026-11-07/16-04.html"><span class="ix-date">11-07</span>进博会磁吸力，咖啡祛魅，外卖员安全，假货暴利，家电过…</a>
+<a class="ix" href="2026-11-08/16-22.html"><span class="ix-date">11-08</span>汽车慢卖时代, 山姆渠道价差, 胖东来选品信任, 仅…</a>
+<a class="ix" href="2026-11-09/16-54.html"><span class="ix-date">11-09</span>王健林重掌万达商管，胖东来维权，零元面馆挤走老店，小…</a>
+<a class="ix" href="2026-11-10/17-00.html"><span class="ix-date">11-10</span>零元面馆挤压周边小店，山姆20元泡面引争议，外卖手机…</a>
+<a class="ix" href="2026-11-11/16-40.html"><span class="ix-date">11-11</span>山姆断货，茅台转日常，停车费下调，西贝质押，拼多多上…</a>
+<a class="ix" href="2026-11-12/17-01.html"><span class="ix-date">11-12</span>山姆399羽绒服断货,永辉扭亏,10元快剪爆火,县城…</a>
+<a class="ix" href="2026-11-13/16-56.html"><span class="ix-date">11-13</span>机器人交付大考，牛肉涨价27%，秋假挤爆乐园，天价小…</a>
+<a class="ix" href="2026-11-14/16-21.html"><span class="ix-date">11-14</span>无人健身房狂飙，零元面馆收口，山姆低价，金价失守，年…</a>
+<a class="ix" href="2026-11-15/16-40.html"><span class="ix-date">11-15</span>小家庭大房子、7元暖面、零元面馆、零添加禁用、猪肉十…</a>
+<a class="ix" href="2026-11-16/16-49.html"><span class="ix-date">11-16</span>羽绒服价格撕裂，北大399元断货，波司登卖不动，片仔…</a>
+<a class="ix" href="2026-11-17/17-56.html"><span class="ix-date">11-17</span>深圳500强扎堆，山姆卖机票，高校羽绒服断货，小县城…</a>
+<a class="ix" href="2026-11-18/17-31.html"><span class="ix-date">11-18</span>仅退款薅羊毛被刑拘，胖东来爆火，华强北老外扫货，通辽…</a>
+<a class="ix" href="2026-11-19/17-41.html"><span class="ix-date">11-19</span>金价见底、胖东来撤店、烤全羊立案、闪存降价、上海社零…</a>
+<a class="ix" href="2026-11-20/17-29.html"><span class="ix-date">11-20</span>错付万元店家失联，华强北老外扫货，1分钱睡衣爆单，3…</a>
+<a class="ix" href="2026-11-21/17-00.html"><span class="ix-date">11-21</span>胖东来闭店余波,豪宅热与信用卡缩水,黄牛炒茅台退潮,…</a>
+<a class="ix" href="2026-11-22/17-07.html"><span class="ix-date">11-22</span>酒店巨头西进新疆，社区养老退场，羽绒服变天，贾国龙再…</a>
+<a class="ix" href="2026-11-23/18-01.html"><span class="ix-date">11-23</span>托育圈进社区，炸鸡靠梗出圈，消费者精致过日子，外卖骑…</a>
+<a class="ix" href="2026-11-24/19-51.html"><span class="ix-date">11-24</span>胖东来关店，假洋牌卖爆，旺仔滞销，黄金抄底，消费降级…</a>
+<a class="ix" href="2026-11-25/18-43.html"><span class="ix-date">11-25</span>房地产幸存者游戏，县城空房变现潮，世界超市爆单，小破…</a>
+<a class="ix" href="2026-11-26/18-15.html"><span class="ix-date">11-26</span>景区动线生意,普京套房17万,网红糖葫芦,机器人倒闭…</a>
+<a class="ix" href="2026-11-27/18-21.html"><span class="ix-date">11-27</span>胖东来成本公开，可口可乐去日期，小米小鹏面对面，海康…</a>
+<a class="ix" href="2026-11-28/17-39.html"><span class="ix-date">11-28</span>拆迁房违约,黑五遇冷,羽绒服卖断货,美团纠错,义乌爆…</a>
+<a class="ix" href="2026-11-29/17-40.html"><span class="ix-date">11-29</span>于东来逛华为看MateX8, 厉娜商业转化登顶, 肯…</a>
+<a class="ix" href="2026-11-30/18-50.html"><span class="ix-date">11-30</span>娃哈哈停产清空，二手经济升温，香港餐饮冷清，奈雪资金…</a>
+  </div>
+  <footer class="footer">老许聊实体 · 每月底自动生成 · 数据来源：每日实体生意日报</footer>
+</div>
+</body>
+</html>
