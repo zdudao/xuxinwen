@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>老许聊实体 · 12月04日实体生意日报</title>
+<meta name="description" content="今日实体商业要闻速览，每天 5 分钟，看透实体生意。">
+<meta property="og:title" content="老许聊实体 · 实体生意日报">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="老许聊实体">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../donate.css">
+<style>
+  :root{
+    --bg:#100E0C; --ink:#EDE7DD; --muted:#9C9388; --faint:#635B51;
+    --hair:rgba(237,231,221,0.12); --accent:#D2553F; --accent-soft:rgba(210,85,63,0.14); --accent-wash:rgba(210,85,63,0.08);
+    --serif:'Noto Serif SC','Songti SC',serif;
+    --sans:'Inter','Noto Sans SC',-apple-system,'Microsoft YaHei',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.8;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  a{color:inherit;text-decoration:none}
+  img,svg,video{max-width:100%;height:auto}
+  ::selection{background:var(--accent);color:#fff}
+  .container{max-width:780px;margin:0 auto;padding:0 24px 96px}
+
+  .masthead{padding:56px 0 30px;text-align:center}
+  .rule{height:1px;background:var(--hair);width:100%}
+  .kicker{font-size:11px;letter-spacing:.42em;color:var(--muted);text-transform:uppercase;padding:18px 0 14px;font-weight:500}
+  .wordmark{font-family:var(--serif);font-weight:900;font-size:clamp(34px,7vw,52px);letter-spacing:.04em;line-height:1;color:var(--ink)}
+  .wordmark .dot{color:var(--accent)}
+  .edition{font-size:12.5px;letter-spacing:.18em;color:var(--faint);padding:16px 0 18px;font-variant-numeric:tabular-nums}
+  .edition .prev{margin-left:14px;font-size:11px;letter-spacing:.06em;color:var(--muted)}
+  .edition .prev:hover{color:var(--accent)}
+
+  .lead{position:relative;padding:30px 0 30px 26px;margin:8px 0 6px;border-left:3px solid var(--accent)}
+  .lead::before{content:"";position:absolute;left:-3px;top:0;width:3px;height:0;background:var(--accent);transition:height .3s ease}
+  .lead:hover::before{height:100%}
+  .lead-label{font-size:11px;letter-spacing:.34em;color:var(--accent);font-weight:600;margin-bottom:14px;text-transform:uppercase}
+  .lead-title{font-family:var(--serif);font-weight:700;font-size:clamp(22px,4.4vw,30px);line-height:1.32;color:var(--ink);margin-bottom:14px}
+  .lead-meta{font-size:12.5px;color:var(--faint);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin:48px 0 20px}
+  .sec-head .en{font-size:10px;letter-spacing:.4em;color:var(--faint);text-transform:uppercase;font-weight:500}
+  .sec-head h2{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--ink);letter-spacing:.02em}
+  .sec-head::after{content:"";flex:1;height:1px;background:var(--hair)}
+
+  .action-card{background:#16130F;border:1px solid var(--hair);border-radius:4px;padding:24px 26px;margin-bottom:14px}
+  .action-card .ac-num{font-family:var(--serif);font-size:13px;color:var(--accent);letter-spacing:.2em;font-weight:700}
+  .action-card .ac-title{font-size:17px;font-weight:700;color:var(--ink);margin:6px 0 14px;font-family:var(--serif)}
+  .action-card .ac-seg{margin-bottom:12px}
+  .action-card .ac-seg:last-child{margin-bottom:0}
+  .action-card .ac-seg .seg-lbl{display:block;font-size:10px;font-weight:600;letter-spacing:.28em;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+  .action-card .ac-seg p{font-size:14px;color:var(--ink);line-height:1.75;max-width:45em}
+  .action-card .ac-seg p strong{color:var(--accent);font-weight:600}
+
+  .signals{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .signal{background:#16130F;border:1px solid var(--hair);border-radius:4px;padding:20px 22px}
+  .signal .s-tag{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.22em;color:var(--accent);text-transform:uppercase;margin-bottom:12px;padding-bottom:4px;border-bottom:1px solid var(--accent)}
+  .signal .s-title{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:8px;line-height:1.5;font-family:var(--serif)}
+  .signal .s-desc{font-size:13px;color:var(--muted);line-height:1.7}
+
+  .story{padding:28px 0;border-bottom:1px solid var(--hair);scroll-margin-top:20px}
+  .story:first-of-type{padding-top:8px}
+  .story-head{display:flex;align-items:flex-start;gap:18px;margin-bottom:18px}
+  .story .s-num{font-family:var(--serif);font-size:13px;color:var(--accent);letter-spacing:.14em;font-weight:700;line-height:1.6;flex-shrink:0;padding-top:4px}
+  .story .s-title{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--ink);line-height:1.45;letter-spacing:.01em}
+  .story .s-title:hover{color:var(--accent)}
+  .story .s-src{margin-top:8px;font-size:11.5px;color:var(--faint);letter-spacing:.06em}
+  .story .s-src .sep{color:var(--faint);margin:0 8px}
+  .story .s-src a:hover{color:var(--accent)}
+  .field{display:grid;grid-template-columns:88px 1fr;gap:18px;padding:12px 0 12px 4px}
+  .field .f-lbl{font-size:10.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;padding-top:5px}
+  .field .f-lbl .f-en{display:block;font-size:9px;letter-spacing:.3em;color:var(--faint);font-weight:500;margin-top:2px}
+  .field .f-body{font-size:14px;color:var(--ink);line-height:1.8;max-width:46em}
+  .field .f-body strong{color:var(--accent);font-weight:600}
+  .field.sec .f-lbl{color:var(--muted)}
+  .field.judge .f-lbl{color:var(--accent)}
+  .field.act .f-lbl{color:var(--muted)}
+  .field.judge .f-body{color:var(--muted)}
+  .field.act .f-body{border-left:2px solid var(--accent);padding-left:14px}
+
+  .read{margin-top:4px}
+  .read-item{display:grid;grid-template-columns:96px 1fr;gap:18px;padding:15px 4px;border-bottom:1px solid var(--hair);transition:background .2s,padding-left .2s}
+  .read-item:hover{background:var(--accent-wash);padding-left:12px}
+  .read-item .r-src{font-size:11px;letter-spacing:.18em;color:var(--accent);text-transform:uppercase;font-weight:600}
+  .read-item .r-title{font-size:14.5px;color:var(--ink);line-height:1.6}
+  .read-item:hover .r-title{color:var(--accent)}
+
+  .insight-block{padding:24px 26px;margin-bottom:14px;background:#16130F;border:1px solid var(--hair);border-left:3px solid var(--accent);border-radius:4px}
+  .insight-block h3{font-size:12px;font-weight:600;letter-spacing:.2em;color:var(--accent);text-transform:uppercase;margin-bottom:14px}
+  .insight-block p{font-size:14px;color:var(--ink);line-height:1.85;max-width:48em}
+  .insight-block .lbl{color:var(--muted);font-weight:600}
+
+  .footer{margin-top:72px;padding-top:34px;border-top:1px solid var(--hair);text-align:center}
+  .footer .f-main{font-family:var(--serif);font-size:14px;color:var(--ink);letter-spacing:.08em}
+  .footer .f-copy{font-size:11.5px;color:var(--faint);margin-top:16px;font-variant-numeric:tabular-nums;letter-spacing:.06em}
+  .footer .f-copy a{color:var(--muted);text-decoration:underline}
+  .footer .f-copy a:hover{color:var(--accent)}
+
+  .reveal{opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  /* ── 自适应：同一页面按屏幕宽度自动重排（桌面 / 平板 / 手机） ── */
+  @media (max-width:900px){
+    .container{padding:0 22px 84px}
+    .masthead{padding:44px 0 26px}
+    .sec-head{margin:40px 0 18px}
+    .lead{padding:26px 0 26px 22px}
+    .field{grid-template-columns:76px 1fr;gap:14px}
+    .read-item{grid-template-columns:82px 1fr;gap:14px}
+  }
+  @media (max-width:600px){
+    .container{padding:0 18px 64px}
+    body{line-height:1.75}
+    .masthead{padding:32px 0 20px}
+    .kicker{letter-spacing:.3em;padding:12px 0 10px}
+    .edition{padding:12px 0 14px}
+    .edition .prev{display:block;margin:6px 0 0}
+    .lead{padding:22px 0 22px 16px;margin:6px 0 4px;border-left-width:2px}
+    .lead-label{letter-spacing:.24em;margin-bottom:10px}
+    .lead-title{font-size:clamp(20px,5.8vw,25px)}
+    .sec-head{margin:34px 0 14px;gap:10px}
+    .sec-head .en{letter-spacing:.28em}
+    .sec-head h2{font-size:19px}
+    .signals{grid-template-columns:1fr;gap:10px}
+    .signal{padding:16px 16px}
+    .action-card,.insight-block{padding:18px 17px;border-radius:3px}
+    .action-card .ac-seg p,.insight-block p{font-size:13.5px;line-height:1.72}
+    .story{padding:22px 0}
+    .story-head{flex-direction:column;gap:6px;margin-bottom:14px}
+    .story .s-title{font-size:17.5px}
+    .field{grid-template-columns:1fr;gap:2px;padding:10px 0}
+    .field .f-lbl{padding-top:0}
+    .field .f-lbl .f-en{display:inline;margin:0 0 0 6px}
+    .field .f-body{font-size:13.5px;line-height:1.75}
+    .field.act .f-body{padding-left:12px}
+    .read-item{grid-template-columns:1fr;gap:4px;padding:13px 2px}
+    .read-item:hover{padding-left:2px}
+    .footer{margin-top:52px;padding-top:26px}
+  }
+  @media (max-width:380px){
+    .container{padding:0 14px 56px}
+    .wordmark{letter-spacing:.02em}
+    .story .s-title{font-size:16.5px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="masthead">
+    <div class="rule"></div>
+    <div class="kicker">实体商业 · 每日内参</div>
+    <h1 class="wordmark">老许聊实体<span class="dot">.</span></h1>
+    <div class="edition">第 162 期　·　2026年12月04日　·　每日更新<a class="prev" href="../2026-12-03/">← 上一期</a></div>
+    <div class="rule"></div>
+  </header>
+
+  <div class="lead reveal">
+    <div class="lead-label">今日头条 · TODAY</div>
+    <div class="lead-title">二手房成交回暖，胖东来成调研样本，槟榔遇冷，宝来停产，地方爆品出圈</div>
+    <div class="lead-meta">2026年12月04日　·　阅读约 6 分钟　·　共 6 条</div>
+  </div>
+  <div class="sec-head reveal"><span class="en">Action</span><h2>今日行动建议</h2></div>
+  <div class="action-card reveal">
+    <div class="ac-num">01</div>
+    <div class="ac-title">跟着人流重算选址账</div>
+    <div class="ac-seg"><span class="seg-lbl">现象</span><p>二手房成交同比增17%，港澳居民赴大湾区购房升温，人口和资金在向核心城市圈回流。</p></div>
+    <div class="ac-seg"><span class="seg-lbl">判断</span><p>住宅成交先热，商业租金和客流通常滞后半年跟上，现在正是谈铺、压价、锁长约的窗口期。</p></div>
+    <div class="ac-seg"><span class="seg-lbl">动作</span><p>盯住成交放量的片区，实地数人流再签约；**租金谈判优先要免租期和递增封顶**，别被回暖情绪推着抢高价铺。</p></div>
+  </div>
+  <div class="action-card reveal">
+    <div class="ac-num">02</div>
+    <div class="ac-title">把服务做成可传播资产</div>
+    <div class="ac-seg"><span class="seg-lbl">现象</span><p>省委书记、代省长先后调研胖东来，旁边金店要奖员工5台机车，跟风者越来越多。</p></div>
+    <div class="ac-seg"><span class="seg-lbl">判断</span><p>官方背书说明实体零售的竞争力正在从货架转向人和服务，但学胖东来只学发钱学不到根。</p></div>
+    <div class="ac-seg"><span class="seg-lbl">动作</span><p>先定一条**员工能自己做主的小事**（退换、免单、送客），把它变成门店口碑记忆点，再谈奖励。</p></div>
+  </div>
+  <div class="action-card reveal">
+    <div class="ac-num">03</div>
+    <div class="ac-title">别追风口品类，追稳定复购</div>
+    <div class="ac-seg"><span class="seg-lbl">现象</span><p>槟榔行业承压收缩，巴彦淖尔鲜辣酱却一瓶难求，一冷一热同月出现。</p></div>
+    <div class="ac-seg"><span class="seg-lbl">判断</span><p>靠成瘾性和政策灰区赚钱的品类风险在放大，地方风味爆品有流量但供应链脆弱，接不住就是一阵风。</p></div>
+    <div class="ac-seg"><span class="seg-lbl">动作</span><p>选品看**复购率和合规性**两条底线；遇到爆品先小批量试销，确认供货稳定再上主推位。</p></div>
+  </div>
+  <div class="sec-head reveal"><span class="en">Signals</span><h2>信号速览</h2></div>
+  <div class="signals reveal">
+    <div class="signal"><span class="s-tag">二手回暖</span><div class="s-title">二手成交同比涨17%</div><div class="s-desc">重点城市二手房放量，港澳客涌向大湾区看铺看房</div></div>
+    <div class="signal"><span class="s-tag">胖东来热</span><div class="s-title">省委两度调研胖东来</div><div class="s-desc">地方主官接连到访，实体零售样本价值被官方确认</div></div>
+    <div class="signal"><span class="s-tag">爆品断货</span><div class="s-title">鲜辣酱一瓶难求</div><div class="s-desc">巴彦淖尔小单品靠短视频出圈，供应链跟不上需求</div></div>
+    <div class="signal"><span class="s-tag">品类退潮</span><div class="s-title">槟榔行业集体承压</div><div class="s-desc">监管与消费双压，曾经的暴利品类进入收缩期</div></div>
+  </div>
+  <div class="sec-head reveal"><span class="en">Stories</span><h2>今日 6 条要闻</h2></div>
+  <article class="story reveal" id="s01">
+    <div class="story-head">
+      <span class="s-num">01</span>
+      <div>
+        <a class="s-title" href="https://www.thepaper.cn/newsDetail_forward_34613455" target="_blank" rel="noopener">机构：重点城市二手住宅11月成交同比增17%，港澳居民赴大湾区购房需求升温</a>
+        <div class="s-src">澎湃新闻<span class="sep">·</span><a href="https://www.thepaper.cn/newsDetail_forward_34613455" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">机构数据显示，重点城市11月二手住宅成交同比增17%，港澳居民赴大湾区购房需求升温。</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">住宅成交是商业活力的先行指标，大湾区跨境置业说明人流和资金在向核心都市圈集中，外围城市商铺会更难做。</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">把选址半径收回到成交放量的核心片区，**先看人流和租售比再谈情怀**；外围铺位谨慎续约，能转短租就转短租。</p></div>
+  </article>
+  <article class="story reveal" id="s02">
+    <div class="story-head">
+      <span class="s-num">02</span>
+      <div>
+        <a class="s-title" href="https://www.toutiao.com/trending/7714625835017273353/" target="_blank" rel="noopener">胖东来旁金店拟奖励员工5台张雪机车</a>
+        <div class="s-src">今日头条<span class="sep">·</span><a href="https://www.toutiao.com/trending/7714625835017273353/" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">胖东来旁一家金店宣布拟奖励员工5台张雪机车，借势营销意味明显。</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">胖东来已成流量磁场，周边商户开始用高调奖励蹭热度，但员工激励若只做一次性事件，留不住人。</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">蹭热点可以，但**奖励要绑定可衡量的服务指标**；把一次发车变成季度机制，才不至于热闹完就散。</p></div>
+  </article>
+  <article class="story reveal" id="s03">
+    <div class="story-head">
+      <span class="s-num">03</span>
+      <div>
+        <a class="s-title" href="https://www.toutiao.com/trending/7715100585498264091/" target="_blank" rel="noopener">河南省委书记代省长先后调研胖东来</a>
+        <div class="s-src">今日头条<span class="sep">·</span><a href="https://www.toutiao.com/trending/7715100585498264091/" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">河南省委书记、代省长先后调研胖东来。</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">地方主官密集到访一家商超，释放的信号是实体零售被当作促消费、稳就业的抓手，政策资源可能向服务型零售倾斜。</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">关注本地商务部门的促消费补贴和示范店评选，**主动报名拿政策资源**；同时把服务标准整理成可展示的材料。</p></div>
+  </article>
+  <article class="story reveal" id="s04">
+    <div class="story-head">
+      <span class="s-num">04</span>
+      <div>
+        <a class="s-title" href="https://www.baidu.com/s?wd=%E6%A7%9F%E6%A6%94%E8%A1%8C%E4%B8%9A%E5%88%B0%E5%BA%95%E6%80%8E%E4%B9%88%E4%BA%86" target="_blank" rel="noopener">槟榔行业到底怎么了</a>
+        <div class="s-src">百度热搜<span class="sep">·</span><a href="https://www.baidu.com/s?wd=%E6%A7%9F%E6%A6%94%E8%A1%8C%E4%B8%9A%E5%88%B0%E5%BA%95%E6%80%8E%E4%B9%88%E4%BA%86" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">槟榔行业现状引发热议，行业整体面临监管收紧与消费收缩。</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">高成瘾、强争议品类过去靠渠道利润撑起一片门店，如今政策风险和舆论压力叠加，单店模型正在失效。</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">有槟榔货架的店**逐步压缩陈列面积**，把位置让给合规、复购稳的品类；别在监管不明期压库存。</p></div>
+  </article>
+  <article class="story reveal" id="s05">
+    <div class="story-head">
+      <span class="s-num">05</span>
+      <div>
+        <a class="s-title" href="https://www.douyin.com/hot/2778520" target="_blank" rel="noopener">巴彦淖尔鲜辣酱一瓶难求</a>
+        <div class="s-src">抖音<span class="sep">·</span><a href="https://www.douyin.com/hot/2778520" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">巴彦淖尔鲜辣酱出现一瓶难求，短视频平台带动地方单品走红。</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">地方风味靠内容出圈的速度越来越快，但小厂产能和品控往往接不住突然放大的需求，断货就是口碑风险。</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">遇到这类爆品，**先确认供货周期再上架**；可做预售和限购控预期，别让顾客空手而归还发差评。</p></div>
+  </article>
+  <article class="story reveal" id="s06">
+    <div class="story-head">
+      <span class="s-num">06</span>
+      <div>
+        <a class="s-title" href="https://www.baidu.com/s?wd=%E5%9B%BD%E4%BA%A725%E5%B9%B4+%E4%B8%80%E4%BB%A3%E7%A5%9E%E8%BD%A6%E5%AE%9D%E6%9D%A5%E5%81%9C%E4%BA%A7%E5%81%9C%E5%94%AE" target="_blank" rel="noopener">国产25年 一代神车宝来停产停售</a>
+        <div class="s-src">百度热搜<span class="sep">·</span><a href="https://www.baidu.com/s?wd=%E5%9B%BD%E4%BA%A725%E5%B9%B4+%E4%B8%80%E4%BB%A3%E7%A5%9E%E8%BD%A6%E5%AE%9D%E6%9D%A5%E5%81%9C%E4%BA%A7%E5%81%9C%E5%94%AE" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">国产一代神车宝来宣布停产停售，结束25年产品周期。</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">经典燃油车型退场，背后是消费偏好和渠道结构变化，依附单一品牌的汽修、配件、洗美门店要提前想退路。</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">做汽车后市场的老板，**逐步把服务能力扩到新能源车型**；老车型配件库存控制在三个月内消化完。</p></div>
+  </article>
+  <div class="sec-head reveal"><span class="en">Readings</span><h2>深度阅读</h2></div>
+  <div class="read reveal">
+    <a class="read-item" href="https://www.yunyingpai.com/news/1072081.html" target="_blank" rel="noopener"><span class="r-src">运营派</span><span class="r-title">红杉抢筹金粒门：7个未曾讨论的底层问题</span></a>
+    <a class="read-item" href="https://www.woshipm.com/share/6505099.html" target="_blank" rel="noopener"><span class="r-src">人人都是产品经理</span><span class="r-title">实体店怎么才能吸引大量顾客进店？给你一个获客方案</span></a>
+    <a class="read-item" href="https://www.tmtpost.com/8227805.html" target="_blank" rel="noopener"><span class="r-src">钛媒体</span><span class="r-title">酒店也开始“送鸡蛋”引流了？</span></a>
+  </div>
+  <div class="sec-head reveal"><span class="en">Insight</span><h2>老许研判</h2></div>
+  <div class="insight-block reveal">
+    <h3>核心热点态势</h3>
+<p>圈层热点，非全网霸屏，但实体信号密度不低。</p>
+<p style="margin-top:12px">【宏观主线】</p>
+<p style="margin-top:12px">消费端呈两头挤压：一头是政策与标杆企业虹吸注意力，一头是传统品类失血收缩，中间商生存空间被反复压缩。</p>
+<p style="margin-top:12px">【微观领域】</p>
+<p>1. 河南省委书记、代省长接连调研「胖东来」，地方主官亲自给一家商超站台，说明标杆模式已成地方消费名片，周边商户可蹭流量但难复制内核。</p>
+<p>2. 大湾区二手住宅成交同比增17%、港澳客购房升温，选址逻辑要向跨境人流靠拢。</p>
+<p>3. 「槟榔行业到底怎么了」与「国产25年宝来停产停售」同现热榜，传统品类与燃油车渠道都在退潮。</p>
+<p>4. 「巴彦淖尔鲜辣酱一瓶难求」证明小单品仍有缺口红利。</p>
+  </div>
+  <div class="insight-block reveal">
+    <h3>舆论风向争议</h3>
+<p style="margin-top:12px">【情绪光谱】</p>
+<p>主流对胖东来模式是仰视式称赞，潜流是个体商户的无力感——学不会也不敢学。</p>
+<p style="margin-top:12px">【核心矛盾】</p>
+<p>1. 高福利高薪酬模式可否复制之争。</p>
+<p>2. 传统品类衰退是消费降级还是品类被替代。</p>
+<p>3. 槟榔监管收紧下的从业者焦虑。</p>
+  </div>
+  <div class="insight-block reveal">
+    <h3>异动与弱信号</h3>
+<p>百度与今日头条同时段出现传统品类衰退信号（槟榔、燃油神车），属跨平台共振的收缩预警；抖音「鲜辣酱一瓶难求」是区域单品爆款，具备从短视频热度向线下抢购转化的潜力，需观察是否出现线下排队视频。胖东来调研新闻排名第1且同源多条，属持续发酵型而非骤升。知乎汽车禁令话题与华尔街见闻芯片管制形成跨平台政策共振。</p>
+  </div>
+  <div class="insight-block reveal">
+    <h3>研判策略建议</h3>
+<p style="margin-top:12px">后续推演：胖东来调研热度还会带来一波周边商户借势营销与地方商业招商动作，但跟风者多数只学装修不学薪酬，三个月内会有一批模仿店关门。传统品类退潮会加速县域夫妻店的货品结构调整。</p>
+<p style="margin-top:12px">1. 实体商家：在胖东来周边三公里内做差异化配套（简餐、停车、寄存、代排队服务），别正面卖同类商品，成本门槛三千到八千元即可试水；同时把店内滞销的传统品类SKU砍掉三成，换成区域爆款单品（如辣酱类地方特色），首批试单控制在两千元以内。</p>
+<p style="margin-top:12px">2. 创业者：想蹭跨境消费，别碰房产中介，做港澳客落地后的本地生活服务（换汇咨询外的接驳、餐饮导购、短租清洁），启动成本一万元以内，先在一个口岸或高铁站周边单点测试。</p>
+  </div>
+  <div class="insight-block reveal">
+    <h3>独立源点速览</h3>
+<p>[知乎]:</p>
+<p>热点分散在汽车禁令、AI监管、教育与消费观。与实体相关的是「邮票转手难」和「别墅形态」两条，反映老品类与老物业的流通性焦虑，值得中小商家警惕库存贬值。</p>
+<p>[华尔街见闻]:</p>
+<p>主线是AI冲击密码学引发币圈暴跌，属金融科技领域，与线下实体无直接关联。唯一可借的视角是：单一资产或单一品类押注的风险，实体备货同理，别把现金全压在一个爆款上。</p>
+  </div>
+  <footer class="footer reveal">
+    <div class="f-main">老许聊实体</div>
+    <div class="f-copy">每天 5 分钟，看透实体生意　·　第 162 期 · 2026年12月04日　·　共 6 条 / 255 条</div>
+  </footer>
+</div>
+
+<script>
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.08});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+</script>
+<script src="../../donate.js" data-donate-img="../../donate.png"></script>
+</body>
+</html>
