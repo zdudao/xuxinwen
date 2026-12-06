@@ -5,6 +5,11 @@ on:
     # UTC 02:00 = 北京时间 10:00（每天早上 10 点出报）
     - cron: "0 2 * * *"
   workflow_dispatch:
+    inputs:
+      year:
+        description: "生成年终特稿的年份（YYYY，留空=正常抓取当日日报）"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -33,10 +38,12 @@ jobs:
         uses: astral-sh/setup-uv@v3
 
       - name: Install TrendRadar dependencies
+        if: github.event.inputs.year == ''
         working-directory: tools/trendradar
         run: uv sync --frozen --no-dev
 
       - name: Run TrendRadar crawler + AI analysis
+        if: github.event.inputs.year == ''
         working-directory: tools/trendradar
         env:
           AI_API_KEY: ${{ secrets.AI_API_KEY }}
@@ -44,6 +51,7 @@ jobs:
         run: uv run python -m trendradar
 
       - name: Find latest raw report
+        if: github.event.inputs.year == ''
         id: latest
         run: |
           # 取最新的 output/html/YYYY-MM-DD/HH-MM.html（排除模板/索引/latest 副本）
@@ -56,6 +64,7 @@ jobs:
           echo "latest raw: $LATEST"
 
       - name: Convert to daily report + update index
+        if: github.event.inputs.year == ''
         env:
           AI_API_KEY: ${{ secrets.AI_API_KEY }}
         run: |
@@ -66,6 +75,17 @@ jobs:
           # 恢复被 TrendRadar 运行时覆盖的根目录 index.html（它是静态模板，不属于站点数据）
           git checkout -- tools/trendradar/index.html 2>/dev/null || true
 
+      - name: Generate yearly feature (manual)
+        if: github.event.inputs.year != ''
+        env:
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+        run: |
+          python tools/convert_daily.py \
+            --yearly-summary \
+            --year "${{ github.event.inputs.year }}" \
+            --output-dir . \
+            --index index.html
+
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
@@ -75,5 +95,9 @@ jobs:
             echo "No changes to commit"
             exit 0
           fi
-          git commit -m "auto: 每日实体生意日报 $(TZ=Asia/Shanghai date +%F) [bot]"
+          if [ -n "${{ github.event.inputs.year }}" ]; then
+            git commit -m "manual: ${{ github.event.inputs.year }} 年度特稿 [bot]"
+          else
+            git commit -m "auto: 每日实体生意日报 $(TZ=Asia/Shanghai date +%F) [bot]"
+          fi
           git push origin main

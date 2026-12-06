@@ -725,6 +725,38 @@ MONTHLY_SYSTEM_PROMPT = """你是「老许聊实体」的主笔老许，一位�
 - 聚焦实体商业视角（餐饮/零售/选址/政策/消费），不要泛泛而谈。"""
 
 
+YEARLY_SYSTEM_PROMPT = """你是「老许聊实体」的主笔老许，一位深耕实体商业（餐饮/零售/选址/政策）的行业分析师。
+你正在为读者撰写一份「实体商业年度特稿」。读者是实体店老板与创业者，他们要的是全年脉络、判断与来年动作。
+
+请根据提供的「全年每日头条标题」清单（按月分组），输出严格的 JSON（不要 markdown 代码块），结构如下：
+{
+  "mainlines": [
+    {"title": "主线标题(14字内)", "desc": "全年现象(70字内)", "so_what": "判断：为什么、对实体店意味着什么(90字内)", "action": "老板该怎么做(50字内)"}
+    × 5 条（年度五条主线）
+  ],
+  "events": [
+    {"month": "YYYY-MM", "title": "事件标题(18字内)", "comment": "一句话点评(50字内)"}
+    × 10 条（年度十大事件，必须来自清单中的真实报道）
+  ],
+  "chains": [
+    {"chain": "合流标题(14字内)", "detail": "把全年哪几件事串成因果链、指向什么结论(110字内)"}
+    × 3 条
+  ],
+  "forecast": {
+    "call": "明年总体预判(130字内)",
+    "watch": ["先行指标1(45字内)", "指标2", "指标3", "指标4"]
+  },
+  "insights": {
+    "opportunity": "机会点(120字内)", "risk": "风险提示(120字内)", "action": "开春行动建议(120字内)"
+  }
+}
+
+硬要求：
+- 主线/事件/因果链必须忠于清单中的真实头条，不编造事实与数字
+- 判断要有老许的立场，不说正确的废话；聚焦实体商业（餐饮/零售/选址/政策/消费）
+- forecast 是对明年的预判，watch 是要读者去盯的具体先行指标"""
+
+
 def is_month_end(date_str: str) -> bool:
     """判断给定日期是否为当月最后一天"""
     d = datetime.date.fromisoformat(date_str)
@@ -961,7 +993,179 @@ def generate_monthly_summary(month: str, output_dir: str, api_key: str, model: s
     html = render_monthly_summary(month, items, ai)
     out_path = Path(output_dir) / "html" / f"{month}-summary.html"
     out_path.write_text(html, encoding="utf-8")
+    # 刷新全部汇总页的上月/下月导航链（新月份出现后，旧页的"下月"链接同步补上）
+    update_summary_nav(output_dir)
     print(f"[ok] 月总结已生成: {out_path}（{len(items)} 期）")
+    return str(out_path)
+
+
+# ══════════════════════════════════════════════════════════════
+# 3.6 年度特稿（手动触发：--yearly-summary --year YYYY）
+# ══════════════════════════════════════════════════════════════
+
+def collect_year_dailies(year: str, output_dir: str) -> dict:
+    """按月收集全年日报头条，返回 {month: items}（仅含有日报的月份）。"""
+    month_items = {}
+    for mo in range(1, 13):
+        month = f"{year}-{mo:02d}"
+        items = collect_month_dailies(month, output_dir)
+        if items:
+            month_items[month] = items
+    return month_items
+
+
+def build_yearly_prompt(year: str, month_items: dict) -> str:
+    total = sum(len(v) for v in month_items.values())
+    lines = [f"年份：{year}（共 {total} 期日报，覆盖 {len(month_items)} 个月）\n"]
+    lines.append("【全年每日头条标题】")
+    for month, items in month_items.items():
+        lines.append(f"\n== {month} ==")
+        for it in items:
+            lines.append(f"{it['date']}：{it['title']}")
+    lines.append("\n请按 system 要求输出 JSON：mainlines 5 条、events 10 条（month 必须来自上面分组）、chains 3 条、forecast（call + watch 4 条）、insights（opportunity/risk/action）。")
+    return "\n".join(lines)
+
+
+def render_yearly_summary(year: str, month_items: dict, ai: dict) -> str:
+    """渲染年度特稿（复用 MONTHLY_CSS 杂志长读版式）。"""
+    mainlines = ai.get("mainlines", []) or []
+    events = ai.get("events", []) or []
+    chains = ai.get("chains", []) or []
+    forecast = ai.get("forecast", {}) or {}
+    insights = ai.get("insights", {}) or {}
+    has_ai = bool(ai)
+
+    all_items = [it for items in month_items.values() for it in items]
+    total = len(all_items)
+
+    def _is_real(t):
+        return bool(t) and "老许聊实体" not in t and "商业资讯" not in t and len(t) >= 8
+
+    if not mainlines:
+        src = [it for it in all_items if _is_real(it["title"])][:5] or all_items[:5]
+        mainlines = [{"title": it["title"], "desc": "（AI 年度主线分析待生成，配置 key 后重跑）"} for it in src]
+    if not events:
+        src = [it for it in all_items if _is_real(it["title"])][:10] or all_items[:10]
+        events = [{"month": "", "title": it["title"], "comment": ""} for it in src]
+
+    if chains:
+        lead_title = chains[0].get("chain", "") or (mainlines[0].get("title", "") if mainlines else "")
+        lead_body = chains[0].get("detail", "") or (mainlines[0].get("desc", "") if mainlines else "")
+    else:
+        lead_title = mainlines[0].get("title", "") if mainlines else f"{year}年实体商业"
+        lead_body = mainlines[0].get("desc", "") if mainlines else ""
+
+    def _ml(i, t):
+        parts = ['<article class="trend">',
+                 f'  <div class="t-head"><span class="t-num">{i:02d}</span><h3 class="t-title">{esc(t.get("title", ""))}</h3></div>']
+        if t.get("desc"):
+            parts.append(f'  <p class="t-desc">{esc(t["desc"])}</p>')
+        if t.get("so_what"):
+            parts.append(f'  <div class="t-field judge"><span class="f-lbl">判断</span><p class="f-body">{esc(t["so_what"])}</p></div>')
+        if t.get("action"):
+            parts.append(f'  <div class="t-field act"><span class="f-lbl">动作</span><p class="f-body">{esc(t["action"])}</p></div>')
+        parts.append('</article>')
+        return "\n".join(parts)
+
+    def _ev(i, e):
+        mo = f'<span class="ix-date">{esc(e.get("month", ""))}</span>　' if e.get("month") else ""
+        cmt = f'<p class="tp-judge">{esc(e.get("comment", ""))}</p>' if e.get("comment") else ""
+        return (f'<article class="topic"><div class="tp-num">{i:02d}</div><div>'
+                f'<h3 class="tp-title">{mo}{esc(e.get("title", ""))}</h3>{cmt}</div></article>')
+
+    mainlines_html = "\n".join(_ml(i, t) for i, t in enumerate(mainlines[:5], 1))
+    events_html = "\n".join(_ev(i, e) for i, e in enumerate(events[:10], 1))
+    chains_html = "\n".join(
+        f'<div class="chain"><h4>{esc(s.get("chain", ""))}</h4><p>{esc(s.get("detail", ""))}</p></div>'
+        for s in chains[:3])
+    fc_call = esc(forecast.get("call", ""))
+    fc_watch = forecast.get("watch", []) or []
+    forecast_html = ""
+    if fc_call or fc_watch:
+        watch_html = "<ul class=\"fc-watch\">" + "\n".join(f'<li>{esc(w)}</li>' for w in fc_watch[:4]) + "</ul>" if fc_watch else ""
+        forecast_html = (f'<div class="fc-call">{fc_call}</div>' if fc_call else "") + "\n" + watch_html
+    insights_html = "\n".join(
+        f'<div class="ins"><div class="i-label">{en}<span class="zh">{zh}</span></div><p>{esc(val or "（AI 深度分析待生成）")}</p></div>'
+        for en, zh, val in [
+            ("Opportunity", "机会点", insights.get("opportunity", "")),
+            ("Risk", "风险提示", insights.get("risk", "")),
+            ("Action", "开春行动", insights.get("action", "")),
+        ])
+    index_html = "\n".join(
+        '<div style="margin:10px 0"><div class="ix-date" style="font-size:13px;font-weight:600;margin-bottom:4px">'
+        f'{m.replace("-", "年")}月</div><div class="index">'
+        + "".join(f'<a class="ix" href="{esc(it["rel"])}"><span class="ix-date">{esc(it["date"])}</span>{esc(it["title"][:24] + "…" if len(it["title"]) > 24 else it["title"])}</a>'
+                  for it in items)
+        + "</div></div>"
+        for m, items in month_items.items())
+    ai_note = "" if has_ai else '<div class="note">※ 本年度「主线 / 事件」暂由全年头条自动聚合；配置 AI key 后重跑即为深度研判版。</div>'
+
+    return f"""<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>老许聊实体 · {year}年度特稿</title>
+<meta name="description" content="{year}实体商业年度特稿：五条主线、十大事件、因果链与来年预判。">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../donate.css">
+<style>{MONTHLY_CSS}</style>
+</head>
+<body>
+<div class="container">
+  <header class="masthead">
+    <div class="rule"></div>
+    <div class="kicker">实体商业 · 年度特稿</div>
+    <h1 class="wordmark">{year}<span class="dot">·</span>实体年度</h1>
+    <div class="edition">{year}.01 — {year}.12　·　共 {total} 期日报　·　老许聊实体</div>
+    <div class="rule"></div>
+  </header>
+  <section class="lead">
+    <div class="lead-label">卷首 · The Year in One Line</div>
+    <h2 class="lead-title">{esc(lead_title)}</h2>
+    <p class="lead-body">{esc(lead_body)}</p>
+  </section>
+  {ai_note}
+  <div class="sec-head"><span class="en">Mainlines</span><h2>年度五条主线</h2></div>
+{mainlines_html}
+  <div class="sec-head"><span class="en">Events</span><h2>年度十大事件</h2></div>
+{events_html}
+  <div class="sec-head"><span class="en">Convergence</span><h2>因果链 · 全年信号合流</h2></div>
+{chains_html}
+  <div class="sec-head"><span class="en">Forecast</span><h2>来年预判 · 盯住这几个信号</h2></div>
+{forecast_html}
+  <div class="sec-head"><span class="en">Insights</span><h2>行业洞察与建议</h2></div>
+{insights_html}
+  <div class="sec-head"><span class="en">Archive</span><h2>全年日报索引</h2></div>
+{index_html}
+  <footer class="footer">老许聊实体 · 年度特稿（手动生成） · 数据来源：每日实体生意日报</footer>
+</div>
+</body>
+</html>
+"""
+
+
+def generate_yearly_summary(year: str, output_dir: str, api_key: str, model: str) -> str:
+    """生成年度特稿页，返回输出文件路径（命名 YYYY-annual.html，避免被 *-summary glob 误吞）。"""
+    from pathlib import Path
+    month_items = collect_year_dailies(year, output_dir)
+    if not month_items:
+        print(f"[skip] 未找到 {year} 年的日报，跳过年度特稿", file=sys.stderr)
+        return ""
+    ai = {}
+    if api_key:
+        prompt = build_yearly_prompt(year, month_items)
+        ai = call_ai(api_key, model, prompt, max_tokens=5000, system_prompt=YEARLY_SYSTEM_PROMPT)
+        if ai:
+            print(f"[ok] AI 年度分析完成: 主线{len(ai.get('mainlines', []))} 事件{len(ai.get('events', []))}")
+        else:
+            print("[warn] AI 年度分析失败，降级为头条聚合", file=sys.stderr)
+    else:
+        print("[warn] 无 AI key，年度特稿降级为头条聚合", file=sys.stderr)
+    html = render_yearly_summary(year, month_items, ai)
+    out_path = Path(output_dir) / "html" / f"{year}-annual.html"
+    out_path.write_text(html, encoding="utf-8")
+    print(f"[ok] 年度特稿已生成: {out_path}（{sum(len(v) for v in month_items.values())} 期）")
     return str(out_path)
 
 
@@ -1085,6 +1289,114 @@ def inject_summary_links(index_path: str) -> None:
         print(f"[ok] 已注入月总结链接: {href}")
     if changed:
         Path(index_path).write_text(content, encoding="utf-8")
+
+
+def inject_annual_link(index_path: str) -> None:
+    """把已生成的年度特稿（html/YYYY-annual.html）链接注入首页归档区末尾（footer 之前）。幂等。"""
+    from pathlib import Path
+    html_dir = Path(index_path).parent / "html"
+    if not html_dir.exists():
+        return
+    idx = Path(index_path)
+    content = idx.read_text(encoding="utf-8")
+    changed = False
+    for annual in sorted(html_dir.glob("*-annual.html"), reverse=True):
+        href = f"html/{annual.name}"
+        if href in content:
+            continue
+        year = annual.stem.replace("-annual", "")
+        link_html = (f'        <a class="summary-link" href="{href}" target="_blank" '
+                     f'rel="noopener">{year} 年度特稿　汇总 →</a>\n')
+        foot = content.find('<footer class="footer"')
+        if foot < 0:
+            continue
+        content = content[:foot] + link_html + "  " + content[foot:]
+        changed = True
+        print(f"[ok] 已注入年度特稿链接: {href}")
+    if changed:
+        idx.write_text(content, encoding="utf-8")
+
+
+# ══════════════════════════════════════════════════════════════
+# 4.5 汇总页导航链 + RSS
+# ══════════════════════════════════════════════════════════════
+
+SUMNAV_MARK = re.compile(r'<!--SUMNAV-->.*?<!--/SUMNAV-->\s*', re.S)
+
+
+def update_summary_nav(output_dir: str) -> None:
+    """为所有月度汇总页维护「← 上月 / 下月 →」导航块（SUMNAV 标记内整体替换，幂等）。"""
+    from pathlib import Path
+    html_dir = Path(output_dir) / "html"
+    if not html_dir.exists():
+        return
+    files = sorted(html_dir.glob("*-summary.html"))
+    if not files:
+        return
+    months = [f.stem.replace("-summary", "") for f in files]  # YYYY-MM，升序
+    link_style = 'color:#A8321F;text-decoration:none;font-size:14px;font-weight:600'
+    for i, f in enumerate(files):
+        parts = []
+        if i > 0:
+            pm = months[i - 1].split("-")
+            parts.append(f'<a href="{files[i-1].name}" style="{link_style}">← {int(pm[1])}月总结</a>')
+        if i < len(months) - 1:
+            nm = months[i + 1].split("-")
+            parts.append(f'<a href="{files[i+1].name}" style="{link_style}">{int(nm[1])}月总结 →</a>')
+        if not parts:
+            continue
+        nav = ('<!--SUMNAV--><div style="display:flex;justify-content:space-between;gap:16px;'
+               'margin:40px 0 0;padding-top:18px;border-top:1px solid rgba(32,27,22,.15)">'
+               + "".join(parts) + '</div><!--/SUMNAV-->\n  ')
+        txt = f.read_text(encoding="utf-8")
+        if SUMNAV_MARK.search(txt):
+            txt = SUMNAV_MARK.sub(nav, txt, count=1)
+        else:
+            foot = txt.find('<footer class="footer"')
+            if foot < 0:
+                foot = txt.find('<div class="footer"')  # 早期页面（如 04 月）用 div.footer
+            if foot < 0:
+                continue
+            txt = txt[:foot] + nav + txt[foot:]
+        f.write_text(txt, encoding="utf-8")
+
+
+SITE_BASE = "https://zdudao.github.io/xuxinwen"
+
+
+def generate_rss(output_dir: str, max_items: int = 30) -> None:
+    """从首页归档条目生成 atom.xml（DOM 顺序即新→旧，取前 max_items 条日报）。"""
+    from pathlib import Path
+    idx = Path(output_dir) / "index.html"
+    if not idx.exists():
+        return
+    content = idx.read_text(encoding="utf-8")
+    item_pat = re.compile(
+        r'<a class="item" href="([^"]+)"[^>]*>\s*<span class="item-date">([\d.]+)</span>\s*'
+        r'<span class="item-title">([^<]*)</span>', re.S)
+    items = item_pat.findall(content)[:max_items]
+    if not items:
+        return
+    updated = items[0][1].replace(".", "-") + "T12:00:00+08:00"
+    entries = []
+    for href, date, title in items:
+        d = date.replace(".", "-")
+        url = f"{SITE_BASE}/{href}"
+        entries.append(
+            f"  <entry>\n    <title>{html_mod.escape(title)}</title>\n"
+            f"    <link href=\"{url}\"/>\n    <id>{url}</id>\n"
+            f"    <updated>{d}T12:00:00+08:00</updated>\n  </entry>")
+    feed = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<feed xmlns="http://www.w3.org/2005/Atom">\n'
+            '  <title>老许聊实体 · 每日实体生意日报</title>\n'
+            f'  <link href="{SITE_BASE}/"/>\n'
+            f'  <link rel="self" href="{SITE_BASE}/atom.xml"/>\n'
+            f'  <id>{SITE_BASE}/atom.xml</id>\n'
+            f'  <updated>{updated}</updated>\n'
+            '  <author><name>老许聊实体</name></author>\n'
+            + "\n".join(entries) + "\n</feed>\n")
+    (Path(output_dir) / "atom.xml").write_text(feed, encoding="utf-8")
+    print(f"[ok] RSS 已更新: atom.xml（{len(entries)} 条）")
 
 
 # ══════════════════════════════════════════════════════════════
@@ -1245,7 +1557,18 @@ def main() -> int:
     ap.add_argument("--period", type=int, default=0, help="期数（0=自动从首页探测+1）")
     ap.add_argument("--monthly-summary", action="store_true", help="仅生成月度总结（配合 --month 指定月份，不生成日报）")
     ap.add_argument("--month", default="", help="指定月份 YYYY-MM（用于 --monthly-summary 补历史月；缺省取当月）")
+    ap.add_argument("--yearly-summary", action="store_true", help="仅生成年度特稿（配合 --year 指定年份，手动触发）")
+    ap.add_argument("--year", default="", help="指定年份 YYYY（用于 --yearly-summary；缺省取当年）")
     args = ap.parse_args()
+
+    # 仅生成年度特稿（GitHub workflow_dispatch 手动触发，不生成日报）
+    if args.yearly_summary:
+        year = args.year or str(datetime.date.today().year)
+        out = generate_yearly_summary(year, args.output_dir, args.ai_key, args.ai_model)
+        if out:
+            inject_annual_link(args.index)
+            print(f"[ok] 年度特稿已输出: {out}")
+        return 0
 
     # 仅生成月度总结（手动补历史月 / 显式调用入口，不生成日报）
     if args.monthly_summary:
@@ -1314,6 +1637,9 @@ def main() -> int:
 
     # 更新首页
     update_index(args.index, data, ai, period, daily_rel)
+
+    # 更新 RSS（atom.xml，最近 30 条日报）
+    generate_rss(args.output_dir)
 
     return 0
 
