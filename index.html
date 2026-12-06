@@ -80,9 +80,8 @@
   .month-sep.collapsed span::after{transform:rotate(-90deg)}
   .list{overflow:hidden;transition:max-height .38s ease,opacity .25s ease}
   .list.collapsed{max-height:0;opacity:0}
-  /* 仅首个分组(当月)展开，其余历史月份默认折叠，避免加载闪烁；
-     用 .list ~ .list 而非 :first-of-type —— 后者按「元素类型」判断，会被归档区前的 sec-label 等 div 干扰而误伤当月 */
-  .list ~ .list{max-height:0;opacity:0}
+  /* 折叠初始状态由页尾脚本统一加 .collapsed（非首组）；
+     不再用 .list ~ .list 兄弟规则——它会把 JS 展开后的历史月份仍强制 opacity:0，导致"展开了但看不见" */
 
   /* ===== 关注条（首页顶部，可点击跳转） ===== */
   .follow-bar{display:flex;justify-content:center;align-items:center;gap:20px;flex-wrap:wrap;
@@ -184,7 +183,8 @@
     <span class="lead-cta">阅读今日日报 →</span>
   </a>
 
-  <div class="sec-label reveal">往期归档 · ARCHIVE</div><div class="month-sep"><span>2026年09月</span></div><div class="month-sep"><span>2026年10月</span></div><div class="month-sep"><span>2026年11月</span></div><div class="month-sep"><span>2026年12月</span></div><div class="list">
+  <div class="sec-label reveal">往期归档 · ARCHIVE</div>
+<div class="month-sep"><span>2026年12月</span></div><div class="list">
         <a class="item" href="html/2026-12-06/17-42.html" target="_blank" rel="noopener">
             <span class="item-date">2026.12.06</span>
             <span class="item-title">城市更新全面推进，公益面馆停业，绝味收购棒棒鸡，水果摊颜值走红，娃哈哈薪资争议</span>
@@ -214,7 +214,8 @@
             <span class="item-title">称重快餐关店5万家,槟榔最严监管,中餐申遗成功,韩餐攻占县城,娃哈哈停产,狗试衣退货</span>
             <span class="item-arrow" aria-hidden="true">→</span>
         </a>
-</div><div class="list">
+</div>
+<div class="month-sep"><span>2026年11月</span></div><div class="list">
         <a class="item" href="html/2026-11-30/18-50.html" target="_blank" rel="noopener">
             <span class="item-date">2026.11.30</span>
             <span class="item-title">娃哈哈停产清空，二手经济升温，香港餐饮冷清，奈雪资金传闻，低价螺蛳粉爆卖</span>
@@ -394,7 +395,10 @@
             <span class="item-title">房产重税, 占座纠纷, 两元店消失, 金价大跌, 天价蜜丸, 以旧换新</span>
             <span class="item-arrow" aria-hidden="true">→</span>
         </a>
-</div><div class="list">
+</div>
+        <a class="summary-link" href="html/2026-11-summary.html" target="_blank" rel="noopener">11月新闻汇总与分析　汇总 →</a>
+
+<div class="month-sep"><span>2026年10月</span></div><div class="list">
         <a class="item" href="html/2026-10-31/15-47.html" target="_blank" rel="noopener">
             <span class="item-date">2026.10.31</span>
             <span class="item-title">理发店关停快剪走红，校园小卖部限售，共享儿女试点，代扔垃圾赚钱，仅退款争议</span>
@@ -580,7 +584,10 @@
             <span class="item-title">国庆门票售罄，武汉楼市松绑，药房改造爆火，原生旅游兴起，胖东来外地客撑场</span>
             <span class="item-arrow" aria-hidden="true">→</span>
         </a>
-</div><div class="list">
+</div>
+        <a class="summary-link" href="html/2026-10-summary.html" target="_blank" rel="noopener">10月新闻汇总与分析　汇总 →</a>
+
+<div class="month-sep"><span>2026年09月</span></div><div class="list">
         <a class="item" href="html/2026-09-30/15-45.html" target="_blank" rel="noopener">
             <span class="item-date">2026.09.30</span>
             <span class="item-title">房贷贴息落地，物业侵占被罚，机器人进店，国庆消费分化</span>
@@ -751,7 +758,9 @@
             <span class="item-arrow" aria-hidden="true">→</span>
         </a>
 </div>
-  <div class="month-sep"><span>2026年08月</span></div><div class="list">
+        <a class="summary-link" href="html/2026-09-summary.html" target="_blank" rel="noopener">9月新闻汇总与分析　汇总 →</a>
+
+<div class="month-sep"><span>2026年08月</span></div><div class="list">
         <a class="item" href="html/2026-08-31/23-36.html" target="_blank" rel="noopener">
             <span class="item-date">2026.08.31</span>
             <span class="item-title">中海150亿拿地、山姆会员疯涨、白酒崩盘、开学数码涨价，实体商业冰火两重天</span>
@@ -898,7 +907,8 @@
             <span class="item-date">2026.06.03</span>
             <span class="item-title">金价大降300元,于东来谈胖东来与山姆差距,618促销战开启</span>
             <span class="item-arrow" aria-hidden="true">→</span>
-        </a></div><div class="month-sep"><span>2026年05月</span></div><div class="list">
+        </a></div>
+<div class="month-sep"><span>2026年05月</span></div><div class="list">
         <a class="item" href="html/2026-05-23/19-32.html" target="_blank" rel="noopener">
             <span class="item-date">2026.05.23</span>
             <span class="item-title">山姆未结账先吃引争议,阳朔整治米粉价格乱象,618促销大战预热</span>
@@ -943,7 +953,8 @@
             <span class="item-date">2026.05.04</span>
             <span class="item-title">五一消费市场回暖明显,餐饮零售数据向好,直播带货新规正式实施</span>
             <span class="item-arrow" aria-hidden="true">→</span>
-        </a></div><div class="month-sep"><span>2026年04月</span></div><div class="list">
+        </a></div>
+<div class="month-sep"><span>2026年04月</span></div><div class="list">
         <a class="item" href="html/2026-04-30/19-18.html" target="_blank" rel="noopener">
             <span class="item-date">2026.04.30</span>
             <span class="item-title">特斯拉降价引发车企股价波动,拼多多跨境电商增速放缓,实体零售回暖迹象明显</span>
@@ -1070,7 +1081,6 @@
             <span class="item-arrow" aria-hidden="true">→</span>
         </a></div>
         <a class="summary-link" href="html/2026-04-summary.html" target="_blank" rel="noopener">4月新闻汇总与分析　汇总 →</a>
-
   <footer class="footer">
     <div class="f-main">老许聊实体</div>
     <div class="f-follow">
@@ -1089,27 +1099,36 @@
       const t=b.dataset.copy;
       const act=b.querySelector('.f-action')||b;
       const orig=act.textContent;
-      const ok=()=>{act.textContent='已复制';b.classList.add('done');setTimeout(()=>{act.textContent=orig;b.classList.remove('done');},1500);};
-      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok).catch(ok);}else{ok();}
+      const done=(msg)=>{act.textContent=msg;b.classList.add('done');setTimeout(()=>{act.textContent=orig;b.classList.remove('done');},1500);};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>done('已复制')).catch(()=>done('复制失败'));}
+      else{done('复制失败');}
     });
   });
 
-  /* 归档月份折叠：首组(当月)展开，其余历史月份默认折叠，点击月份分隔条切换 */
+  /* 归档月份折叠：首组(当月)展开，其余历史月份默认折叠，点击/键盘切换 */
   (function(){
     const seps=document.querySelectorAll('.month-sep');
     seps.forEach((ms,i)=>{
       const list=ms.nextElementSibling;
       if(!list||!list.classList.contains('list')) return;
+      ms.setAttribute('role','button');
+      ms.setAttribute('tabindex','0');
+      ms.setAttribute('aria-expanded', i===0 ? 'true' : 'false');
       const collapsed=(i!==0); // 第一个为当月，保持展开
       if(collapsed){
         ms.classList.add('collapsed');
         list.classList.add('collapsed');
         list.style.maxHeight='0px';
       }
-      ms.addEventListener('click',()=>{
+      const toggle=()=>{
         const c=list.classList.toggle('collapsed');
         ms.classList.toggle('collapsed',c);
         list.style.maxHeight=c?'0px':(list.scrollHeight+'px');
+        ms.setAttribute('aria-expanded', c?'false':'true');
+      };
+      ms.addEventListener('click',toggle);
+      ms.addEventListener('keydown',(e)=>{
+        if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}
       });
     });
   })();

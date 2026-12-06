@@ -376,7 +376,28 @@ def esc(s: str) -> str:
     return html_mod.escape(str(s or ""), quote=True)
 
 
-def render_daily(data: dict, ai: dict, period: int) -> str:
+def md_bold(s: str) -> str:
+    """把 AI 输出的 **强调** 渲染为 <strong>（须在 esc() 之后调用）。"""
+    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+
+
+def find_prev_daily(date_str: str, output_dir: str, lookback_days: int = 7) -> str:
+    """从 date_str 前一天起回看 lookback_days 天，返回最近一期日报的相对链接（../YYYY-MM-DD/HH-MM.html）。
+    找不到返回空串。修复：旧实现链接指向上级目录，目录内无 index.html 导致 404。"""
+    from pathlib import Path
+    base = Path(output_dir) / "html"
+    d = datetime.date.fromisoformat(date_str)
+    for i in range(1, lookback_days + 1):
+        prev_dir = base / (d - datetime.timedelta(days=i)).isoformat()
+        if not prev_dir.is_dir():
+            continue
+        files = sorted(f for f in prev_dir.glob("*.html") if f.is_file())
+        if files:
+            return f"../{prev_dir.name}/{files[-1].name}"
+    return ""
+
+
+def render_daily(data: dict, ai: dict, period: int, output_dir: str = ".") -> str:
     """渲染黑红报纸风格日报 HTML"""
     d = data["date"].split("-")
     cn_date = f"{d[0]}年{d[1]}月{d[2]}日"
@@ -386,11 +407,9 @@ def render_daily(data: dict, ai: dict, period: int) -> str:
     actions = ai.get("actions", [])
     stories = ai.get("stories", [])
 
-    # 上一期链接
-    prev_link = ""
-    prev_date = datetime.date.fromisoformat(data["date"]) - datetime.timedelta(days=1)
-    prev_dir = prev_date.isoformat()
-    prev_link = f'<a class="prev" href="../{prev_dir}/">← 上一期</a>'
+    # 上一期链接：定位到具体日报文件（目录无 index.html，旧写法会 404）
+    prev_rel = find_prev_daily(data["date"], output_dir)
+    prev_link = f'<a class="prev" href="{prev_rel}">← 上一期</a>' if prev_rel else ""
 
     parts = []
     parts.append("""<!DOCTYPE html>
@@ -431,9 +450,9 @@ def render_daily(data: dict, ai: dict, period: int) -> str:
             parts.append(f"""  <div class="action-card reveal">
     <div class="ac-num">{esc(a.get('num', ''))}</div>
     <div class="ac-title">{esc(a.get('title', ''))}</div>
-    <div class="ac-seg"><span class="seg-lbl">现象</span><p>{esc(a.get('phenomenon', ''))}</p></div>
-    <div class="ac-seg"><span class="seg-lbl">判断</span><p>{esc(a.get('judgment', ''))}</p></div>
-    <div class="ac-seg"><span class="seg-lbl">动作</span><p>{esc(a.get('action', ''))}</p></div>
+    <div class="ac-seg"><span class="seg-lbl">现象</span><p>{md_bold(esc(a.get('phenomenon', '')))}</p></div>
+    <div class="ac-seg"><span class="seg-lbl">判断</span><p>{md_bold(esc(a.get('judgment', '')))}</p></div>
+    <div class="ac-seg"><span class="seg-lbl">动作</span><p>{md_bold(esc(a.get('action', '')))}</p></div>
   </div>
 """)
 
@@ -463,9 +482,9 @@ def render_daily(data: dict, ai: dict, period: int) -> str:
             fact = seg.get("fact", "")
             read = seg.get("read", "")
             act = seg.get("act", "")
-            fields = f"""    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">{esc(fact)}</p></div>
-    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">{esc(read)}</p></div>
-    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">{esc(act)}</p></div>
+            fields = f"""    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">{md_bold(esc(fact))}</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">{md_bold(esc(read))}</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">{md_bold(esc(act))}</p></div>
 """
         else:
             fields = ""
@@ -974,8 +993,8 @@ def update_index(index_path: str, data: dict, ai: dict, period: int, daily_rel: 
     if lead_pattern.search(content):
         content = lead_pattern.sub(new_lead, content, count=1)
 
-    # 4.2 归档列表：对应月份分组插入今日条目（幂等：按日期判断）
-    #     - 月份分组已存在 → 在该组顶部插入
+    # 4.2 归档列表：对应月份分组插入今日条目
+    #     - 月份分组已存在 → 在该组顶部插入；同日重跑且文件不同时原地替换旧条目
     #     - 月份分组不存在（每月首日）→ 自动新建该月份分隔组（修复：跨月不归档的 bug）
     #     注：首页曾被页面编辑器注入 data-page-node-id 等属性，正则须容忍此类属性与换行差异
     month_key = f"{d[0]}年{d[1]}月"
@@ -988,14 +1007,21 @@ def update_index(index_path: str, data: dict, ai: dict, period: int, daily_rel: 
     month_pattern = re.compile(
         r'<div class="month-sep"[^>]*><span[^>]*>' + re.escape(month_key) + r'</span></div><div class="list"[^>]*>')
     if month_pattern.search(content):
-        # 幂等：该日期条目已存在则不重复插入
-        if f'<span class="item-date">{item_date_full}</span>' not in content:
+        # 幂等：该日期条目已存在则不重复插入；同日重跑生成了新文件则替换旧条目（修复：重跑后归档指向过期日报）
+        item_for_date = re.compile(
+            r'<a class="item" href="([^"]+)"[^>]*>\s*<span class="item-date">'
+            + re.escape(item_date_full) + r'</span>.*?</a>', re.S)
+        m_item = item_for_date.search(content)
+        if not m_item:
             content = month_pattern.sub(lambda m: m.group(0) + "\n" + new_item, content, count=1)
+        elif m_item.group(1) != daily_rel:
+            content = content[:m_item.start()] + new_item.rstrip("\n") + content[m_item.end():]
     else:
         # 新建月份分组：插在「往期归档」标签之后、现有第一个月份分组之前
+        # 修复：原 [^\n]* 贪婪匹配会吞掉同行后续的 month-sep 闭合标签，导致新月份标题插到旧标题与列表之间
         new_block = (f'<div class="month-sep"><span>{month_key}</span></div>'
                      f'<div class="list">\n{new_item}</div>')
-        sec = re.search(r'<div class="sec-label[^>]*>往期归档[^\n]*</div>', content)
+        sec = re.search(r'<div class="sec-label[^>]*>往期归档[^<]*</div>', content)
         if sec:
             content = content[:sec.end()] + new_block + content[sec.end():]
         elif '<div class="archive' in content:
@@ -1226,6 +1252,8 @@ def main() -> int:
         month = args.month or datetime.date.today().strftime("%Y-%m")
         out = generate_monthly_summary(month, args.output_dir, args.ai_key, args.ai_model)
         if out:
+            # 修复：独立月总结模式生成后同步首页链接（原先直接返回，首页永远缺入口）
+            inject_summary_links(args.index)
             print(f"[ok] 月总结已输出: {out}")
         return 0
 
@@ -1268,7 +1296,7 @@ def main() -> int:
         period = cur if (exists and cur > 0) else cur + 1
 
     # 渲染日报
-    daily_html = render_daily(data, ai, period)
+    daily_html = render_daily(data, ai, period, args.output_dir)
     daily_file = f"{data['hh_mm']}.html"
     daily_rel = f"html/{data['date']}/{daily_file}"
     daily_path = os.path.join(args.output_dir, daily_rel.replace("/", os.sep))
@@ -1277,14 +1305,15 @@ def main() -> int:
         f.write(daily_html)
     print(f"[ok] 日报已生成: {daily_path}")
 
-    # 更新首页
-    update_index(args.index, data, ai, period, daily_rel)
-
     # 月末自动生成月度总结：若今天是当月最后一天，则聚合全月生成月总结
+    # 修复时序：必须在 update_index 之前生成，当天即可被 inject_summary_links 注入首页链接（原先晚一天）
     if is_month_end(data["date"]):
         month = data["date"][:7]
         print(f"[info] 检测到 {month} 最后一天，自动生成月度总结…")
         generate_monthly_summary(month, args.output_dir, args.ai_key, args.ai_model)
+
+    # 更新首页
+    update_index(args.index, data, ai, period, daily_rel)
 
     return 0
 
