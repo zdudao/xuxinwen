@@ -294,6 +294,12 @@ DAILY_CSS = """
   .story .s-src{margin-top:8px;font-size:11.5px;color:var(--faint);letter-spacing:.06em}
   .story .s-src .sep{color:var(--faint);margin:0 8px}
   .story .s-src a:hover{color:var(--accent)}
+  .story .tl{margin-top:16px;padding:13px 16px;background:var(--accent-wash);border-left:2px solid var(--accent);border-radius:0 4px 4px 0}
+  .story .tl-lbl{font-size:10.5px;letter-spacing:.26em;color:var(--accent);font-weight:700;text-transform:uppercase;display:block;margin-bottom:9px}
+  .story .tl-list{display:flex;flex-direction:column;gap:7px}
+  .story .tl-item{font-size:13px;color:var(--muted);line-height:1.6;display:block;transition:color .2s}
+  .story .tl-item:hover{color:var(--accent)}
+  .story .tl-date{color:var(--faint);font-size:12px;margin-right:10px;font-variant-numeric:tabular-nums;letter-spacing:.04em}
   .field{display:grid;grid-template-columns:88px 1fr;gap:18px;padding:12px 0 12px 4px}
   .field .f-lbl{font-size:10.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;padding-top:5px}
   .field .f-lbl .f-en{display:block;font-size:9px;letter-spacing:.3em;color:var(--faint);font-weight:500;margin-top:2px}
@@ -397,7 +403,8 @@ def find_prev_daily(date_str: str, output_dir: str, lookback_days: int = 7) -> s
     return ""
 
 
-def render_daily(data: dict, ai: dict, period: int, output_dir: str = ".") -> str:
+def render_daily(data: dict, ai: dict, period: int, output_dir: str = ".",
+                 topic_history: list = None) -> str:
     """渲染黑红报纸风格日报 HTML"""
     d = data["date"].split("-")
     cn_date = f"{d[0]}年{d[1]}月{d[2]}日"
@@ -488,6 +495,12 @@ def render_daily(data: dict, ai: dict, period: int, output_dir: str = ".") -> st
 """
         else:
             fields = ""
+        # 前情追踪：同话题历史报道完整时间线（无命中不渲染）
+        tl_html = ""
+        if topic_history:
+            hits = match_topics(it["title"], topic_history, data["date"])
+            if hits:
+                tl_html = render_topic_timeline(hits)
         parts.append(f"""  <article class="story reveal" id="s{num}">
     <div class="story-head">
       <span class="s-num">{num}</span>
@@ -496,7 +509,7 @@ def render_daily(data: dict, ai: dict, period: int, output_dir: str = ".") -> st
         <div class="s-src">{src_html}{f'<span class="sep">·</span><a href="{esc(it["link"])}" target="_blank" rel="noopener">原链</a>' if it.get("link") else ''}</div>
       </div>
     </div>
-{fields}  </article>
+{fields}{tl_html}  </article>
 """)
 
     # ── 深度阅读 ──
@@ -1546,6 +1559,108 @@ def dedup_data(data: dict, html_root: str) -> int:
     return dropped
 
 
+# ══════════════════════════════════════════════════════════════
+# 5.5 前情追踪：跨期话题时间线（HTML 文件即真相源，每次全量重建索引）
+# ══════════════════════════════════════════════════════════════
+
+_STORY_ANCHOR_PAT = re.compile(
+    r'<article class="story[^"]*" id="(s\d+)">(.*?)(?=<article class="story|</body>)', re.S)
+_STORY_TITLE_PAT = re.compile(r'<(?:a|span) class="s-title"[^>]*>(.*?)</(?:a|span)>', re.S)
+_OLD_NEWS_LINK_PAT = re.compile(r'<a href="[^"]+"[^>]*class="news-link"[^>]*>(.*?)</a>', re.S)
+
+
+def _bigrams(s: str) -> set:
+    """字符二元组集合（用于中文标题相似度，无需分词依赖）。"""
+    if len(s) < 2:
+        return {s} if s else set()
+    return {s[i:i + 2] for i in range(len(s) - 1)}
+
+
+def build_topic_index(output_dir: str) -> list:
+    """扫描 html/*/*.html 全部历史日报，提取新闻标题条目。
+
+    返回按日期升序的 list[dict]: {date, file, anchor, title, bg}
+    - 新版报纸页：article.story[id=sN] + a.s-title（带锚点，可跳到具体条目）
+    - 旧版原始页（4~8 月初）：a.news-link（无锚点，跳页首）
+    """
+    root = Path(output_dir) / "html"
+    entries = []
+    if not root.exists():
+        return entries
+    for d in sorted(p for p in root.iterdir() if p.is_dir()):
+        for f in sorted(d.glob("*.html")):
+            try:
+                txt = f.read_text(encoding="utf-8")
+            except Exception:
+                continue
+            rel = f"html/{d.name}/{f.name}"
+            found = False
+            for m in _STORY_ANCHOR_PAT.finditer(txt):
+                tm = _STORY_TITLE_PAT.search(m.group(2))
+                if not tm:
+                    continue
+                title = clean_text(tm.group(1))
+                norm = _norm_title(title)
+                if len(norm) < 6:
+                    continue
+                entries.append({"date": d.name, "file": rel, "anchor": m.group(1),
+                                "title": title, "bg": _bigrams(norm)})
+                found = True
+            if not found:
+                for m in _OLD_NEWS_LINK_PAT.finditer(txt):
+                    title = clean_text(m.group(1))
+                    norm = _norm_title(title)
+                    if len(norm) < 6:
+                        continue
+                    entries.append({"date": d.name, "file": rel, "anchor": "",
+                                    "title": title, "bg": _bigrams(norm)})
+    entries.sort(key=lambda e: (e["date"], e["file"]))
+    # 同日多期常出现完全相同的标题，时间线按 (日期, 规范化标题) 去重，保留最早一期
+    seen_keys, deduped = set(), []
+    for e in entries:
+        k = (e["date"], _norm_title(e["title"]))
+        if k in seen_keys:
+            continue
+        seen_keys.add(k)
+        deduped.append(e)
+    return deduped
+
+
+def match_topics(title: str, history: list, before_date: str,
+                 min_score: float = 0.30, min_shared: int = 3) -> list:
+    """在历史条目中找与 title 同话题的条目，按日期升序返回完整时间线（不设条数上限）。
+
+    相似度 = 二元组重合数 / 较短标题的二元组数（重合系数）。
+    min_shared 防止短偶然重合；阈值偏宽时宁可多给线索（时间线完整性优先）。
+    """
+    norm = _norm_title(title)
+    if len(norm) < 6 or not history:
+        return []
+    bg = _bigrams(norm)
+    hits = []
+    for h in history:
+        if h["date"] >= before_date:
+            continue
+        shared = len(bg & h["bg"])
+        if shared < min_shared:
+            continue
+        if shared / min(len(bg), len(h["bg"])) >= min_score:
+            hits.append(h)
+    return hits
+
+
+def render_topic_timeline(hits: list) -> str:
+    """渲染「前情追踪」块（无命中返回空串）。"""
+    if not hits:
+        return ""
+    items = "".join(
+        f'<a class="tl-item" href="../{h["file"][len("html/"):]}{("#" + h["anchor"]) if h["anchor"] else ""}">'
+        f'<span class="tl-date">{h["date"][5:]}</span>{esc(h["title"])}</a>\n'
+        for h in hits)
+    return (f'    <div class="tl"><span class="tl-lbl">前情追踪 · {len(hits)} 期</span>'
+            f'<div class="tl-list">\n{items}    </div></div>\n')
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="TrendRadar → 黑红日报 + 首页")
     ap.add_argument("--input", default="", help="TrendRadar 原始 HTML 路径（非月总结模式必填）")
@@ -1618,8 +1733,12 @@ def main() -> int:
         exists = daily_rel_tmp in idx_content
         period = cur if (exists and cur > 0) else cur + 1
 
+    # 前情追踪：从全部历史日报重建话题索引（HTML 即真相源，无需额外状态文件）
+    topic_history = build_topic_index(args.output_dir)
+    print(f"[ok] 话题索引: {len(topic_history)} 条历史新闻")
+
     # 渲染日报
-    daily_html = render_daily(data, ai, period, args.output_dir)
+    daily_html = render_daily(data, ai, period, args.output_dir, topic_history)
     daily_file = f"{data['hh_mm']}.html"
     daily_rel = f"html/{data['date']}/{daily_file}"
     daily_path = os.path.join(args.output_dir, daily_rel.replace("/", os.sep))
