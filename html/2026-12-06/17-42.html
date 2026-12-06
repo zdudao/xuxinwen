@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>老许聊实体 · 12月06日实体生意日报</title>
+<meta name="description" content="今日实体商业要闻速览，每天 5 分钟，看透实体生意。">
+<meta property="og:title" content="老许聊实体 · 实体生意日报">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="老许聊实体">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../donate.css">
+<style>
+  :root{
+    --bg:#100E0C; --ink:#EDE7DD; --muted:#9C9388; --faint:#635B51;
+    --hair:rgba(237,231,221,0.12); --accent:#D2553F; --accent-soft:rgba(210,85,63,0.14); --accent-wash:rgba(210,85,63,0.08);
+    --serif:'Noto Serif SC','Songti SC',serif;
+    --sans:'Inter','Noto Sans SC',-apple-system,'Microsoft YaHei',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.8;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  a{color:inherit;text-decoration:none}
+  img,svg,video{max-width:100%;height:auto}
+  ::selection{background:var(--accent);color:#fff}
+  .container{max-width:780px;margin:0 auto;padding:0 24px 96px}
+
+  .masthead{padding:56px 0 30px;text-align:center}
+  .rule{height:1px;background:var(--hair);width:100%}
+  .kicker{font-size:11px;letter-spacing:.42em;color:var(--muted);text-transform:uppercase;padding:18px 0 14px;font-weight:500}
+  .wordmark{font-family:var(--serif);font-weight:900;font-size:clamp(34px,7vw,52px);letter-spacing:.04em;line-height:1;color:var(--ink)}
+  .wordmark .dot{color:var(--accent)}
+  .edition{font-size:12.5px;letter-spacing:.18em;color:var(--faint);padding:16px 0 18px;font-variant-numeric:tabular-nums}
+  .edition .prev{margin-left:14px;font-size:11px;letter-spacing:.06em;color:var(--muted)}
+  .edition .prev:hover{color:var(--accent)}
+
+  .lead{position:relative;padding:30px 0 30px 26px;margin:8px 0 6px;border-left:3px solid var(--accent)}
+  .lead::before{content:"";position:absolute;left:-3px;top:0;width:3px;height:0;background:var(--accent);transition:height .3s ease}
+  .lead:hover::before{height:100%}
+  .lead-label{font-size:11px;letter-spacing:.34em;color:var(--accent);font-weight:600;margin-bottom:14px;text-transform:uppercase}
+  .lead-title{font-family:var(--serif);font-weight:700;font-size:clamp(22px,4.4vw,30px);line-height:1.32;color:var(--ink);margin-bottom:14px}
+  .lead-meta{font-size:12.5px;color:var(--faint);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin:48px 0 20px}
+  .sec-head .en{font-size:10px;letter-spacing:.4em;color:var(--faint);text-transform:uppercase;font-weight:500}
+  .sec-head h2{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--ink);letter-spacing:.02em}
+  .sec-head::after{content:"";flex:1;height:1px;background:var(--hair)}
+
+  .action-card{background:#16130F;border:1px solid var(--hair);border-radius:4px;padding:24px 26px;margin-bottom:14px}
+  .action-card .ac-num{font-family:var(--serif);font-size:13px;color:var(--accent);letter-spacing:.2em;font-weight:700}
+  .action-card .ac-title{font-size:17px;font-weight:700;color:var(--ink);margin:6px 0 14px;font-family:var(--serif)}
+  .action-card .ac-seg{margin-bottom:12px}
+  .action-card .ac-seg:last-child{margin-bottom:0}
+  .action-card .ac-seg .seg-lbl{display:block;font-size:10px;font-weight:600;letter-spacing:.28em;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+  .action-card .ac-seg p{font-size:14px;color:var(--ink);line-height:1.75;max-width:45em}
+  .action-card .ac-seg p strong{color:var(--accent);font-weight:600}
+
+  .signals{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .signal{background:#16130F;border:1px solid var(--hair);border-radius:4px;padding:20px 22px}
+  .signal .s-tag{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.22em;color:var(--accent);text-transform:uppercase;margin-bottom:12px;padding-bottom:4px;border-bottom:1px solid var(--accent)}
+  .signal .s-title{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:8px;line-height:1.5;font-family:var(--serif)}
+  .signal .s-desc{font-size:13px;color:var(--muted);line-height:1.7}
+
+  .story{padding:28px 0;border-bottom:1px solid var(--hair);scroll-margin-top:20px}
+  .story:first-of-type{padding-top:8px}
+  .story-head{display:flex;align-items:flex-start;gap:18px;margin-bottom:18px}
+  .story .s-num{font-family:var(--serif);font-size:13px;color:var(--accent);letter-spacing:.14em;font-weight:700;line-height:1.6;flex-shrink:0;padding-top:4px}
+  .story .s-title{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--ink);line-height:1.45;letter-spacing:.01em}
+  .story .s-title:hover{color:var(--accent)}
+  .story .s-src{margin-top:8px;font-size:11.5px;color:var(--faint);letter-spacing:.06em}
+  .story .s-src .sep{color:var(--faint);margin:0 8px}
+  .story .s-src a:hover{color:var(--accent)}
+  .field{display:grid;grid-template-columns:88px 1fr;gap:18px;padding:12px 0 12px 4px}
+  .field .f-lbl{font-size:10.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;padding-top:5px}
+  .field .f-lbl .f-en{display:block;font-size:9px;letter-spacing:.3em;color:var(--faint);font-weight:500;margin-top:2px}
+  .field .f-body{font-size:14px;color:var(--ink);line-height:1.8;max-width:46em}
+  .field .f-body strong{color:var(--accent);font-weight:600}
+  .field.sec .f-lbl{color:var(--muted)}
+  .field.judge .f-lbl{color:var(--accent)}
+  .field.act .f-lbl{color:var(--muted)}
+  .field.judge .f-body{color:var(--muted)}
+  .field.act .f-body{border-left:2px solid var(--accent);padding-left:14px}
+
+  .read{margin-top:4px}
+  .read-item{display:grid;grid-template-columns:96px 1fr;gap:18px;padding:15px 4px;border-bottom:1px solid var(--hair);transition:background .2s,padding-left .2s}
+  .read-item:hover{background:var(--accent-wash);padding-left:12px}
+  .read-item .r-src{font-size:11px;letter-spacing:.18em;color:var(--accent);text-transform:uppercase;font-weight:600}
+  .read-item .r-title{font-size:14.5px;color:var(--ink);line-height:1.6}
+  .read-item:hover .r-title{color:var(--accent)}
+
+  .insight-block{padding:24px 26px;margin-bottom:14px;background:#16130F;border:1px solid var(--hair);border-left:3px solid var(--accent);border-radius:4px}
+  .insight-block h3{font-size:12px;font-weight:600;letter-spacing:.2em;color:var(--accent);text-transform:uppercase;margin-bottom:14px}
+  .insight-block p{font-size:14px;color:var(--ink);line-height:1.85;max-width:48em}
+  .insight-block .lbl{color:var(--muted);font-weight:600}
+
+  .footer{margin-top:72px;padding-top:34px;border-top:1px solid var(--hair);text-align:center}
+  .footer .f-main{font-family:var(--serif);font-size:14px;color:var(--ink);letter-spacing:.08em}
+  .footer .f-copy{font-size:11.5px;color:var(--faint);margin-top:16px;font-variant-numeric:tabular-nums;letter-spacing:.06em}
+  .footer .f-copy a{color:var(--muted);text-decoration:underline}
+  .footer .f-copy a:hover{color:var(--accent)}
+
+  .reveal{opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  /* ── 自适应：同一页面按屏幕宽度自动重排（桌面 / 平板 / 手机） ── */
+  @media (max-width:900px){
+    .container{padding:0 22px 84px}
+    .masthead{padding:44px 0 26px}
+    .sec-head{margin:40px 0 18px}
+    .lead{padding:26px 0 26px 22px}
+    .field{grid-template-columns:76px 1fr;gap:14px}
+    .read-item{grid-template-columns:82px 1fr;gap:14px}
+  }
+  @media (max-width:600px){
+    .container{padding:0 18px 64px}
+    body{line-height:1.75}
+    .masthead{padding:32px 0 20px}
+    .kicker{letter-spacing:.3em;padding:12px 0 10px}
+    .edition{padding:12px 0 14px}
+    .edition .prev{display:block;margin:6px 0 0}
+    .lead{padding:22px 0 22px 16px;margin:6px 0 4px;border-left-width:2px}
+    .lead-label{letter-spacing:.24em;margin-bottom:10px}
+    .lead-title{font-size:clamp(20px,5.8vw,25px)}
+    .sec-head{margin:34px 0 14px;gap:10px}
+    .sec-head .en{letter-spacing:.28em}
+    .sec-head h2{font-size:19px}
+    .signals{grid-template-columns:1fr;gap:10px}
+    .signal{padding:16px 16px}
+    .action-card,.insight-block{padding:18px 17px;border-radius:3px}
+    .action-card .ac-seg p,.insight-block p{font-size:13.5px;line-height:1.72}
+    .story{padding:22px 0}
+    .story-head{flex-direction:column;gap:6px;margin-bottom:14px}
+    .story .s-title{font-size:17.5px}
+    .field{grid-template-columns:1fr;gap:2px;padding:10px 0}
+    .field .f-lbl{padding-top:0}
+    .field .f-lbl .f-en{display:inline;margin:0 0 0 6px}
+    .field .f-body{font-size:13.5px;line-height:1.75}
+    .field.act .f-body{padding-left:12px}
+    .read-item{grid-template-columns:1fr;gap:4px;padding:13px 2px}
+    .read-item:hover{padding-left:2px}
+    .footer{margin-top:52px;padding-top:26px}
+  }
+  @media (max-width:380px){
+    .container{padding:0 14px 56px}
+    .wordmark{letter-spacing:.02em}
+    .story .s-title{font-size:16.5px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="masthead">
+    <div class="rule"></div>
+    <div class="kicker">实体商业 · 每日内参</div>
+    <h1 class="wordmark">老许聊实体<span class="dot">.</span></h1>
+    <div class="edition">第 164 期　·　2026年12月06日　·　每日更新<a class="prev" href="../2026-12-05/">← 上一期</a></div>
+    <div class="rule"></div>
+  </header>
+
+  <div class="lead reveal">
+    <div class="lead-label">今日头条 · TODAY</div>
+    <div class="lead-title">城市更新全面推进，公益面馆停业，绝味收购棒棒鸡，水果摊颜值走红，娃哈哈薪资争议</div>
+    <div class="lead-meta">2026年12月06日　·　阅读约 6 分钟　·　共 8 条</div>
+  </div>
+  <div class="sec-head reveal"><span class="en">Action</span><h2>今日行动建议</h2></div>
+  <div class="action-card reveal">
+    <div class="ac-num">01</div>
+    <div class="ac-title">别把公益当商业模式</div>
+    <div class="ac-seg"><span class="seg-lbl">现象</span><p>南京零元面馆殷巷店暂停营业，免费模式难以为继，转向经营调整</p></div>
+    <div class="ac-seg"><span class="seg-lbl">判断</span><p>免费能聚人气，但房租、人工、食材都是硬成本，靠情怀补不上窟窿，停业是模式问题不是运气问题</p></div>
+    <div class="ac-seg"><span class="seg-lbl">动作</span><p>做公益要**先算清谁买单**：把免费做成限时限量的引流品，主力收入靠正常客单，别让善意拖垮现金流</p></div>
+  </div>
+  <div class="action-card reveal">
+    <div class="ac-num">02</div>
+    <div class="ac-title">盯紧城市更新的铺位窗口</div>
+    <div class="ac-seg"><span class="seg-lbl">现象</span><p>城市更新迈入全面推进新阶段，老城区、老商圈改造提速</p></div>
+    <div class="ac-seg"><span class="seg-lbl">判断</span><p>更新期是租金洼地和客流重构期，早进场能拿好位置，晚进场只能接高价二手铺</p></div>
+    <div class="ac-seg"><span class="seg-lbl">动作</span><p>主动去街道、城投打听改造清单，**在改造公示前锁定意向铺**，同时评估施工期断流的承受力</p></div>
+  </div>
+  <div class="action-card reveal">
+    <div class="ac-num">03</div>
+    <div class="ac-title">流量来了要接得住</div>
+    <div class="ac-seg"><span class="seg-lbl">现象</span><p>长沙水果摊主因颜值走红，短期客流暴增</p></div>
+    <div class="ac-seg"><span class="seg-lbl">判断</span><p>颜值流量是脉冲，没有产品和复购承接，热度退去后连老客都留不住</p></div>
+    <div class="ac-seg"><span class="seg-lbl">动作</span><p>趁热度**把路人变会员**：设社群、做套餐、标好品质卖点，别只顾拍照不顾称重和售后</p></div>
+  </div>
+  <div class="sec-head reveal"><span class="en">Signals</span><h2>信号速览</h2></div>
+  <div class="signals reveal">
+    <div class="signal"><span class="s-tag">城市更新</span><div class="s-title">选址逻辑要变</div><div class="s-desc">存量改造提速，老商圈与老社区迎来重新洗牌</div></div>
+    <div class="signal"><span class="s-tag">公益模式</span><div class="s-title">免费难持续</div><div class="s-desc">零元面馆停业，善意撑不起房租与人工</div></div>
+    <div class="signal"><span class="s-tag">流量颜值</span><div class="s-title">摊主靠脸出圈</div><div class="s-desc">水果摊因颜值走红，流量来得快也散得快</div></div>
+    <div class="signal"><span class="s-tag">并购整合</span><div class="s-title">卤味加速集中</div><div class="s-desc">绝味买亏损品牌，行业进入抄底整合期</div></div>
+  </div>
+  <div class="sec-head reveal"><span class="en">Stories</span><h2>今日 8 条要闻</h2></div>
+  <article class="story reveal" id="s01">
+    <div class="story-head">
+      <span class="s-num">01</span>
+      <div>
+        <a class="s-title" href="https://s.weibo.com/weibo?q=%23%E5%9F%8E%E5%B8%82%E6%9B%B4%E6%96%B0%E8%BF%88%E5%85%A5%E5%85%A8%E9%9D%A2%E6%8E%A8%E8%BF%9B%E6%96%B0%E9%98%B6%E6%AE%B5%23" target="_blank" rel="noopener">城市更新迈入全面推进新阶段</a>
+        <div class="s-src">微博<span class="sep">·</span><a href="https://s.weibo.com/weibo?q=%23%E5%9F%8E%E5%B8%82%E6%9B%B4%E6%96%B0%E8%BF%88%E5%85%A5%E5%85%A8%E9%9D%A2%E6%8E%A8%E8%BF%9B%E6%96%B0%E9%98%B6%E6%AE%B5%23" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">城市更新迈入全面推进新阶段，存量改造成为重点方向</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">这意味着老城区、老商圈的铺位供给和客流结构会被重新洗牌，租金和位置价值重估</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">盯住本地更新规划，**提前接触改造片区的一手铺源**，把施工期断流写进成本测算</p></div>
+  </article>
+  <article class="story reveal" id="s02">
+    <div class="story-head">
+      <span class="s-num">02</span>
+      <div>
+        <a class="s-title" href="https://www.zhihu.com/question/2111909321026151920" target="_blank" rel="noopener">南京「零元面馆」殷巷店暂停营业，从免费到经营模式调整，停业是其必然结局吗？这类公益面馆落地有哪些难点？</a>
+        <div class="s-src">知乎<span class="sep">·</span><a href="https://www.zhihu.com/question/2111909321026151920" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">南京零元面馆殷巷店暂停营业，从免费转向经营模式调整</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">公益面馆的难点在持续成本无人兜底，免费吸引的是价格敏感客群，难转化为付费复购</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">做善意营销要设边界，**免费只做引流入口**，主营收靠正常定价和会员复购撑住</p></div>
+  </article>
+  <article class="story reveal" id="s03">
+    <div class="story-head">
+      <span class="s-num">03</span>
+      <div>
+        <a class="s-title" href="https://www.zhihu.com/question/2111968947083948444" target="_blank" rel="noopener">刘冲带着 VOGUE 时尚编辑精心搭配的优衣库系列，为什么会被说土？</a>
+        <div class="s-src">知乎<span class="sep">·</span><a href="https://www.zhihu.com/question/2111968947083948444" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">刘冲与VOGUE编辑搭配的优衣库系列被评价为土</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">时尚话语权与大众审美的错位，说明联名和内容营销不等于转化，消费者只认穿得出去</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">做联名别迷信大牌背书，**先小范围试销看动销**，卖不动就及时止损</p></div>
+  </article>
+  <article class="story reveal" id="s04">
+    <div class="story-head">
+      <span class="s-num">04</span>
+      <div>
+        <a class="s-title" href="https://www.baidu.com/s?wd=%E9%95%BF%E6%B2%99%E4%B8%80%E6%B0%B4%E6%9E%9C%E6%91%8A%E4%B8%BB%E5%9B%A0%E9%A2%9C%E5%80%BC%E8%B5%B0%E7%BA%A2" target="_blank" rel="noopener">长沙一水果摊主因颜值走红</a>
+        <div class="s-src">百度热搜<span class="sep">·</span><a href="https://www.baidu.com/s?wd=%E9%95%BF%E6%B2%99%E4%B8%80%E6%B0%B4%E6%9E%9C%E6%91%8A%E4%B8%BB%E5%9B%A0%E9%A2%9C%E5%80%BC%E8%B5%B0%E7%BA%A2" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">长沙一水果摊主因颜值走红网络</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">个体流量能带来短期爆发，但水果生意拼的是新鲜度、价格和复购，流量只是放大器</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">借势做社群和会员，**把打卡客转成周边常客**，别为接流量压货导致损耗</p></div>
+  </article>
+  <article class="story reveal" id="s05">
+    <div class="story-head">
+      <span class="s-num">05</span>
+      <div>
+        <a class="s-title" href="https://www.baidu.com/s?wd=%E5%A5%B3%E5%AD%90%E7%96%97%E6%84%88%E8%AF%BE%E4%B8%8A%E5%B4%A9%E6%BA%83%E5%93%AD%E5%96%8A%E6%97%A0%E4%BA%BA%E7%AE%A1" target="_blank" rel="noopener">女子疗愈课上崩溃哭喊无人管</a>
+        <div class="s-src">百度热搜<span class="sep">·</span><a href="https://www.baidu.com/s?wd=%E5%A5%B3%E5%AD%90%E7%96%97%E6%84%88%E8%AF%BE%E4%B8%8A%E5%B4%A9%E6%BA%83%E5%93%AD%E5%96%8A%E6%97%A0%E4%BA%BA%E7%AE%A1" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">女子在疗愈课上崩溃哭喊无人管，引发对疗愈类课程安全的讨论</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">情绪疗愈类业态扩张快，但服务标准、人员资质和应急处理普遍缺失，出事就是口碑塌方</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">做体验型服务要**配应急流程和人员培训**，把免责条款和现场看护做到位</p></div>
+  </article>
+  <article class="story reveal" id="s06">
+    <div class="story-head">
+      <span class="s-num">06</span>
+      <div>
+        <a class="s-title" href="https://www.baidu.com/s?wd=%E7%BB%9D%E5%91%B3%E6%8B%9F2.64%E4%BA%BF%E4%B9%B0%E4%B8%8B%E4%BA%8F%E6%8D%9F%E2%80%9C%E6%A3%92%E6%A3%92%E9%B8%A1%E2%80%9D" target="_blank" rel="noopener">绝味拟2.64亿买下亏损“棒棒鸡”</a>
+        <div class="s-src">百度热搜<span class="sep">·</span><a href="https://www.baidu.com/s?wd=%E7%BB%9D%E5%91%B3%E6%8B%9F2.64%E4%BA%BF%E4%B9%B0%E4%B8%8B%E4%BA%8F%E6%8D%9F%E2%80%9C%E6%A3%92%E6%A3%92%E9%B8%A1%E2%80%9D" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">绝味拟以2.64亿元收购亏损的棒棒鸡品牌</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">卤味龙头在行业增速放缓时抄底整合，中小品牌和单店的生存空间会被进一步挤压</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">单店要**守住差异化口味和本地客群**，别跟巨头拼价格，拼的是复购和场景</p></div>
+  </article>
+  <article class="story reveal" id="s07">
+    <div class="story-head">
+      <span class="s-num">07</span>
+      <div>
+        <a class="s-title" href="https://www.baidu.com/s?wd=%E5%A8%83%E5%93%88%E5%93%88%E5%91%98%E5%B7%A5%E7%A7%B0%E5%AE%9E%E5%8F%91%E5%B7%A5%E8%B5%84400%E5%85%83" target="_blank" rel="noopener">娃哈哈员工称实发工资400元</a>
+        <div class="s-src">百度热搜<span class="sep">·</span><a href="https://www.baidu.com/s?wd=%E5%A8%83%E5%93%88%E5%93%88%E5%91%98%E5%B7%A5%E7%A7%B0%E5%AE%9E%E5%8F%91%E5%B7%A5%E8%B5%84400%E5%85%83" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">娃哈哈员工称实发工资仅400元</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">大企业也在压缩人力成本，薪酬争议背后是经营压力和用工合规风险的外溢</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">小店也要**把排班和薪酬算清**，旺季用人淡季控本，别靠口头承诺留人</p></div>
+  </article>
+  <article class="story reveal" id="s08">
+    <div class="story-head">
+      <span class="s-num">08</span>
+      <div>
+        <a class="s-title" href="https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E8%BD%AC%E8%BD%AC%E5%B0%B1%E4%BD%8E%E4%BB%B7%E5%9B%9E%E6%94%B65090%E6%98%BE%E5%8D%A1%E9%81%93%E6%AD%89&amp;amp;topic_id=28370778" target="_blank" rel="noopener">转转就低价回收5090显卡道歉</a>
+        <div class="s-src">贴吧<span class="sep">·</span><a href="https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E8%BD%AC%E8%BD%AC%E5%B0%B1%E4%BD%8E%E4%BB%B7%E5%9B%9E%E6%94%B65090%E6%98%BE%E5%8D%A1%E9%81%93%E6%AD%89&amp;amp;topic_id=28370778" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">转转就低价回收5090显卡一事道歉</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">回收定价不透明会迅速消耗信任，二手交易的核心是估价规则和售后保障</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">做回收或置换业务要**明码标价、留凭证**，把估价逻辑讲清楚，别让一单毁口碑</p></div>
+  </article>
+  <div class="sec-head reveal"><span class="en">Readings</span><h2>深度阅读</h2></div>
+  <div class="read reveal">
+    <a class="read-item" href="https://www.tmtpost.com/8230211.html" target="_blank" rel="noopener"><span class="r-src">钛媒体</span><span class="r-title">关店潮之后：摸索三年，超市是否摸出一条新路？</span></a>
+    <a class="read-item" href="https://www.yunyingpai.com/news/1072325.html" target="_blank" rel="noopener"><span class="r-src">运营派</span><span class="r-title">一瓶卖10亿！“土味饮料”逆势翻红，山姆、胖东来又出“断货王”</span></a>
+  </div>
+  <div class="sec-head reveal"><span class="en">Insight</span><h2>老许研判</h2></div>
+  <div class="insight-block reveal">
+    <h3>核心热点态势</h3>
+<p>圈层热点为主，无全网霸屏级实体话题，但散点信息能串成一条实体经营样本链。</p>
+<p style="margin-top:12px">【宏观主线】</p>
+<p>城市更新全面推进定调，意味着老商圈、老社区的门店租金结构和客流走向将被重估，选址逻辑要跟着拆迁与重建节奏走。</p>
+<p style="margin-top:12px">【微观领域】</p>
+<p>1. 南京零元面馆停业，免费模式跑不通，公益与经营如何平衡是硬问题；</p>
+<p>2. 优衣库联名被说土，联名不是万能药，货品匹配本地审美才是关键；</p>
+<p>3. 长沙水果摊主因颜值走红，说明线下真实人设仍是低成本获客入口；</p>
+<p>4. 绝味2.64亿收购亏损棒棒鸡，连锁扩张中买亏损资产的赌局值得警惕；</p>
+<p>5. 转转低价回收显卡道歉，回收类生意定价透明化是命门。</p>
+  </div>
+  <div class="insight-block reveal">
+    <h3>舆论风向争议</h3>
+<p style="margin-top:12px">【情绪光谱】</p>
+<p>主流对零元面馆停业表示惋惜，潜流认为免费模式违背商业常识、关店是早晚的事。</p>
+<p style="margin-top:12px">【核心矛盾】</p>
+<p>1. 公益情怀与门店盈亏能否并存；</p>
+<p>2. 颜值走红到底是可复制获客还是偶然流量；</p>
+<p>3. 大品牌收亏损资产是抄底还是接盘。</p>
+  </div>
+  <div class="insight-block reveal">
+    <h3>异动与弱信号</h3>
+<p style="margin-top:12px">【跨平台共振】</p>
+<p>零元面馆在知乎登榜第2并出现在独立展示区，同时微博城市更新排第3，两平台分别从经营样本与政策面切入实体议题，形成弱共振。颜值水果摊仅在百度单点爆发，尚未扩散到短视频平台跟进，热度易速朽。</p>
+<p style="margin-top:12px">【轨迹突变】</p>
+<p>多数话题均为单次出现、无回榜，属一次性脉冲，未见僵尸复活类信号，说明实体类议题当前缺乏持续发酵动能。</p>
+  </div>
+  <div class="insight-block reveal">
+    <h3>研判策略建议</h3>
+<p style="margin-top:12px">1. 实体商家：零元面馆的教训是免费引流必须配第二收入曲线，建议做免费小样或体验引流时，同步设计9.9元到19.9元的转化产品，单店试错成本控制在3000元以内，先跑两周看转化率再决定是否扩量。</p>
+<p style="margin-top:12px">2. 实体商家：城市更新推进期，老社区门店先别急着签三年长约，优先谈一年一签加转让条款，把押金压到两个月以内，避免拆迁或改造导致沉没成本。</p>
+<p style="margin-top:12px">3. 创业者：颜值走红类流量不可复制，可复制的是人设加固定出摊点位加短视频日更，拍摄设备用手机即可，零额外成本，重点是把线上粉丝导到线下固定位置形成复购。</p>
+<p style="margin-top:12px">4. 创业者：看到连锁巨头收购亏损品牌时保持冷静，不要跟风加盟同一体系的尾部品牌，先查该品牌单店回本周期与关店率，加盟费超过5万的先观望。</p>
+  </div>
+  <div class="insight-block reveal">
+    <h3>独立源点速览</h3>
+<p>[知乎]:</p>
+<p>零元面馆停业排第2，是唯一实体经营样本，核心看点是免费模式如何转向收费；其余多为枪械、AI、体育等泛话题，与线下商业关联度低，优衣库联名被吐槽可作货品本地化参考。</p>
+<p>[华尔街见闻]:</p>
+<p>内容集中在AI算力、加密资产与全球宏观，与实体门店经营无直接关系，仅提示消费端资金成本与流量成本可能受宏观波动影响，实体商家无需跟进操作。</p>
+  </div>
+  <footer class="footer reveal">
+    <div class="f-main">老许聊实体</div>
+    <div class="f-copy">每天 5 分钟，看透实体生意　·　第 164 期 · 2026年12月06日　·　共 8 条 / 255 条</div>
+  </footer>
+</div>
+
+<script>
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.08});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+</script>
+<script src="../../donate.js" data-donate-img="../../donate.png"></script>
+</body>
+</html>
