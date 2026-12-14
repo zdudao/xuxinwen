@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>老许聊实体 · 12月15日实体生意日报</title>
+<meta name="description" content="今日实体商业要闻速览，每天 5 分钟，看透实体生意。">
+<meta property="og:title" content="老许聊实体 · 实体生意日报">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="老许聊实体">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../donate.css">
+<style>
+  :root{
+    --bg:#100E0C; --ink:#EDE7DD; --muted:#9C9388; --faint:#635B51;
+    --hair:rgba(237,231,221,0.12); --accent:#D2553F; --accent-soft:rgba(210,85,63,0.14); --accent-wash:rgba(210,85,63,0.08);
+    --serif:'Noto Serif SC','Songti SC',serif;
+    --sans:'Inter','Noto Sans SC',-apple-system,'Microsoft YaHei',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.8;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  a{color:inherit;text-decoration:none}
+  img,svg,video{max-width:100%;height:auto}
+  ::selection{background:var(--accent);color:#fff}
+  .container{max-width:780px;margin:0 auto;padding:0 24px 96px}
+
+  .masthead{padding:56px 0 30px;text-align:center}
+  .rule{height:1px;background:var(--hair);width:100%}
+  .kicker{font-size:11px;letter-spacing:.42em;color:var(--muted);text-transform:uppercase;padding:18px 0 14px;font-weight:500}
+  .wordmark{font-family:var(--serif);font-weight:900;font-size:clamp(34px,7vw,52px);letter-spacing:.04em;line-height:1;color:var(--ink)}
+  .wordmark .dot{color:var(--accent)}
+  .edition{font-size:12.5px;letter-spacing:.18em;color:var(--faint);padding:16px 0 18px;font-variant-numeric:tabular-nums}
+  .edition .prev{margin-left:14px;font-size:11px;letter-spacing:.06em;color:var(--muted)}
+  .edition .prev:hover{color:var(--accent)}
+
+  .lead{position:relative;padding:30px 0 30px 26px;margin:8px 0 6px;border-left:3px solid var(--accent)}
+  .lead::before{content:"";position:absolute;left:-3px;top:0;width:3px;height:0;background:var(--accent);transition:height .3s ease}
+  .lead:hover::before{height:100%}
+  .lead-label{font-size:11px;letter-spacing:.34em;color:var(--accent);font-weight:600;margin-bottom:14px;text-transform:uppercase}
+  .lead-title{font-family:var(--serif);font-weight:700;font-size:clamp(22px,4.4vw,30px);line-height:1.32;color:var(--ink);margin-bottom:14px}
+  .lead-meta{font-size:12.5px;color:var(--faint);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin:48px 0 20px}
+  .sec-head .en{font-size:10px;letter-spacing:.4em;color:var(--faint);text-transform:uppercase;font-weight:500}
+  .sec-head h2{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--ink);letter-spacing:.02em}
+  .sec-head::after{content:"";flex:1;height:1px;background:var(--hair)}
+
+  .action-card{background:#16130F;border:1px solid var(--hair);border-radius:4px;padding:24px 26px;margin-bottom:14px}
+  .action-card .ac-num{font-family:var(--serif);font-size:13px;color:var(--accent);letter-spacing:.2em;font-weight:700}
+  .action-card .ac-title{font-size:17px;font-weight:700;color:var(--ink);margin:6px 0 14px;font-family:var(--serif)}
+  .action-card .ac-seg{margin-bottom:12px}
+  .action-card .ac-seg:last-child{margin-bottom:0}
+  .action-card .ac-seg .seg-lbl{display:block;font-size:10px;font-weight:600;letter-spacing:.28em;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+  .action-card .ac-seg p{font-size:14px;color:var(--ink);line-height:1.75;max-width:45em}
+  .action-card .ac-seg p strong{color:var(--accent);font-weight:600}
+
+  .signals{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .signal{background:#16130F;border:1px solid var(--hair);border-radius:4px;padding:20px 22px}
+  .signal .s-tag{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.22em;color:var(--accent);text-transform:uppercase;margin-bottom:12px;padding-bottom:4px;border-bottom:1px solid var(--accent)}
+  .signal .s-title{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:8px;line-height:1.5;font-family:var(--serif)}
+  .signal .s-desc{font-size:13px;color:var(--muted);line-height:1.7}
+
+  .story{padding:28px 0;border-bottom:1px solid var(--hair);scroll-margin-top:20px}
+  .story:first-of-type{padding-top:8px}
+  .story-head{display:flex;align-items:flex-start;gap:18px;margin-bottom:18px}
+  .story .s-num{font-family:var(--serif);font-size:13px;color:var(--accent);letter-spacing:.14em;font-weight:700;line-height:1.6;flex-shrink:0;padding-top:4px}
+  .story .s-title{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--ink);line-height:1.45;letter-spacing:.01em}
+  .story .s-title:hover{color:var(--accent)}
+  .story .s-src{margin-top:8px;font-size:11.5px;color:var(--faint);letter-spacing:.06em}
+  .story .s-src .sep{color:var(--faint);margin:0 8px}
+  .story .s-src a:hover{color:var(--accent)}
+  .story .tl{margin-top:16px;padding:13px 16px;background:var(--accent-wash);border-left:2px solid var(--accent);border-radius:0 4px 4px 0}
+  .story .tl-lbl{font-size:10.5px;letter-spacing:.26em;color:var(--accent);font-weight:700;text-transform:uppercase;display:block;margin-bottom:9px}
+  .story .tl-list{display:flex;flex-direction:column;gap:7px}
+  .story .tl-item{font-size:13px;color:var(--muted);line-height:1.6;display:block;transition:color .2s}
+  .story .tl-item:hover{color:var(--accent)}
+  .story .tl-date{color:var(--faint);font-size:12px;margin-right:10px;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+  .field{display:grid;grid-template-columns:88px 1fr;gap:18px;padding:12px 0 12px 4px}
+  .field .f-lbl{font-size:10.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;padding-top:5px}
+  .field .f-lbl .f-en{display:block;font-size:9px;letter-spacing:.3em;color:var(--faint);font-weight:500;margin-top:2px}
+  .field .f-body{font-size:14px;color:var(--ink);line-height:1.8;max-width:46em}
+  .field .f-body strong{color:var(--accent);font-weight:600}
+  .field.sec .f-lbl{color:var(--muted)}
+  .field.judge .f-lbl{color:var(--accent)}
+  .field.act .f-lbl{color:var(--muted)}
+  .field.judge .f-body{color:var(--muted)}
+  .field.act .f-body{border-left:2px solid var(--accent);padding-left:14px}
+
+  .read{margin-top:4px}
+  .read-item{display:grid;grid-template-columns:96px 1fr;gap:18px;padding:15px 4px;border-bottom:1px solid var(--hair);transition:background .2s,padding-left .2s}
+  .read-item:hover{background:var(--accent-wash);padding-left:12px}
+  .read-item .r-src{font-size:11px;letter-spacing:.18em;color:var(--accent);text-transform:uppercase;font-weight:600}
+  .read-item .r-title{font-size:14.5px;color:var(--ink);line-height:1.6}
+  .read-item:hover .r-title{color:var(--accent)}
+
+  .insight-block{padding:24px 26px;margin-bottom:14px;background:#16130F;border:1px solid var(--hair);border-left:3px solid var(--accent);border-radius:4px}
+  .insight-block h3{font-size:12px;font-weight:600;letter-spacing:.2em;color:var(--accent);text-transform:uppercase;margin-bottom:14px}
+  .insight-block p{font-size:14px;color:var(--ink);line-height:1.85;max-width:48em}
+  .insight-block .lbl{color:var(--muted);font-weight:600}
+
+  .footer{margin-top:72px;padding-top:34px;border-top:1px solid var(--hair);text-align:center}
+  .footer .f-main{font-family:var(--serif);font-size:14px;color:var(--ink);letter-spacing:.08em}
+  .footer .f-copy{font-size:11.5px;color:var(--faint);margin-top:16px;font-variant-numeric:tabular-nums;letter-spacing:.06em}
+  .footer .f-copy a{color:var(--muted);text-decoration:underline}
+  .footer .f-copy a:hover{color:var(--accent)}
+
+  .reveal{opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  /* ── 自适应：同一页面按屏幕宽度自动重排（桌面 / 平板 / 手机） ── */
+  @media (max-width:900px){
+    .container{padding:0 22px 84px}
+    .masthead{padding:44px 0 26px}
+    .sec-head{margin:40px 0 18px}
+    .lead{padding:26px 0 26px 22px}
+    .field{grid-template-columns:76px 1fr;gap:14px}
+    .read-item{grid-template-columns:82px 1fr;gap:14px}
+  }
+  @media (max-width:600px){
+    .container{padding:0 18px 64px}
+    body{line-height:1.75}
+    .masthead{padding:32px 0 20px}
+    .kicker{letter-spacing:.3em;padding:12px 0 10px}
+    .edition{padding:12px 0 14px}
+    .edition .prev{display:block;margin:6px 0 0}
+    .lead{padding:22px 0 22px 16px;margin:6px 0 4px;border-left-width:2px}
+    .lead-label{letter-spacing:.24em;margin-bottom:10px}
+    .lead-title{font-size:clamp(20px,5.8vw,25px)}
+    .sec-head{margin:34px 0 14px;gap:10px}
+    .sec-head .en{letter-spacing:.28em}
+    .sec-head h2{font-size:19px}
+    .signals{grid-template-columns:1fr;gap:10px}
+    .signal{padding:16px 16px}
+    .action-card,.insight-block{padding:18px 17px;border-radius:3px}
+    .action-card .ac-seg p,.insight-block p{font-size:13.5px;line-height:1.72}
+    .story{padding:22px 0}
+    .story-head{flex-direction:column;gap:6px;margin-bottom:14px}
+    .story .s-title{font-size:17.5px}
+    .field{grid-template-columns:1fr;gap:2px;padding:10px 0}
+    .field .f-lbl{padding-top:0}
+    .field .f-lbl .f-en{display:inline;margin:0 0 0 6px}
+    .field .f-body{font-size:13.5px;line-height:1.75}
+    .field.act .f-body{padding-left:12px}
+    .read-item{grid-template-columns:1fr;gap:4px;padding:13px 2px}
+    .read-item:hover{padding-left:2px}
+    .footer{margin-top:52px;padding-top:26px}
+  }
+  @media (max-width:380px){
+    .container{padding:0 14px 56px}
+    .wordmark{letter-spacing:.02em}
+    .story .s-title{font-size:16.5px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="masthead">
+    <div class="rule"></div>
+    <div class="kicker">实体商业 · 每日内参</div>
+    <h1 class="wordmark">老许聊实体<span class="dot">.</span></h1>
+    <div class="edition">第 172 期　·　2026年12月15日　·　每日更新<a class="prev" href="../2026-12-13/23-17.html">← 上一期</a></div>
+    <div class="rule"></div>
+  </header>
+
+  <div class="lead reveal">
+    <div class="lead-label">今日头条 · TODAY</div>
+    <div class="lead-title">山姆1400亿信任溢价, 消费税后移2027落地, 深圳托育排队, 咖啡店占座判决, 金价大跌抢金饰</div>
+    <div class="lead-meta">2026年12月15日　·　阅读约 6 分钟　·　共 17 条</div>
+  </div>
+  <div class="sec-head reveal"><span class="en">Action</span><h2>今日行动建议</h2></div>
+  <div class="action-card reveal">
+    <div class="ac-num">01</div>
+    <div class="ac-title">把信任做成商品</div>
+    <div class="ac-seg"><span class="seg-lbl">现象</span><p>山姆靠严选和自有品牌做到1400亿，胖东来靠服务做到258亿，消费者愿意为“替我把关”多付钱。</p></div>
+    <div class="ac-seg"><span class="seg-lbl">判断</span><p>低价内卷之外，信任是实体店最抗打的护城河，小门店也能做局部严选。</p></div>
+    <div class="ac-seg"><span class="seg-lbl">动作</span><p>砍掉30%同质SKU，<strong>每个品类只留一款敢承诺品质的货</strong>，把选品理由写在价签上，让顾客闭眼买。</p></div>
+  </div>
+  <div class="action-card reveal">
+    <div class="ac-num">02</div>
+    <div class="ac-title">税改前重排定价</div>
+    <div class="ac-seg"><span class="seg-lbl">现象</span><p>消费税部分品目征收环节后移并下划地方，2027年起执行，买车买首饰等终端价格预期生变。</p></div>
+    <div class="ac-seg"><span class="seg-lbl">判断</span><p>税负后移会改变终端比价逻辑，提前锁价和合同条款比事后调价更重要。</p></div>
+    <div class="ac-seg"><span class="seg-lbl">动作</span><p>梳理涉及消费税的品类，<strong>在合同里写明税改调价条款</strong>，年底前锁定关键进货价，别等新规落地再补课。</p></div>
+  </div>
+  <div class="action-card reveal">
+    <div class="ac-num">03</div>
+    <div class="ac-title">社区店加服务项</div>
+    <div class="ac-seg"><span class="seg-lbl">现象</span><p>深圳人排队入“托”，托育等社区服务需求旺盛，社区商业正从卖货转向卖服务。</p></div>
+    <div class="ac-seg"><span class="seg-lbl">判断</span><p>纯卖货的社区店流量见顶，能解决刚需的服务型业态自带复购和停留时长。</p></div>
+    <div class="ac-seg"><span class="seg-lbl">动作</span><p>盘一下门店闲置时段，<strong>引入托育、代收、维修等高频服务</strong>做引流，用服务把人留下再转化商品。</p></div>
+  </div>
+  <div class="sec-head reveal"><span class="en">Signals</span><h2>信号速览</h2></div>
+  <div class="signals reveal">
+    <div class="signal"><span class="s-tag">信任溢价</span><div class="s-title">山姆胖东来破千亿</div><div class="s-desc">替消费者把关的信任感，正成为零售最硬的溢价。</div></div>
+    <div class="signal"><span class="s-tag">税改前夜</span><div class="s-title">消费税后移落定</div><div class="s-desc">2027年起征收环节后移，终端价格与经营节奏将重排。</div></div>
+    <div class="signal"><span class="s-tag">社区刚需</span><div class="s-title">深圳托育排队</div><div class="s-desc">社区商业从卖货转向卖服务，托育成引流新入口。</div></div>
+    <div class="signal"><span class="s-tag">经营边界</span><div class="s-title">占座索赔被驳回</div><div class="s-desc">法院支持商家，经营场所责任边界更清晰。</div></div>
+  </div>
+  <div class="sec-head reveal"><span class="en">Stories</span><h2>今日 17 条要闻</h2></div>
+  <article class="story reveal" id="s01">
+    <div class="story-head">
+      <span class="s-num">01</span>
+      <div>
+        <a class="s-title" href="https://www.baidu.com/s?wd=%E6%B7%B1%E5%9C%B3%E4%BA%BA%E6%8E%92%E9%98%9F%E5%85%A5%E2%80%9C%E6%89%98%E2%80%9D" target="_blank" rel="noopener">深圳人排队入“托”</a>
+        <div class="s-src">百度热搜<span class="sep">·</span><a href="https://www.baidu.com/s?wd=%E6%B7%B1%E5%9C%B3%E4%BA%BA%E6%8E%92%E9%98%9F%E5%85%A5%E2%80%9C%E6%89%98%E2%80%9D" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">深圳托育机构出现排队入托现象，托育需求旺盛到需要排队。</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">一线城市双职工家庭托育缺口大，社区商业的下一波流量入口是“解决刚需的服务”。</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">社区店老板可考察周边托育缺口，<strong>用闲置空间合作引入托育或临时看护</strong>，把人流变复购。</p></div>
+    <div class="tl"><span class="tl-lbl">前情追踪 · 2 期</span><div class="tl-list">
+<a class="tl-item" href="../2026-04-14/20-48.html"><span class="tl-date">04-14</span>单价直降2万、千人排队抢房：深圳幸福城臻园“暴力促销” 开发商被约谈</a>
+<a class="tl-item" href="../2026-04-16/13-04.html"><span class="tl-date">04-16</span>深圳楼盘大降价千人排队，开发商称回款压力大</a>
+    </div></div>
+  </article>
+  <article class="story reveal" id="s02">
+    <div class="story-head">
+      <span class="s-num">02</span>
+      <div>
+        <a class="s-title" href="https://www.zhihu.com/question/2111789302824952084" target="_blank" rel="noopener">2026 年山姆销售额破 1400 亿、胖东来破 258 亿，「替你把好关」的信任感值多少溢价？</a>
+        <div class="s-src">知乎<span class="sep">·</span><a href="https://www.zhihu.com/question/2111789302824952084" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">2026年山姆销售额破1400亿、胖东来破258亿，讨论集中在“替你把好关”的信任感值多少溢价。</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">两家都不是靠最低价赢，而是靠严选和体验建立信任，消费者为确定性买单。</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">小门店学不了规模，但能学<strong>局部严选</strong>：精简SKU、写清选品理由，让顾客信任你的推荐。</p></div>
+    <div class="tl"><span class="tl-lbl">前情追踪 · 4 期</span><div class="tl-list">
+<a class="tl-item" href="../2026-05-06/14-00.html"><span class="tl-date">05-06</span>2026五一档圆满收官</a>
+<a class="tl-item" href="../2026-08-20/16-24.html#s09"><span class="tl-date">08-20</span>月薪4000存款20w</a>
+<a class="tl-item" href="../2026-09-01/20-51.html#s20"><span class="tl-date">09-01</span>胖东来8月超市业态单月销售额破15亿</a>
+<a class="tl-item" href="../2026-09-10/20-27.html#s10"><span class="tl-date">09-10</span>两分钟逛明白2026年服贸会</a>
+    </div></div>
+  </article>
+  <article class="story reveal" id="s03">
+    <div class="story-head">
+      <span class="s-num">03</span>
+      <div>
+        <a class="s-title" href="https://www.baidu.com/s?wd=%E5%B1%B1%E5%A7%86399%E5%85%83%E7%9A%84%E6%8A%97%E7%82%8E%E4%B8%89%E4%BB%B6%E5%A5%97%E7%81%AB%E4%BA%86" target="_blank" rel="noopener">山姆399元的抗炎三件套火了</a>
+        <div class="s-src">百度热搜<span class="sep">·</span><a href="https://www.baidu.com/s?wd=%E5%B1%B1%E5%A7%86399%E5%85%83%E7%9A%84%E6%8A%97%E7%82%8E%E4%B8%89%E4%BB%B6%E5%A5%97%E7%81%AB%E4%BA%86" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">山姆399元抗炎三件套走红，成为社交平台热议商品。</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">健康概念商品在会员店被验证，说明消费者愿意为“有功能叙事”的食品组合付费。</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">餐饮零售可做<strong>小份量功能组合装</strong>，用场景化命名和明确功效点，别只拼价格。</p></div>
+    <div class="tl"><span class="tl-lbl">前情追踪 · 2 期</span><div class="tl-list">
+<a class="tl-item" href="../2026-11-12/17-01.html#s03"><span class="tl-date">11-12</span>山姆399元羽绒服断货供应商回应</a>
+<a class="tl-item" href="../2026-11-12/17-01.html#s05"><span class="tl-date">11-12</span>山姆399元羽绒服打脸谁</a>
+    </div></div>
+  </article>
+  <article class="story reveal" id="s04">
+    <div class="story-head">
+      <span class="s-num">04</span>
+      <div>
+        <a class="s-title" href="https://www.toutiao.com/trending/7719129340735210022/" target="_blank" rel="noopener">金价大跌 有人3万多买金饰</a>
+        <div class="s-src">今日头条<span class="sep">·</span><a href="https://www.toutiao.com/trending/7719129340735210022/" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">金价大跌期间，有人花3万多元买金饰。</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">金价波动反而刺激刚需和抄底心理，金饰消费的“情绪价值”大于投资价值。</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">珠宝、礼品类门店可借波动做<strong>以旧换新和克重优惠</strong>，抓刚需客，别赌金价方向。</p></div>
+  </article>
+  <article class="story reveal" id="s05">
+    <div class="story-head">
+      <span class="s-num">05</span>
+      <div>
+        <a class="s-title" href="https://www.baidu.com/s?wd=%E2%80%9C%E8%8B%B9%E6%9E%9C%E7%B3%96+%E4%B8%80%E6%AD%A5%E8%87%AD%E6%A3%8B%E2%80%9D" target="_blank" rel="noopener">“苹果糖 一步臭棋”</a>
+        <div class="s-src">百度热搜<span class="sep">·</span><a href="https://www.baidu.com/s?wd=%E2%80%9C%E8%8B%B9%E6%9E%9C%E7%B3%96+%E4%B8%80%E6%AD%A5%E8%87%AD%E6%A3%8B%E2%80%9D" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">“苹果糖 一步臭棋”登上热搜，引发对苹果糖产品策略的讨论。</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">大品牌的新品一旦脱离用户预期，口碑反噬很快，热点背后是消费者对“值不值”的敏感。</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">上新前先做<strong>小范围试销和差评预演</strong>，别把品牌信任押在没验证过的单品上。</p></div>
+  </article>
+  <article class="story reveal" id="s06">
+    <div class="story-head">
+      <span class="s-num">06</span>
+      <div>
+        <a class="s-title" href="https://www.baidu.com/s?wd=%E8%B1%AA%E5%8D%8E%E7%87%83%E6%B2%B9%E8%BD%A6%E8%BF%98%E8%83%BD%E5%AE%88%E4%BD%8F%E2%80%9C%E4%BB%B7%E6%A0%BC%E9%98%B2%E7%BA%BF%E2%80%9D%E5%90%97" target="_blank" rel="noopener">豪华燃油车还能守住“价格防线”吗</a>
+        <div class="s-src">百度热搜<span class="sep">·</span><a href="https://www.baidu.com/s?wd=%E8%B1%AA%E5%8D%8E%E7%87%83%E6%B2%B9%E8%BD%A6%E8%BF%98%E8%83%BD%E5%AE%88%E4%BD%8F%E2%80%9C%E4%BB%B7%E6%A0%BC%E9%98%B2%E7%BA%BF%E2%80%9D%E5%90%97" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">豪华燃油车价格防线松动，市场讨论其能否守住价格体系。</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">新能源挤压下，豪华燃油车的品牌溢价正在被重新定价，降价换量是趋势。</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">做汽车周边或高端服务的老板，<strong>提前布局新能源车主客群</strong>，别把生意绑在燃油车体系上。</p></div>
+  </article>
+  <article class="story reveal" id="s07">
+    <div class="story-head">
+      <span class="s-num">07</span>
+      <div>
+        <a class="s-title" href="https://www.baidu.com/s?wd=%E4%B8%9C%E5%8C%97%E7%AC%AC%E4%B8%80%E5%9F%8E+%E5%8F%88%E8%BF%8E%E2%80%9C%E6%A6%9C%E4%B8%80%E5%A4%A7%E5%93%A5%E2%80%9D" target="_blank" rel="noopener">东北第一城 又迎“榜一大哥”</a>
+        <div class="s-src">百度热搜<span class="sep">·</span><a href="https://www.baidu.com/s?wd=%E4%B8%9C%E5%8C%97%E7%AC%AC%E4%B8%80%E5%9F%8E+%E5%8F%88%E8%BF%8E%E2%80%9C%E6%A6%9C%E4%B8%80%E5%A4%A7%E5%93%A5%E2%80%9D" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">东北第一城又迎来“榜一大哥”，区域投资热度回升。</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">区域经济下沉与回流并行，东北核心城市的商业机会在政策与人口回流中重新被看见。</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">考虑下沉布局的老板可<strong>先看核心城市的社区商业和餐饮缺口</strong>，别一上来就铺大店。</p></div>
+  </article>
+  <article class="story reveal" id="s08">
+    <div class="story-head">
+      <span class="s-num">08</span>
+      <div>
+        <a class="s-title" href="https://www.zhihu.com/question/2044833091848496486" target="_blank" rel="noopener">那些便宜的自助餐到底是靠什么赚钱的？</a>
+        <div class="s-src">知乎<span class="sep">·</span><a href="https://www.zhihu.com/question/2044833091848496486" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">知乎讨论便宜自助餐到底靠什么赚钱。</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">低价自助的盈利靠结构设计：高毛利饮品、限时限制、动线控制，不是靠薄利多销。</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">做自助或低价套餐，<strong>先算清高毛利品占比和翻台节奏</strong>，别只盯客单价。</p></div>
+    <div class="tl"><span class="tl-lbl">前情追踪 · 3 期</span><div class="tl-list">
+<a class="tl-item" href="../2026-05-09/09-42.html"><span class="tl-date">05-09</span>股票到底是什么</a>
+<a class="tl-item" href="../2026-10-11/16-04.html#s03"><span class="tl-date">10-11</span>西西弗书店是怎么赚钱的</a>
+<a class="tl-item" href="../2026-12-11/00-11.html#s01"><span class="tl-date">12-11</span>网吧老板到底怎么赚钱</a>
+    </div></div>
+  </article>
+  <article class="story reveal" id="s09">
+    <div class="story-head">
+      <span class="s-num">09</span>
+      <div>
+        <a class="s-title" href="https://www.zhihu.com/question/2115789523837777129" target="_blank" rel="noopener">老人在咖啡店无消费占座，摔倒骨折索赔 15 万被法院驳回，这个判决结果的依据是啥？商家应该赔钱吗？</a>
+        <div class="s-src">知乎<span class="sep">·</span><a href="https://www.zhihu.com/question/2115789523837777129" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">老人在咖啡店无消费占座摔倒骨折索赔15万，法院驳回，讨论判决依据与商家责任。</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">法院支持商家，说明经营场所责任有边界，但安全保障义务仍在，关键是举证和提示。</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">门店<strong>贴好安全提示、保留监控和巡场记录</strong>，对长期占座有明确规则，出事才有底气。</p></div>
+  </article>
+  <article class="story reveal" id="s10">
+    <div class="story-head">
+      <span class="s-num">10</span>
+      <div>
+        <a class="s-title" href="https://www.toutiao.com/trending/7719083657742631462/" target="_blank" rel="noopener">有银行要求员工每天打25通营销电话</a>
+        <div class="s-src">今日头条<span class="sep">·</span><a href="https://www.toutiao.com/trending/7719083657742631462/" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">有银行要求员工每天打25通营销电话。</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">传统行业用KPI硬推电话营销，反映获客焦虑，也说明人力考核正在向“量”要结果。</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">别照搬电话轰炸，<strong>把员工时间投到能复购的私域和到店转化</strong>，考核看成交不看拨打量。</p></div>
+  </article>
+  <article class="story reveal" id="s11">
+    <div class="story-head">
+      <span class="s-num">11</span>
+      <div>
+        <a class="s-title" href="https://www.toutiao.com/trending/7719170802498670134/" target="_blank" rel="noopener">消费税改革和你的钱包有多大关系</a>
+        <div class="s-src">今日头条<span class="sep">·</span><a href="https://www.toutiao.com/trending/7719170802498670134/" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">消费税改革讨论升温，涉及征收环节后移和收入下划地方。</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">税改影响终端价格和地方财政，实体店要关注品类税负变化对定价的影响。</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">关注自己品类是否涉及，<strong>提前做价格带预案</strong>，别等供应商通知再被动调价。</p></div>
+  </article>
+  <article class="story reveal" id="s12">
+    <div class="story-head">
+      <span class="s-num">12</span>
+      <div>
+        <a class="s-title" href="https://wallstreetcn.com/articles/3788044" target="_blank" rel="noopener">财政部主管媒体：消费税部分品目征收环节后移，稳妥推进消费税收下划地方</a>
+        <div class="s-src">华尔街见闻<span class="sep">·</span><a href="https://wallstreetcn.com/articles/3788044" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">财政部主管媒体称消费税部分品目征收环节后移，稳妥推进消费税收下划地方。</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">征收环节后移意味着税在零售端更显性，地方有动力促消费，但商家价格管理更复杂。</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">零售老板要<strong>把含税价和税负明细算清楚</strong>，合同和系统价签提前适配新规。</p></div>
+  </article>
+  <article class="story reveal" id="s13">
+    <div class="story-head">
+      <span class="s-num">13</span>
+      <div>
+        <a class="s-title" href="https://www.thepaper.cn/newsDetail_forward_34695778" target="_blank" rel="noopener">明年起，我国调整部分消费税征收环节、税目、税率</a>
+        <div class="s-src">澎湃新闻<span class="sep">·</span><a href="https://www.thepaper.cn/newsDetail_forward_34695778" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">明年起我国调整部分消费税征收环节、税目、税率。</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">政策落地节奏明确，涉及品类的进货和定价窗口期就在眼前。</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">列出涉及税目的商品清单，<strong>年底前和供应商谈好调价机制</strong>，避免新规生效后扯皮。</p></div>
+  </article>
+  <article class="story reveal" id="s14">
+    <div class="story-head">
+      <span class="s-num">14</span>
+      <div>
+        <a class="s-title" href="https://www.thepaper.cn/newsDetail_forward_34623183" target="_blank" rel="noopener">海南自贸港封关满一年，变化看得见、摸得着、感受得到</a>
+        <div class="s-src">澎湃新闻<span class="sep">·</span><a href="https://www.thepaper.cn/newsDetail_forward_34623183" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">海南自贸港封关满一年，变化看得见、摸得着、感受得到。</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">封关运作满一年，海南的免税和贸易便利化红利正在释放，区域商业格局在变。</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">做进口商品或旅游零售的老板，<strong>关注海南供应链和政策红利</strong>，评估是否借道布局。</p></div>
+  </article>
+  <article class="story reveal" id="s15">
+    <div class="story-head">
+      <span class="s-num">15</span>
+      <div>
+        <a class="s-title" href="https://www.cls.cn/detail/2561417" target="_blank" rel="noopener">2027年1月1日起 我国调整部分消费税征收环节、税目、税率</a>
+        <div class="s-src">财联社热门<span class="sep">·</span><a href="https://www.cls.cn/detail/2561417" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">2027年1月1日起我国调整部分消费税征收环节、税目、税率。</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">执行时间明确到2027年，给了商家一年多的准备期，早准备早主动。</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">把税改节点写进明年经营计划，<strong>分阶段测试新价格带</strong>，别到2026年底才动手。</p></div>
+    <div class="tl"><span class="tl-lbl">前情追踪 · 1 期</span><div class="tl-list">
+<a class="tl-item" href="../2026-04-13/13-12.html"><span class="tl-date">04-13</span>5月1日起医疗回扣入刑</a>
+    </div></div>
+  </article>
+  <article class="story reveal" id="s16">
+    <div class="story-head">
+      <span class="s-num">16</span>
+      <div>
+        <a class="s-title" href="https://s.weibo.com/weibo?q=%23%E4%B9%B0%E8%BD%A6%E4%B9%B0%E9%A6%96%E9%A5%B0%E6%B6%88%E8%B4%B9%E7%A8%8E%E6%96%B0%E8%A7%84%E6%9D%A5%E4%BA%86%23" target="_blank" rel="noopener">买车买首饰消费税新规来了</a>
+        <div class="s-src">微博<span class="sep">·</span><a href="https://s.weibo.com/weibo?q=%23%E4%B9%B0%E8%BD%A6%E4%B9%B0%E9%A6%96%E9%A5%B0%E6%B6%88%E8%B4%B9%E7%A8%8E%E6%96%B0%E8%A7%84%E6%9D%A5%E4%BA%86%23" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">买车买首饰消费税新规来了，登上微博热搜。</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">汽车和首饰是消费税敏感品类，新规直接影响终端报价和消费者决策。</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">汽车、珠宝门店要<strong>提前备好新规解释话术和报价单</strong>，把政策变化变成成交理由。</p></div>
+  </article>
+  <article class="story reveal" id="s17">
+    <div class="story-head">
+      <span class="s-num">17</span>
+      <div>
+        <a class="s-title" href="https://s.weibo.com/weibo?q=%23%E8%B0%83%E6%95%B4%E6%B6%88%E8%B4%B9%E7%A8%8E%23" target="_blank" rel="noopener">调整消费税</a>
+        <div class="s-src">微博<span class="sep">·</span><a href="https://s.weibo.com/weibo?q=%23%E8%B0%83%E6%95%B4%E6%B6%88%E8%B4%B9%E7%A8%8E%23" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">微博热议调整消费税，消费者关注对钱包的影响。</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">消费者对税改的敏感度高，商家主动解释能建立信任，也能减少成交摩擦。</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">门店可做<strong>一页纸税改说明</strong>放在收银台，把“为什么调价”讲清楚，减少顾客疑虑。</p></div>
+  </article>
+  <div class="sec-head reveal"><span class="en">Readings</span><h2>深度阅读</h2></div>
+  <div class="read reveal">
+    <a class="read-item" href="https://www.yunyingpai.com/news/1072705.html" target="_blank" rel="noopener"><span class="r-src">运营派</span><span class="r-title">AI能否让潮玩多一种活法</span></a>
+    <a class="read-item" href="https://www.tmtpost.com/8239285.html" target="_blank" rel="noopener"><span class="r-src">钛媒体</span><span class="r-title">跌破1港元沦为仙股，锅圈让“95后闺女”管起了财务</span></a>
+  </div>
+  <div class="sec-head reveal"><span class="en">Insight</span><h2>老许研判</h2></div>
+  <div class="insight-block reveal">
+    <h3>核心热点态势</h3>
+<p style="margin-top:12px">破圈扩散：消费税改革成全网主线，实体商家需提前拆解成本传导链。</p>
+<p style="margin-top:12px">【宏观主线】</p>
+<p>征收环节后移直接推高零售端进货价与定价复杂度，下沉市场对价格敏感度更高。</p>
+<p style="margin-top:12px">【微观领域】</p>
+<p>1. 山姆1400亿、胖东来258亿验证“信任溢价”是线下获客硬通货；</p>
+<p>2. 深圳“托育排队”提示社区服务型业态刚需旺；</p>
+<p>3. 东北人口回流带火本地商业。对商家启示：要么做极致信任，要么做极致便利。</p>
+  </div>
+  <div class="insight-block reveal">
+    <h3>舆论风向争议</h3>
+<p style="margin-top:12px">【情绪光谱】</p>
+<p>主流叫好“消费税下划地方”利好地方财政，潜流担忧成本转嫁埋单。</p>
+<p style="margin-top:12px">【核心矛盾】</p>
+<p>1. 商家怕进货价涨、消费者怕终端提价；</p>
+<p>2. 便宜自助餐靠“预制菜+高压周转”赚钱被质疑缩水；</p>
+<p>3. 咖啡店占座索赔案引发“开门做生意要不要设门槛”的争执。</p>
+  </div>
+  <div class="insight-block reveal">
+    <h3>异动与弱信号</h3>
+<p style="margin-top:12px">跨平台共振：消费税在微博、财联社、华尔街见闻同步登顶，属政策脉冲式爆发。异动：知乎“消费税部分品目征收后移”3小时内连跳3位，问答热度在爬升；“山姆399元抗炎套装”从知乎溢价讨论扩散到百度搜索，说明健康概念正从内容平台向搜索转化，是线下选品可跟的早期信号。其余单平台热点无共振。</p>
+  </div>
+  <div class="insight-block reveal">
+    <h3>研判策略建议</h3>
+<p style="margin-top:12px">后续推演：消费税细则落地前有3-6个月囤货调价窗口，地方为抢税源可能加码本地促销。</p>
+<p style="margin-top:12px">1. 实体商家：立即梳理主力SKU税额敏感度，高税目商品控库存、提前锁价，低税目快消品加陈列，成本门槛为零，纯人工盘库存。</p>
+<p style="margin-top:12px">2. 创业者：别碰重资产，盯社区托育、宠物、健康检测等高频刚需小业态，试错一个摊位或一间30平小店即可跑模型，启动控制在3-5万。</p>
+<p style="margin-top:12px">3. 餐饮老板：学自助餐标准化供应链但别降品质口碑，信任感就是复购。</p>
+  </div>
+  <div class="insight-block reveal">
+    <h3>独立源点速览</h3>
+<p>[知乎]:</p>
+<p>消费税后移问题3小时升至第3位，溢价信任消费与便宜自助餐盈利模式是实体商家最该看的两个微观样本；其余多为AI与教育社会议题，与实体商业关联弱。</p>
+<p>[华尔街见闻]:</p>
+<p>社融1.6万亿但M2-M1剪刀差扩大，钱在活期里空转；消费税下划地方是实体成本端最直接变量，其余多为AI产业链动态，可作背景参考。</p>
+  </div>
+  <footer class="footer reveal">
+    <div class="f-main">老许聊实体</div>
+    <div class="f-copy">每天 5 分钟，看透实体生意　·　第 172 期 · 2026年12月15日　·　共 17 条 / 255 条</div>
+  </footer>
+</div>
+
+<script>
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.08});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+</script>
+<script src="../../donate.js" data-donate-img="../../donate.png"></script>
+</body>
+</html>
