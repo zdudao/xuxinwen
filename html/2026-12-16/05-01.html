@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>老许聊实体 · 12月16日实体生意日报</title>
+<meta name="description" content="今日实体商业要闻速览，每天 5 分钟，看透实体生意。">
+<meta property="og:title" content="老许聊实体 · 实体生意日报">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="老许聊实体">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../donate.css">
+<style>
+  :root{
+    --bg:#100E0C; --ink:#EDE7DD; --muted:#9C9388; --faint:#635B51;
+    --hair:rgba(237,231,221,0.12); --accent:#D2553F; --accent-soft:rgba(210,85,63,0.14); --accent-wash:rgba(210,85,63,0.08);
+    --serif:'Noto Serif SC','Songti SC',serif;
+    --sans:'Inter','Noto Sans SC',-apple-system,'Microsoft YaHei',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.8;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  a{color:inherit;text-decoration:none}
+  img,svg,video{max-width:100%;height:auto}
+  ::selection{background:var(--accent);color:#fff}
+  .container{max-width:780px;margin:0 auto;padding:0 24px 96px}
+
+  .masthead{padding:56px 0 30px;text-align:center}
+  .rule{height:1px;background:var(--hair);width:100%}
+  .kicker{font-size:11px;letter-spacing:.42em;color:var(--muted);text-transform:uppercase;padding:18px 0 14px;font-weight:500}
+  .wordmark{font-family:var(--serif);font-weight:900;font-size:clamp(34px,7vw,52px);letter-spacing:.04em;line-height:1;color:var(--ink)}
+  .wordmark .dot{color:var(--accent)}
+  .edition{font-size:12.5px;letter-spacing:.18em;color:var(--faint);padding:16px 0 18px;font-variant-numeric:tabular-nums}
+  .edition .prev{margin-left:14px;font-size:11px;letter-spacing:.06em;color:var(--muted)}
+  .edition .prev:hover{color:var(--accent)}
+
+  .lead{position:relative;padding:30px 0 30px 26px;margin:8px 0 6px;border-left:3px solid var(--accent)}
+  .lead::before{content:"";position:absolute;left:-3px;top:0;width:3px;height:0;background:var(--accent);transition:height .3s ease}
+  .lead:hover::before{height:100%}
+  .lead-label{font-size:11px;letter-spacing:.34em;color:var(--accent);font-weight:600;margin-bottom:14px;text-transform:uppercase}
+  .lead-title{font-family:var(--serif);font-weight:700;font-size:clamp(22px,4.4vw,30px);line-height:1.32;color:var(--ink);margin-bottom:14px}
+  .lead-meta{font-size:12.5px;color:var(--faint);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin:48px 0 20px}
+  .sec-head .en{font-size:10px;letter-spacing:.4em;color:var(--faint);text-transform:uppercase;font-weight:500}
+  .sec-head h2{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--ink);letter-spacing:.02em}
+  .sec-head::after{content:"";flex:1;height:1px;background:var(--hair)}
+
+  .action-card{background:#16130F;border:1px solid var(--hair);border-radius:4px;padding:24px 26px;margin-bottom:14px}
+  .action-card .ac-num{font-family:var(--serif);font-size:13px;color:var(--accent);letter-spacing:.2em;font-weight:700}
+  .action-card .ac-title{font-size:17px;font-weight:700;color:var(--ink);margin:6px 0 14px;font-family:var(--serif)}
+  .action-card .ac-seg{margin-bottom:12px}
+  .action-card .ac-seg:last-child{margin-bottom:0}
+  .action-card .ac-seg .seg-lbl{display:block;font-size:10px;font-weight:600;letter-spacing:.28em;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+  .action-card .ac-seg p{font-size:14px;color:var(--ink);line-height:1.75;max-width:45em}
+  .action-card .ac-seg p strong{color:var(--accent);font-weight:600}
+
+  .signals{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .signal{background:#16130F;border:1px solid var(--hair);border-radius:4px;padding:20px 22px}
+  .signal .s-tag{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.22em;color:var(--accent);text-transform:uppercase;margin-bottom:12px;padding-bottom:4px;border-bottom:1px solid var(--accent)}
+  .signal .s-title{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:8px;line-height:1.5;font-family:var(--serif)}
+  .signal .s-desc{font-size:13px;color:var(--muted);line-height:1.7}
+
+  .story{padding:28px 0;border-bottom:1px solid var(--hair);scroll-margin-top:20px}
+  .story:first-of-type{padding-top:8px}
+  .story-head{display:flex;align-items:flex-start;gap:18px;margin-bottom:18px}
+  .story .s-num{font-family:var(--serif);font-size:13px;color:var(--accent);letter-spacing:.14em;font-weight:700;line-height:1.6;flex-shrink:0;padding-top:4px}
+  .story .s-title{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--ink);line-height:1.45;letter-spacing:.01em}
+  .story .s-title:hover{color:var(--accent)}
+  .story .s-src{margin-top:8px;font-size:11.5px;color:var(--faint);letter-spacing:.06em}
+  .story .s-src .sep{color:var(--faint);margin:0 8px}
+  .story .s-src a:hover{color:var(--accent)}
+  .story .tl{margin-top:16px;padding:13px 16px;background:var(--accent-wash);border-left:2px solid var(--accent);border-radius:0 4px 4px 0}
+  .story .tl-lbl{font-size:10.5px;letter-spacing:.26em;color:var(--accent);font-weight:700;text-transform:uppercase;display:block;margin-bottom:9px}
+  .story .tl-list{display:flex;flex-direction:column;gap:7px}
+  .story .tl-item{font-size:13px;color:var(--muted);line-height:1.6;display:block;transition:color .2s}
+  .story .tl-item:hover{color:var(--accent)}
+  .story .tl-date{color:var(--faint);font-size:12px;margin-right:10px;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+  .field{display:grid;grid-template-columns:88px 1fr;gap:18px;padding:12px 0 12px 4px}
+  .field .f-lbl{font-size:10.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;padding-top:5px}
+  .field .f-lbl .f-en{display:block;font-size:9px;letter-spacing:.3em;color:var(--faint);font-weight:500;margin-top:2px}
+  .field .f-body{font-size:14px;color:var(--ink);line-height:1.8;max-width:46em}
+  .field .f-body strong{color:var(--accent);font-weight:600}
+  .field.sec .f-lbl{color:var(--muted)}
+  .field.judge .f-lbl{color:var(--accent)}
+  .field.act .f-lbl{color:var(--muted)}
+  .field.judge .f-body{color:var(--muted)}
+  .field.act .f-body{border-left:2px solid var(--accent);padding-left:14px}
+
+  .read{margin-top:4px}
+  .read-item{display:grid;grid-template-columns:96px 1fr;gap:18px;padding:15px 4px;border-bottom:1px solid var(--hair);transition:background .2s,padding-left .2s}
+  .read-item:hover{background:var(--accent-wash);padding-left:12px}
+  .read-item .r-src{font-size:11px;letter-spacing:.18em;color:var(--accent);text-transform:uppercase;font-weight:600}
+  .read-item .r-title{font-size:14.5px;color:var(--ink);line-height:1.6}
+  .read-item:hover .r-title{color:var(--accent)}
+
+  .insight-block{padding:24px 26px;margin-bottom:14px;background:#16130F;border:1px solid var(--hair);border-left:3px solid var(--accent);border-radius:4px}
+  .insight-block h3{font-size:12px;font-weight:600;letter-spacing:.2em;color:var(--accent);text-transform:uppercase;margin-bottom:14px}
+  .insight-block p{font-size:14px;color:var(--ink);line-height:1.85;max-width:48em}
+  .insight-block .lbl{color:var(--muted);font-weight:600}
+
+  .footer{margin-top:72px;padding-top:34px;border-top:1px solid var(--hair);text-align:center}
+  .footer .f-main{font-family:var(--serif);font-size:14px;color:var(--ink);letter-spacing:.08em}
+  .footer .f-copy{font-size:11.5px;color:var(--faint);margin-top:16px;font-variant-numeric:tabular-nums;letter-spacing:.06em}
+  .footer .f-copy a{color:var(--muted);text-decoration:underline}
+  .footer .f-copy a:hover{color:var(--accent)}
+
+  .reveal{opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  /* ── 自适应：同一页面按屏幕宽度自动重排（桌面 / 平板 / 手机） ── */
+  @media (max-width:900px){
+    .container{padding:0 22px 84px}
+    .masthead{padding:44px 0 26px}
+    .sec-head{margin:40px 0 18px}
+    .lead{padding:26px 0 26px 22px}
+    .field{grid-template-columns:76px 1fr;gap:14px}
+    .read-item{grid-template-columns:82px 1fr;gap:14px}
+  }
+  @media (max-width:600px){
+    .container{padding:0 18px 64px}
+    body{line-height:1.75}
+    .masthead{padding:32px 0 20px}
+    .kicker{letter-spacing:.3em;padding:12px 0 10px}
+    .edition{padding:12px 0 14px}
+    .edition .prev{display:block;margin:6px 0 0}
+    .lead{padding:22px 0 22px 16px;margin:6px 0 4px;border-left-width:2px}
+    .lead-label{letter-spacing:.24em;margin-bottom:10px}
+    .lead-title{font-size:clamp(20px,5.8vw,25px)}
+    .sec-head{margin:34px 0 14px;gap:10px}
+    .sec-head .en{letter-spacing:.28em}
+    .sec-head h2{font-size:19px}
+    .signals{grid-template-columns:1fr;gap:10px}
+    .signal{padding:16px 16px}
+    .action-card,.insight-block{padding:18px 17px;border-radius:3px}
+    .action-card .ac-seg p,.insight-block p{font-size:13.5px;line-height:1.72}
+    .story{padding:22px 0}
+    .story-head{flex-direction:column;gap:6px;margin-bottom:14px}
+    .story .s-title{font-size:17.5px}
+    .field{grid-template-columns:1fr;gap:2px;padding:10px 0}
+    .field .f-lbl{padding-top:0}
+    .field .f-lbl .f-en{display:inline;margin:0 0 0 6px}
+    .field .f-body{font-size:13.5px;line-height:1.75}
+    .field.act .f-body{padding-left:12px}
+    .read-item{grid-template-columns:1fr;gap:4px;padding:13px 2px}
+    .read-item:hover{padding-left:2px}
+    .footer{margin-top:52px;padding-top:26px}
+  }
+  @media (max-width:380px){
+    .container{padding:0 14px 56px}
+    .wordmark{letter-spacing:.02em}
+    .story .s-title{font-size:16.5px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="masthead">
+    <div class="rule"></div>
+    <div class="kicker">实体商业 · 每日内参</div>
+    <h1 class="wordmark">老许聊实体<span class="dot">.</span></h1>
+    <div class="edition">第 173 期　·　2026年12月16日　·　每日更新<a class="prev" href="../2026-12-15/00-38.html">← 上一期</a></div>
+    <div class="rule"></div>
+  </header>
+
+  <div class="lead reveal">
+    <div class="lead-label">今日头条 · TODAY</div>
+    <div class="lead-title">存量房时代，网红店退潮，保洁月薪八千，冬装充电宝新标，实体店如何求生？</div>
+    <div class="lead-meta">2026年12月16日　·　阅读约 6 分钟　·　共 10 条</div>
+  </div>
+  <div class="sec-head reveal"><span class="en">Action</span><h2>今日行动建议</h2></div>
+  <div class="action-card reveal">
+    <div class="ac-num">01</div>
+    <div class="ac-title">盯紧社区存量客流</div>
+    <div class="ac-seg"><span class="seg-lbl">现象</span><p>二手房交易占比过半，新房增量放缓，社区商业成主战场。</p></div>
+    <div class="ac-seg"><span class="seg-lbl">判断</span><p>选址逻辑从追新盘转向挖存量，社区店更抗周期。</p></div>
+    <div class="ac-seg"><span class="seg-lbl">动作</span><p>重新评估门店周边<strong>二手房成交与入住率</strong>，优先布局成熟社区，<strong>减少对新建商圈依赖</strong>。</p></div>
+  </div>
+  <div class="action-card reveal">
+    <div class="ac-num">02</div>
+    <div class="ac-title">别迷信网红加盟</div>
+    <div class="ac-seg"><span class="seg-lbl">现象</span><p>贤合庄从800家缩至十几家，明星餐饮加盟神话破灭。</p></div>
+    <div class="ac-seg"><span class="seg-lbl">判断</span><p>加盟品牌若只靠流量不靠产品，闭店潮是必然。</p></div>
+    <div class="ac-seg"><span class="seg-lbl">动作</span><p>加盟前查<strong>品牌直营店存活率</strong>，算清<strong>供应链毛利</strong>，别为明星光环付溢价。</p></div>
+  </div>
+  <div class="action-card reveal">
+    <div class="ac-num">03</div>
+    <div class="ac-title">用工成本要算细账</div>
+    <div class="ac-seg"><span class="seg-lbl">现象</span><p>胖东来保洁月薪八九千，员工打包餐食被通报引争议。</p></div>
+    <div class="ac-seg"><span class="seg-lbl">判断</span><p>高薪与严管并存，实体店需在效率和人情间找平衡。</p></div>
+    <div class="ac-seg"><span class="seg-lbl">动作</span><p>用<strong>排班优化</strong>替代盲目加薪，用<strong>透明制度</strong>替代突击处罚，稳住核心员工。</p></div>
+  </div>
+  <div class="sec-head reveal"><span class="en">Signals</span><h2>信号速览</h2></div>
+  <div class="signals reveal">
+    <div class="signal"><span class="s-tag">存量时代</span><div class="s-title">二手房占比过半</div><div class="s-desc">楼市进入存量时代，社区商业价值凸显。</div></div>
+    <div class="signal"><span class="s-tag">网红退潮</span><div class="s-title">贤合庄仅剩十几家</div><div class="s-desc">明星餐饮泡沫破裂，加盟模式遭遇信任危机。</div></div>
+    <div class="signal"><span class="s-tag">用工分化</span><div class="s-title">保洁月薪八九千</div><div class="s-desc">胖东来高薪引热议，实体店用工成本压力加大。</div></div>
+    <div class="signal"><span class="s-tag">新标落地</span><div class="s-title">充电宝卖400元</div><div class="s-desc">新国标推高成本，小商户进货需谨慎。</div></div>
+  </div>
+  <div class="sec-head reveal"><span class="en">Stories</span><h2>今日 10 条要闻</h2></div>
+  <article class="story reveal" id="s01">
+    <div class="story-head">
+      <span class="s-num">01</span>
+      <div>
+        <a class="s-title" href="https://www.thepaper.cn/newsDetail_forward_34702103" target="_blank" rel="noopener">经纬度｜二手房交易占比过半，存量活力筑基楼市信心</a>
+        <div class="s-src">澎湃新闻<span class="sep">·</span><a href="https://www.thepaper.cn/newsDetail_forward_34702103" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">二手房交易占比过半，存量房市场活力成为楼市信心基础。</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">新房增量放缓，社区商业和存量改造成为实体店新机会。</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">选址时<strong>优先看二手房成交活跃的成熟社区</strong>，关注入住率和消费力。</p></div>
+    <div class="tl"><span class="tl-lbl">前情追踪 · 1 期</span><div class="tl-list">
+<a class="tl-item" href="../2026-08-05/13-18.html"><span class="tl-date">08-05</span>全国二手房交易占比超新房，存量房时代普通人应该怎么对待房产？</a>
+    </div></div>
+  </article>
+  <article class="story reveal" id="s02">
+    <div class="story-head">
+      <span class="s-num">02</span>
+      <div>
+        <a class="s-title" href="https://www.zhihu.com/question/2112241975160262952" target="_blank" rel="noopener">贤合庄关联公司被列为失信被执行人，门店从高峰期约 800 家缩至十几家，曾经的网红餐饮品牌为何走到这一步？</a>
+        <div class="s-src">知乎<span class="sep">·</span><a href="https://www.zhihu.com/question/2112241975160262952" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">贤合庄关联公司被列为失信被执行人，门店从约800家缩至十几家。</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">明星餐饮靠流量起势，但加盟管控和产品力不足导致快速崩塌。</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">加盟前<strong>查品牌直营店存活率</strong>和供应链，别被明星光环迷惑。</p></div>
+  </article>
+  <article class="story reveal" id="s03">
+    <div class="story-head">
+      <span class="s-num">03</span>
+      <div>
+        <a class="s-title" href="https://www.toutiao.com/trending/7719388171096769075/" target="_blank" rel="noopener">-30℃露天市场商户一站就是一天</a>
+        <div class="s-src">今日头条<span class="sep">·</span><a href="https://www.toutiao.com/trending/7719388171096769075/" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">-30℃露天市场商户一站就是一天，严寒中坚持经营。</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">极端天气下户外商户生存艰难，但也是刚需消费场景。</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">冬季户外经营<strong>备好保暖装备和热饮</strong>，可考虑<strong>短时轮岗</strong>，别硬扛。</p></div>
+  </article>
+  <article class="story reveal" id="s04">
+    <div class="story-head">
+      <span class="s-num">04</span>
+      <div>
+        <a class="s-title" href="https://s.weibo.com/weibo?q=%23%E5%BC%A0%E4%BA%AE%E7%BB%88%E4%BA%8E%E5%8E%9F%E8%B0%85%E5%BC%A0%E4%BA%AE%E9%BA%BB%E8%BE%A3%E7%83%AB%E4%BA%86%23" target="_blank" rel="noopener">张亮终于原谅张亮麻辣烫了</a>
+        <div class="s-src">微博<span class="sep">·</span><a href="https://s.weibo.com/weibo?q=%23%E5%BC%A0%E4%BA%AE%E7%BB%88%E4%BA%8E%E5%8E%9F%E8%B0%85%E5%BC%A0%E4%BA%AE%E9%BA%BB%E8%BE%A3%E7%83%AB%E4%BA%86%23" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">张亮终于原谅张亮麻辣烫了，品牌与创始人关系引发讨论。</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">品牌与创始人切割后仍能存续，说明消费者认的是产品而非名字。</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">别把品牌绑在个人IP上，<strong>把产品标准化和供应链做扎实</strong>才是长久之计。</p></div>
+    <div class="tl"><span class="tl-lbl">前情追踪 · 1 期</span><div class="tl-list">
+<a class="tl-item" href="../2026-08-13/15-41.html#s14"><span class="tl-date">08-13</span>海底捞终于原谅i人了</a>
+    </div></div>
+  </article>
+  <article class="story reveal" id="s05">
+    <div class="story-head">
+      <span class="s-num">05</span>
+      <div>
+        <a class="s-title" href="https://www.toutiao.com/trending/7719034183368966185/" target="_blank" rel="noopener">于东来称胖东来保洁月薪达到八九千</a>
+        <div class="s-src">今日头条<span class="sep">·</span><a href="https://www.toutiao.com/trending/7719034183368966185/" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">于东来称胖东来保洁月薪达到八九千，引发用工成本讨论。</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">高薪背后是高效率和高标准，不是单纯撒钱。</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">算清<strong>人效比</strong>再定薪酬，用<strong>多能工和排班优化</strong>控制成本。</p></div>
+    <div class="tl"><span class="tl-lbl">前情追踪 · 3 期</span><div class="tl-list">
+<a class="tl-item" href="../2026-09-01/20-51.html#s21"><span class="tl-date">09-01</span>于东来晒胖东来业绩</a>
+<a class="tl-item" href="../2026-11-14/16-21.html#s18"><span class="tl-date">11-14</span>于东来称胖东来将就洗发水争议出调研报告，消费者该关注哪些信息？</a>
+<a class="tl-item" href="../2026-11-22/17-07.html#s07"><span class="tl-date">11-22</span>于东来：保洁员都能拿6000元</a>
+    </div></div>
+  </article>
+  <article class="story reveal" id="s06">
+    <div class="story-head">
+      <span class="s-num">06</span>
+      <div>
+        <a class="s-title" href="https://news.ifeng.com/c/8ysWh0wfXnd" target="_blank" rel="noopener">员工在食堂打包餐食被公司通报批评，天元股份创始人回应</a>
+        <div class="s-src">凤凰网<span class="sep">·</span><a href="https://news.ifeng.com/c/8ysWh0wfXnd" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">员工在食堂打包餐食被公司通报批评，天元股份创始人回应。</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">小事上纲上线伤士气，制度执行需有温度。</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">员工福利<strong>明确边界</strong>，处罚前先<strong>沟通原因</strong>，别让制度寒了人心。</p></div>
+  </article>
+  <article class="story reveal" id="s07">
+    <div class="story-head">
+      <span class="s-num">07</span>
+      <div>
+        <a class="s-title" href="https://www.baidu.com/s?wd=%E2%80%9C%E7%BE%94%E7%BE%8A%E7%BB%92%E9%87%8C%E6%B2%A1%E7%BE%8A%E7%BB%92%E2%80%9D%E5%86%AC%E8%A3%85%E5%88%B0%E5%BA%95%E6%80%8E%E4%B9%88%E6%8C%91" target="_blank" rel="noopener">“羔羊绒里没羊绒”冬装到底怎么挑</a>
+        <div class="s-src">百度热搜<span class="sep">·</span><a href="https://www.baidu.com/s?wd=%E2%80%9C%E7%BE%94%E7%BE%8A%E7%BB%92%E9%87%8C%E6%B2%A1%E7%BE%8A%E7%BB%92%E2%80%9D%E5%86%AC%E8%A3%85%E5%88%B0%E5%BA%95%E6%80%8E%E4%B9%88%E6%8C%91" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">“羔羊绒里没羊绒”冬装被曝光，消费者如何挑选成热点。</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">成分虚标是冬装老问题，信任危机下透明标注成卖点。</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">进货<strong>索要质检报告</strong>，门店<strong>明示成分</strong>，把“真材实料”做成招牌。</p></div>
+    <div class="tl"><span class="tl-lbl">前情追踪 · 3 期</span><div class="tl-list">
+<a class="tl-item" href="../2026-09-19/14-53.html#s06"><span class="tl-date">09-19</span>女装到底怎么了</a>
+<a class="tl-item" href="../2026-12-04/10-44.html#s04"><span class="tl-date">12-04</span>槟榔行业到底怎么了</a>
+<a class="tl-item" href="../2026-12-11/00-11.html#s01"><span class="tl-date">12-11</span>网吧老板到底怎么赚钱</a>
+    </div></div>
+  </article>
+  <article class="story reveal" id="s08">
+    <div class="story-head">
+      <span class="s-num">08</span>
+      <div>
+        <a class="s-title" href="https://s.weibo.com/weibo?q=%23%E6%96%B0%E5%9B%BD%E6%A0%87%E5%85%85%E7%94%B5%E5%AE%9D%E5%8D%96%E5%88%B0400%E5%85%83%23" target="_blank" rel="noopener">新国标充电宝卖到400元</a>
+        <div class="s-src">微博<span class="sep">·</span><a href="https://s.weibo.com/weibo?q=%23%E6%96%B0%E5%9B%BD%E6%A0%87%E5%85%85%E7%94%B5%E5%AE%9D%E5%8D%96%E5%88%B0400%E5%85%83%23" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">新国标充电宝卖到400元，成本上涨引发关注。</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">新国标推高合规成本，小商户进货需警惕低价杂牌。</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">进货<strong>认准新国标标识</strong>，别贪便宜进杂牌，<strong>售后风险</strong>比差价更贵。</p></div>
+  </article>
+  <article class="story reveal" id="s09">
+    <div class="story-head">
+      <span class="s-num">09</span>
+      <div>
+        <a class="s-title" href="https://www.toutiao.com/trending/7719107599539077641/" target="_blank" rel="noopener">坦博尔上市即破发</a>
+        <div class="s-src">今日头条<span class="sep">·</span><a href="https://www.toutiao.com/trending/7719107599539077641/" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">坦博尔上市即破发，羽绒服品牌资本市场遇冷。</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">冬装赛道竞争激烈，上市不等于安全，盈利模式受质疑。</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">别盲目扩品类，<strong>聚焦核心单品</strong>和<strong>库存周转</strong>，现金流比规模重要。</p></div>
+  </article>
+  <article class="story reveal" id="s10">
+    <div class="story-head">
+      <span class="s-num">10</span>
+      <div>
+        <a class="s-title" href="https://www.cls.cn/detail/2562729" target="_blank" rel="noopener">市值站上七千亿大关！“家电一哥”股价历史新高，这些方向新高股也涌现</a>
+        <div class="s-src">财联社热门<span class="sep">·</span><a href="https://www.cls.cn/detail/2562729" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">家电一哥市值站上七千亿，股价历史新高，多方向新高股涌现。</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">家电龙头强者恒强，实体店可借势做场景化零售。</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">关注<strong>家电以旧换新政策</strong>，门店做<strong>体验式陈列</strong>，绑定龙头品牌引流。</p></div>
+  </article>
+  <div class="sec-head reveal"><span class="en">Readings</span><h2>深度阅读</h2></div>
+  <div class="read reveal">
+    <a class="read-item" href="https://www.woshipm.com/share/6510582.html" target="_blank" rel="noopener"><span class="r-src">人人都是产品经理</span><span class="r-title">实体生意赚钱的核心：前端抓流量，后端赚利润</span></a>
+    <a class="read-item" href="https://www.yunyingpai.com/news/1072757.html" target="_blank" rel="noopener"><span class="r-src">运营派</span><span class="r-title">自有品牌崛起，哪些消费品牌最容易被替代？</span></a>
+  </div>
+  <div class="sec-head reveal"><span class="en">Insight</span><h2>老许研判</h2></div>
+  <div class="insight-block reveal">
+    <h3>核心热点态势</h3>
+<p>圈层热点。实体商业今天没有全网霸屏的大事件，但散点信号都指向同一个词：成本失控。</p>
+<p style="margin-top:12px">【宏观主线】</p>
+<p>存量时代，流量、劳务、货品三层成本都在反向挤压中小商家——选址不再是等客上门，而是存量搏杀；用工要么学胖东来真给钱，要么被投诉通报，中间路线走不通。</p>
+<p style="margin-top:12px">【微观领域】</p>
+<p>1. 贤合庄从800家缩到十几家，加盟扩张靠明星背书不靠产品，是典型反面教材。</p>
+<p>2. 胖东来保洁月薪八九千被顶上热搜，说明基层用工成本已被视为标杆。</p>
+<p>3. 天元股份通报员工食堂打包，基层管理边界在撕裂。</p>
+<p>4. 羔羊绒无羊绒、充电宝新国标400元，货品信任和标准合规正变成硬支出。</p>
+  </div>
+  <div class="insight-block reveal">
+    <h3>舆论风向争议</h3>
+<p style="margin-top:12px">【情绪光谱】</p>
+<p style="margin-top:12px">主流声音：网红加盟就是割韭菜，明星开店不可信。潜流暗涌：商家抱怨并非全是模式骗局，是房租、人工吃掉利润，只骂品牌不解决问题。</p>
+<p style="margin-top:12px">【核心矛盾】</p>
+<p style="margin-top:12px">1. 明星加盟：骂品牌智商税 vs 加盟商自认没想清楚。</p>
+<p style="margin-top:12px">2. 用工：胖东来高薪被神话 vs 多数老板摊开账本：给不起。</p>
+  </div>
+  <div class="insight-block reveal">
+    <h3>异动与弱信号</h3>
+<p style="margin-top:12px">跨平台共振：贤合庄从知乎第2扩散到多平台讨论，属『死而不僵』的回榜式发酵，老新闻被翻出反复咀嚼，说明餐饮加盟暴雷情绪还没消化完。</p>
+<p style="margin-top:12px">轨迹突变：今日头条『-30℃露天市场商户一站就是一天』首次上榜第10，属于圈层共情热点，不是大热点，但最能说明零下露天的小摊主才是实体底盘的常态。</p>
+<p style="margin-top:12px">跨平台对照：充电宝新国标在微博冲到第2、冬装羊绒在百度第16，两条供应链合规信号同时出现，说明消费者对『货品真假』的敏感度在抬升。</p>
+  </div>
+  <div class="insight-block reveal">
+    <h3>研判策略建议</h3>
+<p style="margin-top:12px">后续推演：贤合庄这类话题会持续被翻出来当加盟避坑案例，餐饮加盟的『明星模式』信任度继续下滑；用工话题会从『胖东来多高』转向『怎么在给不起的前提下留人』。</p>
+<p style="margin-top:12px">1. 实体商家：别碰明星站台高加盟费的项目，省钱是把它当反面教材读——查它的关店率、查加盟商回本周期。把『打包餐食通报』当镜子，食堂和员工福利写成明文制度，别搞口头默许。成本门槛：0元，纯调研。</p>
+<p style="margin-top:12px">2. 创业者：考虑做冬装和充电宝这类合规化货品，先小批量试水，盯着新国标实施前的窗口差价，别囤大货。启动门槛：几千到一两万元试错。选址上，存量二手房交易过半意味着租房转租市场更活跃，谈铺租时把『前手违约剩余租期』作为议价筹码。</p>
+  </div>
+  <div class="insight-block reveal">
+    <h3>独立源点速览</h3>
+<p>[知乎]:</p>
+<p>贤合庄门店从800家缩到十几家排第2，是全天最硬的实体负面信号：明星加盟模式失败样本。其余多为G20、AI、娱乐话题，与实体无关。唯独『隐形肥肉』话题可顺手提醒餐饮选料，价值有限。</p>
+<p>[华尔街见闻]:</p>
+<p>全天内容集中在芯片股、AI基建、巴菲特遗嘱，与线下实体几乎零交集。唯一可借鉴的是资本环境收紧的宏观底色，提醒商家别在扩张期借高息钱。属去重补盲后确认无关，可忽略。</p>
+  </div>
+  <footer class="footer reveal">
+    <div class="f-main">老许聊实体</div>
+    <div class="f-copy">每天 5 分钟，看透实体生意　·　第 173 期 · 2026年12月16日　·　共 10 条 / 255 条</div>
+  </footer>
+</div>
+
+<script>
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.08});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+</script>
+<script src="../../donate.js" data-donate-img="../../donate.png"></script>
+</body>
+</html>
