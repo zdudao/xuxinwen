@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>老许聊实体 · 12月16日实体生意日报</title>
+<meta name="description" content="今日实体商业要闻速览，每天 5 分钟，看透实体生意。">
+<meta property="og:title" content="老许聊实体 · 实体生意日报">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="老许聊实体">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../donate.css">
+<style>
+  :root{
+    --bg:#100E0C; --ink:#EDE7DD; --muted:#9C9388; --faint:#635B51;
+    --hair:rgba(237,231,221,0.12); --accent:#D2553F; --accent-soft:rgba(210,85,63,0.14); --accent-wash:rgba(210,85,63,0.08);
+    --serif:'Noto Serif SC','Songti SC',serif;
+    --sans:'Inter','Noto Sans SC',-apple-system,'Microsoft YaHei',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.8;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  a{color:inherit;text-decoration:none}
+  img,svg,video{max-width:100%;height:auto}
+  ::selection{background:var(--accent);color:#fff}
+  .container{max-width:780px;margin:0 auto;padding:0 24px 96px}
+
+  .masthead{padding:56px 0 30px;text-align:center}
+  .rule{height:1px;background:var(--hair);width:100%}
+  .kicker{font-size:11px;letter-spacing:.42em;color:var(--muted);text-transform:uppercase;padding:18px 0 14px;font-weight:500}
+  .wordmark{font-family:var(--serif);font-weight:900;font-size:clamp(34px,7vw,52px);letter-spacing:.04em;line-height:1;color:var(--ink)}
+  .wordmark .dot{color:var(--accent)}
+  .edition{font-size:12.5px;letter-spacing:.18em;color:var(--faint);padding:16px 0 18px;font-variant-numeric:tabular-nums}
+  .edition .prev{margin-left:14px;font-size:11px;letter-spacing:.06em;color:var(--muted)}
+  .edition .prev:hover{color:var(--accent)}
+
+  .lead{position:relative;padding:30px 0 30px 26px;margin:8px 0 6px;border-left:3px solid var(--accent)}
+  .lead::before{content:"";position:absolute;left:-3px;top:0;width:3px;height:0;background:var(--accent);transition:height .3s ease}
+  .lead:hover::before{height:100%}
+  .lead-label{font-size:11px;letter-spacing:.34em;color:var(--accent);font-weight:600;margin-bottom:14px;text-transform:uppercase}
+  .lead-title{font-family:var(--serif);font-weight:700;font-size:clamp(22px,4.4vw,30px);line-height:1.32;color:var(--ink);margin-bottom:14px}
+  .lead-meta{font-size:12.5px;color:var(--faint);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin:48px 0 20px}
+  .sec-head .en{font-size:10px;letter-spacing:.4em;color:var(--faint);text-transform:uppercase;font-weight:500}
+  .sec-head h2{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--ink);letter-spacing:.02em}
+  .sec-head::after{content:"";flex:1;height:1px;background:var(--hair)}
+
+  .action-card{background:#16130F;border:1px solid var(--hair);border-radius:4px;padding:24px 26px;margin-bottom:14px}
+  .action-card .ac-num{font-family:var(--serif);font-size:13px;color:var(--accent);letter-spacing:.2em;font-weight:700}
+  .action-card .ac-title{font-size:17px;font-weight:700;color:var(--ink);margin:6px 0 14px;font-family:var(--serif)}
+  .action-card .ac-seg{margin-bottom:12px}
+  .action-card .ac-seg:last-child{margin-bottom:0}
+  .action-card .ac-seg .seg-lbl{display:block;font-size:10px;font-weight:600;letter-spacing:.28em;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+  .action-card .ac-seg p{font-size:14px;color:var(--ink);line-height:1.75;max-width:45em}
+  .action-card .ac-seg p strong{color:var(--accent);font-weight:600}
+
+  .signals{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .signal{background:#16130F;border:1px solid var(--hair);border-radius:4px;padding:20px 22px}
+  .signal .s-tag{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.22em;color:var(--accent);text-transform:uppercase;margin-bottom:12px;padding-bottom:4px;border-bottom:1px solid var(--accent)}
+  .signal .s-title{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:8px;line-height:1.5;font-family:var(--serif)}
+  .signal .s-desc{font-size:13px;color:var(--muted);line-height:1.7}
+
+  .story{padding:28px 0;border-bottom:1px solid var(--hair);scroll-margin-top:20px}
+  .story:first-of-type{padding-top:8px}
+  .story-head{display:flex;align-items:flex-start;gap:18px;margin-bottom:18px}
+  .story .s-num{font-family:var(--serif);font-size:13px;color:var(--accent);letter-spacing:.14em;font-weight:700;line-height:1.6;flex-shrink:0;padding-top:4px}
+  .story .s-title{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--ink);line-height:1.45;letter-spacing:.01em}
+  .story .s-title:hover{color:var(--accent)}
+  .story .s-src{margin-top:8px;font-size:11.5px;color:var(--faint);letter-spacing:.06em}
+  .story .s-src .sep{color:var(--faint);margin:0 8px}
+  .story .s-src a:hover{color:var(--accent)}
+  .story .tl{margin-top:16px;padding:13px 16px;background:var(--accent-wash);border-left:2px solid var(--accent);border-radius:0 4px 4px 0}
+  .story .tl-lbl{font-size:10.5px;letter-spacing:.26em;color:var(--accent);font-weight:700;text-transform:uppercase;display:block;margin-bottom:9px}
+  .story .tl-list{display:flex;flex-direction:column;gap:7px}
+  .story .tl-item{font-size:13px;color:var(--muted);line-height:1.6;display:block;transition:color .2s}
+  .story .tl-item:hover{color:var(--accent)}
+  .story .tl-date{color:var(--faint);font-size:12px;margin-right:10px;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+  .field{display:grid;grid-template-columns:88px 1fr;gap:18px;padding:12px 0 12px 4px}
+  .field .f-lbl{font-size:10.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;padding-top:5px}
+  .field .f-lbl .f-en{display:block;font-size:9px;letter-spacing:.3em;color:var(--faint);font-weight:500;margin-top:2px}
+  .field .f-body{font-size:14px;color:var(--ink);line-height:1.8;max-width:46em}
+  .field .f-body strong{color:var(--accent);font-weight:600}
+  .field.sec .f-lbl{color:var(--muted)}
+  .field.judge .f-lbl{color:var(--accent)}
+  .field.act .f-lbl{color:var(--muted)}
+  .field.judge .f-body{color:var(--muted)}
+  .field.act .f-body{border-left:2px solid var(--accent);padding-left:14px}
+
+  .read{margin-top:4px}
+  .read-item{display:grid;grid-template-columns:96px 1fr;gap:18px;padding:15px 4px;border-bottom:1px solid var(--hair);transition:background .2s,padding-left .2s}
+  .read-item:hover{background:var(--accent-wash);padding-left:12px}
+  .read-item .r-src{font-size:11px;letter-spacing:.18em;color:var(--accent);text-transform:uppercase;font-weight:600}
+  .read-item .r-title{font-size:14.5px;color:var(--ink);line-height:1.6}
+  .read-item:hover .r-title{color:var(--accent)}
+
+  .insight-block{padding:24px 26px;margin-bottom:14px;background:#16130F;border:1px solid var(--hair);border-left:3px solid var(--accent);border-radius:4px}
+  .insight-block h3{font-size:12px;font-weight:600;letter-spacing:.2em;color:var(--accent);text-transform:uppercase;margin-bottom:14px}
+  .insight-block p{font-size:14px;color:var(--ink);line-height:1.85;max-width:48em}
+  .insight-block .lbl{color:var(--muted);font-weight:600}
+
+  .footer{margin-top:72px;padding-top:34px;border-top:1px solid var(--hair);text-align:center}
+  .footer .f-main{font-family:var(--serif);font-size:14px;color:var(--ink);letter-spacing:.08em}
+  .footer .f-copy{font-size:11.5px;color:var(--faint);margin-top:16px;font-variant-numeric:tabular-nums;letter-spacing:.06em}
+  .footer .f-copy a{color:var(--muted);text-decoration:underline}
+  .footer .f-copy a:hover{color:var(--accent)}
+
+  .reveal{opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  /* ── 自适应：同一页面按屏幕宽度自动重排（桌面 / 平板 / 手机） ── */
+  @media (max-width:900px){
+    .container{padding:0 22px 84px}
+    .masthead{padding:44px 0 26px}
+    .sec-head{margin:40px 0 18px}
+    .lead{padding:26px 0 26px 22px}
+    .field{grid-template-columns:76px 1fr;gap:14px}
+    .read-item{grid-template-columns:82px 1fr;gap:14px}
+  }
+  @media (max-width:600px){
+    .container{padding:0 18px 64px}
+    body{line-height:1.75}
+    .masthead{padding:32px 0 20px}
+    .kicker{letter-spacing:.3em;padding:12px 0 10px}
+    .edition{padding:12px 0 14px}
+    .edition .prev{display:block;margin:6px 0 0}
+    .lead{padding:22px 0 22px 16px;margin:6px 0 4px;border-left-width:2px}
+    .lead-label{letter-spacing:.24em;margin-bottom:10px}
+    .lead-title{font-size:clamp(20px,5.8vw,25px)}
+    .sec-head{margin:34px 0 14px;gap:10px}
+    .sec-head .en{letter-spacing:.28em}
+    .sec-head h2{font-size:19px}
+    .signals{grid-template-columns:1fr;gap:10px}
+    .signal{padding:16px 16px}
+    .action-card,.insight-block{padding:18px 17px;border-radius:3px}
+    .action-card .ac-seg p,.insight-block p{font-size:13.5px;line-height:1.72}
+    .story{padding:22px 0}
+    .story-head{flex-direction:column;gap:6px;margin-bottom:14px}
+    .story .s-title{font-size:17.5px}
+    .field{grid-template-columns:1fr;gap:2px;padding:10px 0}
+    .field .f-lbl{padding-top:0}
+    .field .f-lbl .f-en{display:inline;margin:0 0 0 6px}
+    .field .f-body{font-size:13.5px;line-height:1.75}
+    .field.act .f-body{padding-left:12px}
+    .read-item{grid-template-columns:1fr;gap:4px;padding:13px 2px}
+    .read-item:hover{padding-left:2px}
+    .footer{margin-top:52px;padding-top:26px}
+  }
+  @media (max-width:380px){
+    .container{padding:0 14px 56px}
+    .wordmark{letter-spacing:.02em}
+    .story .s-title{font-size:16.5px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="masthead">
+    <div class="rule"></div>
+    <div class="kicker">实体商业 · 每日内参</div>
+    <h1 class="wordmark">老许聊实体<span class="dot">.</span></h1>
+    <div class="edition">第 174 期　·　2026年12月16日　·　每日更新<a class="prev" href="../2026-12-15/00-38.html">← 上一期</a></div>
+    <div class="rule"></div>
+  </header>
+
+  <div class="lead reveal">
+    <div class="lead-label">今日头条 · TODAY</div>
+    <div class="lead-title">法拍房79.6万套、房企退市、消费税调整、名创优品社保违法、预付卡退费、消费新动向</div>
+    <div class="lead-meta">2026年12月16日　·　阅读约 6 分钟　·　共 6 条</div>
+  </div>
+  <div class="sec-head reveal"><span class="en">Action</span><h2>今日行动建议</h2></div>
+  <div class="action-card reveal">
+    <div class="ac-num">01</div>
+    <div class="ac-title">盯紧法拍铺源捡漏</div>
+    <div class="ac-seg"><span class="seg-lbl">现象</span><p>法拍房数量从9千套飙至79.6万套，商业地产抛压持续加大。</p></div>
+    <div class="ac-seg"><span class="seg-lbl">判断</span><p>供给端出清才刚开始，核心地段商铺法拍价将逐步回归理性，是低成本拿铺窗口。</p></div>
+    <div class="ac-seg"><span class="seg-lbl">动作</span><p><strong>建立法拍铺源监控清单</strong>，重点盯社区底商与临街铺，算清租金回报再出手，别碰产权不清的标的。</p></div>
+  </div>
+  <div class="action-card reveal">
+    <div class="ac-num">02</div>
+    <div class="ac-title">预付卡改小额短周期</div>
+    <div class="ac-seg"><span class="seg-lbl">现象</span><p>女子在京世沙龙充值近200万质疑异常扣费，一审判退32万。</p></div>
+    <div class="ac-seg"><span class="seg-lbl">判断</span><p>大额预付卡是纠纷高发区，监管与司法都在收紧，靠预收款撑现金流的路子越来越危险。</p></div>
+    <div class="ac-seg"><span class="seg-lbl">动作</span><p><strong>把预付卡改成小额、短周期、可退</strong>，合同写清扣费规则，别用大额充值锁客。</p></div>
+  </div>
+  <div class="action-card reveal">
+    <div class="ac-num">03</div>
+    <div class="ac-title">用工社保别踩红线</div>
+    <div class="ac-seg"><span class="seg-lbl">现象</span><p>名创优品“分层社保”被澎湃评公然违法，用工合规再成焦点。</p></div>
+    <div class="ac-seg"><span class="seg-lbl">判断</span><p>分层社保不是省钱技巧，是违法风险，一旦被查补缴加罚，省下的钱全吐回去。</p></div>
+    <div class="ac-seg"><span class="seg-lbl">动作</span><p><strong>立即自查社保缴纳基数与人数</strong>，兼职、小时工也要合规，别等劳动监察上门。</p></div>
+  </div>
+  <div class="sec-head reveal"><span class="en">Signals</span><h2>信号速览</h2></div>
+  <div class="signals reveal">
+    <div class="signal"><span class="s-tag">资产出清</span><div class="s-title">法拍房激增</div><div class="s-desc">法拍房从9千套飙至79.6万套，商业地产供给端压力显性化。</div></div>
+    <div class="signal"><span class="s-tag">房企退市</span><div class="s-title">房企退市潮</div><div class="s-desc">昔日头部民营房企锁定退市，10余家A股公司跌破1元红线。</div></div>
+    <div class="signal"><span class="s-tag">合规风险</span><div class="s-title">社保违法</div><div class="s-desc">名创优品分层社保被批公然违法，用工合规成监管焦点。</div></div>
+    <div class="signal"><span class="s-tag">预付卡雷</span><div class="s-title">预付卡退费</div><div class="s-desc">女子充值200万质疑扣费，一审判退32万，预付卡纠纷升温。</div></div>
+  </div>
+  <div class="sec-head reveal"><span class="en">Stories</span><h2>今日 6 条要闻</h2></div>
+  <article class="story reveal" id="s01">
+    <div class="story-head">
+      <span class="s-num">01</span>
+      <div>
+        <a class="s-title" href="https://s.weibo.com/weibo?q=%E6%B3%95%E6%8B%8D%E6%88%BF%E4%BB%8E9%E5%8D%83%E5%A5%97%E9%A3%99%E8%87%B379.6%E4%B8%87%E5%A5%97" target="_blank" rel="noopener">法拍房从9千套飙至79.6万套</a>
+        <div class="s-src">微博<span class="sep">·</span><a href="https://s.weibo.com/weibo?q=%E6%B3%95%E6%8B%8D%E6%88%BF%E4%BB%8E9%E5%8D%83%E5%A5%97%E9%A3%99%E8%87%B379.6%E4%B8%87%E5%A5%97" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">法拍房数量从9千套飙升至79.6万套，规模急剧膨胀。</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">法拍房激增是资产端出清的直接信号，商业地产供给压力正在显性化，租金和售价承压。</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body"><strong>盯法拍铺源捡漏</strong>，但先算清租金回报和产权风险，别贪便宜接盘流动性差的铺子。</p></div>
+  </article>
+  <article class="story reveal" id="s02">
+    <div class="story-head">
+      <span class="s-num">02</span>
+      <div>
+        <a class="s-title" href="https://www.cls.cn/detail/2563743" target="_blank" rel="noopener">股价跌至0.63元，昔日头部民营房企将锁定退市！10余家A股公司股价跌破“1元”红线</a>
+        <div class="s-src">财联社热门<span class="sep">·</span><a href="https://www.cls.cn/detail/2563743" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">昔日头部民营房企股价跌至0.63元将锁定退市，10余家A股公司股价跌破1元红线。</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">房企退市潮意味着商业地产开发端持续收缩，新增供应减少，存量商铺竞争会更激烈。</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body"><strong>选址避开依赖单一开发商的新商圈</strong>，优先成熟社区和稳定客流地段，别赌规划兑现。</p></div>
+    <div class="tl"><span class="tl-lbl">前情追踪 · 1 期</span><div class="tl-list">
+<a class="tl-item" href="../2026-11-20/17-29.html#s10"><span class="tl-date">11-20</span>国内金饰克价，跌破1100元</a>
+    </div></div>
+  </article>
+  <article class="story reveal" id="s03">
+    <div class="story-head">
+      <span class="s-num">03</span>
+      <div>
+        <a class="s-title" href="https://www.baidu.com/s?wd=%E2%80%9C%E6%B6%88%E8%B4%B9%E7%A8%8E%E8%B0%83%E6%95%B4%E4%B8%8D%E6%98%AF%E6%B6%A8%E4%BB%B7%E2%80%9D" target="_blank" rel="noopener">“消费税调整不是涨价”</a>
+        <div class="s-src">百度热搜<span class="sep">·</span><a href="https://www.baidu.com/s?wd=%E2%80%9C%E6%B6%88%E8%B4%B9%E7%A8%8E%E8%B0%83%E6%95%B4%E4%B8%8D%E6%98%AF%E6%B6%A8%E4%BB%B7%E2%80%9D" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">“消费税调整不是涨价”登上热搜，官方回应消费税调整相关讨论。</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">消费税调整方向是优化结构而非普涨，但涉及品类和环节的变化会传导到终端定价。</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body"><strong>关注所在品类的税目变化</strong>，提前测算成本影响，别把政策调整简单当涨价理由。</p></div>
+    <div class="tl"><span class="tl-lbl">前情追踪 · 2 期</span><div class="tl-list">
+<a class="tl-item" href="../2026-12-15/00-38.html#s13"><span class="tl-date">12-15</span>明年起，我国调整部分消费税征收环节、税目、税率</a>
+<a class="tl-item" href="../2026-12-15/00-38.html#s15"><span class="tl-date">12-15</span>2027年1月1日起 我国调整部分消费税征收环节、税目、税率</a>
+    </div></div>
+  </article>
+  <article class="story reveal" id="s04">
+    <div class="story-head">
+      <span class="s-num">04</span>
+      <div>
+        <a class="s-title" href="https://www.thepaper.cn/newsDetail_forward_34710793" target="_blank" rel="noopener">马上评｜名创优品的“分层社保”就是在公然违法</a>
+        <div class="s-src">澎湃新闻<span class="sep">·</span><a href="https://www.thepaper.cn/newsDetail_forward_34710793" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">澎湃新闻评论名创优品“分层社保”公然违法，引发用工合规讨论。</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">分层社保本质是规避用工成本，法律风险极高，监管对实体零售用工合规只会更严。</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body"><strong>自查社保基数和参保人数</strong>，兼职小时工也要合规，别用分层社保省小钱踩大雷。</p></div>
+  </article>
+  <article class="story reveal" id="s05">
+    <div class="story-head">
+      <span class="s-num">05</span>
+      <div>
+        <a class="s-title" href="https://www.thepaper.cn/newsDetail_forward_34675672" target="_blank" rel="noopener">女子称在京世沙龙充值近200万元：质疑会员卡异常扣费，一审判退32万</a>
+        <div class="s-src">澎湃新闻<span class="sep">·</span><a href="https://www.thepaper.cn/newsDetail_forward_34675672" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">女子称在京世沙龙充值近200万元，质疑会员卡异常扣费，一审判退32万。</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">大额预付卡纠纷频发，司法倾向保护消费者，靠预收款撑现金流模式风险越来越大。</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body"><strong>预付卡改小额短周期可退</strong>，合同写清扣费规则，别用大额充值锁客。</p></div>
+  </article>
+  <article class="story reveal" id="s06">
+    <div class="story-head">
+      <span class="s-num">06</span>
+      <div>
+        <a class="s-title" href="https://www.baidu.com/s?wd=%E6%95%B0%E8%AF%BB%E6%B6%88%E8%B4%B9%E5%B8%82%E5%9C%BA%E6%96%B0%E5%8A%A8%E5%90%91" target="_blank" rel="noopener">数读消费市场新动向</a>
+        <div class="s-src">百度热搜<span class="sep">·</span><a href="https://www.baidu.com/s?wd=%E6%95%B0%E8%AF%BB%E6%B6%88%E8%B4%B9%E5%B8%82%E5%9C%BA%E6%96%B0%E5%8A%A8%E5%90%91" target="_blank" rel="noopener">原链</a></div>
+      </div>
+    </div>
+    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">“数读消费市场新动向”登上热搜，消费市场数据引发关注。</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">消费市场呈现结构性变化，性价比和体验型消费分化，实体店要跟着需求结构调整。</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body"><strong>对照数据看自己品类的位置</strong>，该砍的SKU砍掉，把资源压到高频刚需和体验型消费上。</p></div>
+    <div class="tl"><span class="tl-lbl">前情追踪 · 5 期</span><div class="tl-list">
+<a class="tl-item" href="../2026-04-11/11-00.html"><span class="tl-date">04-11</span>2026年第一季度消费市场数据分析</a>
+<a class="tl-item" href="../2026-04-25/15-22.html"><span class="tl-date">04-25</span>我国消费市场新赛道日益火爆</a>
+<a class="tl-item" href="../2026-04-26/20-54.html"><span class="tl-date">04-26</span>乡村消费市场潜力加速释放</a>
+<a class="tl-item" href="../2026-10-18/14-50.html#s06"><span class="tl-date">10-18</span>银发族成消费市场增速较快人群</a>
+<a class="tl-item" href="../2026-11-14/16-21.html#s20"><span class="tl-date">11-14</span>一图读懂我国消费市场潜力与活力</a>
+    </div></div>
+  </article>
+  <div class="sec-head reveal"><span class="en">Readings</span><h2>深度阅读</h2></div>
+  <div class="read reveal">
+    <a class="read-item" href="https://www.yunyingpai.com/news/1072832.html" target="_blank" rel="noopener"><span class="r-src">运营派</span><span class="r-title">美团，正在线下疯狂开店</span></a>
+    <a class="read-item" href="https://www.woshipm.com/share/6511201.html" target="_blank" rel="noopener"><span class="r-src">人人都是产品经理</span><span class="r-title">即时零售不是懒人经济，是“等不了经济”！</span></a>
+    <a class="read-item" href="https://www.tmtpost.com/8243317.html" target="_blank" rel="noopener"><span class="r-src">钛媒体</span><span class="r-title">地摊版的优衣库，也得小心被沃尔玛偷家</span></a>
+  </div>
+  <div class="sec-head reveal"><span class="en">Insight</span><h2>老许研判</h2></div>
+  <div class="insight-block reveal">
+    <h3>核心热点态势</h3>
+<p>圈层热点，实体商业信号集中在成本端与信用端。</p>
+<p style="margin-top:12px">【宏观主线】</p>
+<p>法拍房从9千套飙至79.6万套、昔日头部民营房企锁定退市，指向商铺租金议价空间打开，这是选址窗口；消费税调整官方喊话「不是涨价」，说明政策在给消费端留呼吸空间，但零售商成本传导压力未消。</p>
+<p style="margin-top:12px">【微观领域】</p>
+<p>1. 名创优品「分层社保」被批违法，加盟连锁成本压缩的合规红线已亮；</p>
+<p>2. 京世沙龙充值200万退判32万，预付费等于高息负债；</p>
+<p>3. 「数读消费市场新动向」上榜，消费结构正从必选向体验迁移。</p>
+<p style="margin-top:12px">对商家的启示：现金比扩张重要，合规比省钱重要。</p>
+  </div>
+  <div class="insight-block reveal">
+    <h3>舆论风向争议</h3>
+<p style="margin-top:12px">【情绪光谱】</p>
+<p>主流声音在庆幸「消费税不是涨价」，潜流却在担忧就业不稳、房价下跌带来的进店客流衰退。</p>
+<p style="margin-top:12px">【核心矛盾】</p>
+<p>1. 企业降本（社保分层）与合规的冲突；</p>
+<p>2. 预付费&quot;吸金&quot;效率与商家暴雷跑路风险的反差；</p>
+<p>3. 法拍房剧增是捡漏机会还是资产持续贬值。</p>
+  </div>
+  <div class="insight-block reveal">
+    <h3>异动与弱信号</h3>
+<p style="margin-top:12px">跨平台共振：法拍房79.6万套（微博）与房企退市（财联社）同频出现，属于资产端系统性信号，非单点情绪，已在财经圈层向消费端传导。轨迹突变：房价、消费信心话题从「议程驱动」向「真金白银体感」切换，退市个股跌破1元红线属&quot;僵尸&quot;信号批量出现。华尔街见闻同步预警美股转跌，说明宏观压力正跨平台外溢。</p>
+  </div>
+  <div class="insight-block reveal">
+    <h3>研判策略建议</h3>
+<p style="margin-top:12px">1. 实体商家：借法拍商铺集中放量期谈租金，先只签一年短租加免租装修期，用低押金试点新店，成本门槛压到3万以内（一套门面3个月试营业）；停止向预付费模式借现金流，会员充值抵扣比例不超单店月流水的20%，规避像京世沙龙式的退费风险。</p>
+<p style="margin-top:12px">2. 创业者：不要碰加盟讲“规模降本”的连锁项目，分层社保案例证明对方省的钱最后会转嫁给加盟商；优先做社区高频刚需、单店月租控制营收15%以内的小生意，试错成本5万以下，跑通三个月不回本即止损。</p>
+  </div>
+  <div class="insight-block reveal">
+    <h3>独立源点速览</h3>
+<p>[知乎]:</p>
+<p>榜单被影视、国际政治、AI硬核问答占据，与实体商业的直接信号薄。唯一可读的是「5090显卡腰斩+中端显卡降价2000元」——硬件成本下行对做门店数字化的中小商家是个省钱窗口，其余多为舆论话题，不进实体经营参考。</p>
+<p>[华尔街见闻]:</p>
+<p style="margin-top:12px">宏观风险在加速：美股全线溃败、银行接棒下跌、英伟达腰斩，美国PPI核心超预期，通胀粘性未消。巴菲特遗嘱强调稳健配置。对实体商家意味着：融资环境收紧、消费预期走弱，建议以「少开店、保现金」为原则，别借高息扩张。</p>
+  </div>
+  <footer class="footer reveal">
+    <div class="f-main">老许聊实体</div>
+    <div class="f-copy">每天 5 分钟，看透实体生意　·　第 174 期 · 2026年12月16日　·　共 6 条 / 254 条</div>
+  </footer>
+</div>
+
+<script>
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.08});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+</script>
+<script src="../../donate.js" data-donate-img="../../donate.png"></script>
+</body>
+</html>
