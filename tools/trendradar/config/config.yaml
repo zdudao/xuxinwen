@@ -78,6 +78,19 @@ platforms:
     - id: "zhihu"
       name: "知乎"
 
+    # 2026-12-18 新增 5 个源（贴合实体店生意：成本/资本/消费/科技/商业）
+    # 均已实测 newsnow API 可取到数据；什么值得买(smzdm)因返回空已剔除，改用联合早报补位
+    - id: "jin10"
+      name: "金十数据"              # 大宗商品/原材料价格 → 进货成本波动
+    - id: "gelonghui"
+      name: "格隆汇"                # 消费/零售公司动向与资金面
+    - id: "xueqiu"
+      name: "雪球"                  # 消费股讨论，感知行业冷暖
+    - id: "ithome"
+      name: "IT之家"                # 新零售/支付/门店科技
+    - id: "zaobao"
+      name: "联合早报"              # 宏观商业环境（补位 smzdm）
+
 
 
 # ===============================================================
@@ -114,41 +127,47 @@ rss:
   # - 0：禁用此频道的新鲜度过滤，推送所有文章
   feeds:
 
+    # 2026-12-17 修复：无 www 的 36kr.com/feed 现返回反爬 HTML，带 www 才是真 RSS(129KB)
     - id: "36kr"
       name: "36氪"
-      url: "https://36kr.com/feed"
+      url: "https://www.36kr.com/feed"
 
     - id: "tmtpost"
       name: "钛媒体"
       url: "https://www.tmtpost.com/rss.xml"
 
-    - id: "thepaper"
-      name: "澎湃新闻"
-      url: "https://rsshub.app/thepaper/featured"
+    # 2026-12-17 修复：原 rsshub.app/thepaper/featured 被 Cloudflare 人机验证拦截(403)，
+    # 公共镜像该路由 503。澎湃已由 platforms.thepaper 热榜覆盖，RSS 源暂时禁用。
+    # - id: "thepaper"
+    #   name: "澎湃新闻"
+    #   url: "https://rsshub.app/thepaper/featured"
 
     - id: "sspai"
       name: "少数派"
       url: "https://sspai.com/feed"
 
+    # 2026-12-17 修复：原 rsshub.app/huxiu/article 被 CF 拦截(403)，改用免拦镜像
     - id: "huxiu-moment"
       name: "虎嗅24小时"
-      url: "https://rsshub.app/huxiu/article"
+      url: "https://rsshub.rssforever.com/huxiu/article"
 
     - id: "woshipm"
       name: "人人都是产品经理"
       url: "https://www.woshipm.com/feed"
 
+    # 2026-12-17 修复：界面官网对境外 IP 风控(403)，改用 feedx 镜像
     - id: "jiemian"
       name: "界面新闻"
-      url: "https://www.jiemian.com/rss.xml"
+      url: "https://feedx.net/rss/jiemian.xml"
 
     - id: "yunyingpai"
       name: "运营派"
       url: "https://www.yunyingpai.com/feed"
 
-    - id: "cyzone"
-      name: "创业邦"
-      url: "https://rsshub.app/cyzone"
+    # 2026-12-17 修复：原 rsshub.app/cyzone 被 CF 拦截(403)，镜像该路由 503，暂时禁用
+    # - id: "cyzone"
+    #   name: "创业邦"
+    #   url: "https://rsshub.app/cyzone"
 
     # 自定义源示例
     # - id: "custom-feed"
@@ -591,9 +610,13 @@ advanced:
     default_proxy: "http://127.0.0.1:10801"
 
   # RSS 设置
+  # ⚠️ 2026-12-17 说明：本项目跑在 GitHub Actions（境外网络），TrendRadar 在
+  # GITHUB_ACTIONS=true 时会强制忽略代理（见 __main__.py::_setup_proxy）。
+  # 因此这里保持 use_proxy:false；国内超时源的正确解法是换境外可达的镜像/官方源，
+  # 而不是配代理。本地调试时如需代理才改成 true，并填本地端口(如 10808)。
   rss:
     request_interval: 1000            # 请求间隔（毫秒）
-    timeout: 15                       # 请求超时（秒）
+    timeout: 20                       # 请求超时（秒，2026-12-17 从15调到20）
     use_proxy: false                  # 是否使用代理
     proxy_url: ""                     # RSS 专属代理（留空则使用 crawler.default_proxy）
 
