@@ -186,6 +186,27 @@ rss:
       name: "观点网·商场零售"
       url: "file://data/guandian.xml"
 
+    # ===== 2026-12-18 第二批网页转RSS源：按 17 类关键词补齐 =====
+    - id: "meadin"
+      name: "迈点网·商业地产文旅"   # 选址/商业地产/县域下沉/开店投资
+      url: "file://data/meadin.xml"
+
+    - id: "dsb"
+      name: "电商报·平台快讯"       # 平台规则/外卖佣金/餐饮团购/即时零售
+      url: "file://data/dsb.xml"
+
+    - id: "iheima"
+      name: "i黑马·创业"            # 实体创业/开店/用工社保/消费场景
+      url: "file://data/iheima.xml"
+
+    - id: "ebrun"
+      name: "亿邦动力·电商零售"     # 电商/新零售/本地生活/消费趋势
+      url: "file://data/ebrun.xml"
+
+    - id: "adquan"
+      name: "广告门·营销案例"       # 营销节点/活动/探店/品牌营销
+      url: "file://data/adquan.xml"
+
     # 2026-12-17 修复：原 rsshub.app/cyzone 被 CF 拦截(403)，镜像该路由 503，暂时禁用
     # - id: "cyzone"
     #   name: "创业邦"

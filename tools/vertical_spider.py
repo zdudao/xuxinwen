@@ -89,6 +89,51 @@ SITES = {
         "skip": ["大会", "论坛", "峰会", "直播", "报名"],
         "max": 30,
     },
+
+    # ===== 2026-12-18 第二批：按 17 类关键词补齐的垂直源 =====
+    "meadin": {
+        "name": "迈点网·商业地产文旅",
+        "url": "https://www.meadin.com/",
+        "encoding": "utf-8",
+        # 图片 alt 即完整标题（另一份纯文字链接标题相同，取 alt 版覆盖更全）
+        "pattern": r'<a[^>]*href=["\'](https://www\.meadin\.com/(?:jd|wl|gyl|cx|gy|report)/\d+\.html)["\'][^>]*>\s*<img[^>]*alt=["\']([^"\']{6,120})["\']',
+        "skip": ["大会", "论坛", "峰会"],
+        "max": 30,
+    },
+    "dsb": {
+        "name": "电商报·平台快讯",
+        "url": "https://www.dsb.cn/",
+        "encoding": "utf-8",
+        # 抓实时快讯流：标题在 span.site-flash-item-title（美团/外卖/餐饮团购/即时零售高相关）
+        "pattern": r'<a[^>]*class="site-flash-item"[^>]*href=["\']([^"\']*/news/[a-z0-9]{10,})["\'][^>]*>.*?<span class="site-flash-item-title">([^<]{6,120})</span>',
+        "skip": [],
+        "max": 30,
+    },
+    "iheima": {
+        "name": "i黑马·创业",
+        "url": "https://www.iheima.com/",
+        "encoding": "utf-8",
+        "pattern": r'<a class="title" href=["\']([^"\']*article-\d+\.html)["\'][^>]*>([^<]{6,150})</a>',
+        "skip": ["周报"],
+        "max": 30,
+    },
+    "ebrun": {
+        "name": "亿邦动力·电商零售",
+        "url": "https://www.ebrun.com/",
+        "encoding": "utf-8",
+        # 标题取 title= 完整版；首页链接量大，取前 40 条
+        "pattern": r'<a[^>]*href=["\']([^"\']*/\d{8}/\d+\.shtml)["\'][^>]*title=["\']([^"\']{8,120})["\']',
+        "skip": ["研修班", "研修", "课程", "服务中心"],
+        "max": 40,
+    },
+    "adquan": {
+        "name": "广告门·营销案例",
+        "url": "https://www.adquan.com/",
+        "encoding": "utf-8",
+        "pattern": r'<a class="article_2_href" href=["\']([^"\']*/article/\d+)["\'][^>]*>\s*<p class="article_2_p">([^<]{6,120})</p>',
+        "skip": ["招聘", "招文案", "代运营公司"],
+        "max": 30,
+    },
 }
 
 
