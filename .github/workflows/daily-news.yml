@@ -42,6 +42,11 @@ jobs:
         working-directory: tools/trendradar
         run: uv sync --frozen --no-dev
 
+      - name: Fetch 赢商网 (网页转 RSS)
+        if: github.event.inputs.year == ''
+        working-directory: tools/trendradar
+        run: uv run python ../winshang_spider.py --output data/winshang.xml
+
       - name: Run TrendRadar crawler + AI analysis
         if: github.event.inputs.year == ''
         working-directory: tools/trendradar

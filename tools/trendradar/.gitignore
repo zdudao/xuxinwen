@@ -1,4 +1,6 @@
 # 运行时数据（不提交）
+# 爬虫生成的本地 RSS（如 winshang.xml），每次运行覆盖
+data/*
 output/*
 !output/html/
 output/html/*

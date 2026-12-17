@@ -164,6 +164,12 @@ rss:
       name: "运营派"
       url: "https://www.yunyingpai.com/feed"
 
+    # 2026-12-18 新增：赢商网（商业地产/零售资讯），官网无公开 RSS，
+    # 由 tools/winshang_spider.py 抓网页转成标准 RSS，workflow 在抓取前先跑该脚本。
+    - id: "winshang"
+      name: "赢商网"
+      url: "file://data/winshang.xml"
+
     # 2026-12-17 修复：原 rsshub.app/cyzone 被 CF 拦截(403)，镜像该路由 503，暂时禁用
     # - id: "cyzone"
     #   name: "创业邦"

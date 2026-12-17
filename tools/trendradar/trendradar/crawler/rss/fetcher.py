@@ -137,10 +137,22 @@ class RSSFetcher:
             (条目列表, 错误信息) 元组
         """
         try:
-            response = self.session.get(feed.url, timeout=self.timeout)
-            response.raise_for_status()
+            # 支持本地文件源（file:// 前缀）：用于无公开 RSS 的站点，
+            # 由外部爬虫脚本（如 winshang_spider.py）预先生成本地 RSS 文件。
+            if feed.url.startswith("file://"):
+                from pathlib import Path
+                local_path = Path(feed.url[len("file://"):])
+                if not local_path.exists():
+                    error = f"本地 RSS 文件不存在: {local_path}"
+                    print(f"[RSS] {feed.name}: {error}")
+                    return [], error
+                content = local_path.read_text(encoding="utf-8")
+            else:
+                response = self.session.get(feed.url, timeout=self.timeout)
+                response.raise_for_status()
+                content = response.text
 
-            parsed_items = self.parser.parse(response.text, feed.url)
+            parsed_items = self.parser.parse(content, feed.url)
 
             # 限制条目数量（0=不限制）
             if feed.max_items > 0:
