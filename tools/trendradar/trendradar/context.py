@@ -5,7 +5,7 @@
 提供配置上下文类，封装所有依赖配置的操作，消除全局状态和包装函数。
 """
 
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -18,7 +18,10 @@ from trendradar.utils.time import (
     convert_time_for_display,
     format_iso_time_friendly,
     is_within_days,
+    parse_iso_time_aware,
 )
+
+import pytz
 from trendradar.core import (
     load_frequency_words,
     matches_word_groups,
@@ -918,6 +921,43 @@ class AppContext:
             success=True,
         )
 
+    def rss_window_start(self) -> Optional[datetime]:
+        """RSS 增量窗口下界 = 上次采集时刻 - 24h 精度缓冲。
+
+        从存储层回溯最近 8 天的 RSS 批次，取严格早于本次运行时刻的
+        最新批次时间作为"上次采集"；再减 24h 补偿垂直源只给日期
+        （一律记 00:00）造成的精度损失。
+
+        查不到上次记录（首次运行/存储为空）返回 None，
+        调用方应退回固定的 max_days 窗口。
+        """
+        try:
+            tz = pytz.timezone(self.timezone)
+            now = datetime.now(tz)
+            storage = self.get_storage_manager()
+            hhmm_now = now.strftime("%H:%M")
+            for back in range(8):  # 今天 + 往前 7 天
+                d = (now - timedelta(days=back)).strftime("%Y-%m-%d")
+                data = storage.get_rss_data(d)
+                items_map = (data.items if data else None) or {}
+                times = set()
+                for rss_list in items_map.values():
+                    for it in rss_list:
+                        ft = (getattr(it, "first_time", "") or
+                              getattr(it, "crawl_time", "") or "").strip()
+                        if len(ft) == 5 and ft[2] == ":":
+                            times.add(ft)
+                if back == 0:
+                    # 排除本次刚入库的批次（first_time == 本次时刻）
+                    times = {t for t in times if t < hhmm_now}
+                if times:
+                    latest = max(times)
+                    naive = datetime.strptime(f"{d} {latest}", "%Y-%m-%d %H:%M")
+                    return tz.localize(naive) - timedelta(hours=24)
+            return None
+        except Exception:
+            return None
+
     def convert_ai_filter_to_report_data(
         self,
         ai_filter_result: AIFilterResult,
@@ -978,6 +1018,11 @@ class AppContext:
                 except (ValueError, TypeError):
                     pass
 
+        # 增量窗口下界（循环外算一次，避免逐条查库）
+        window_start = self.rss_window_start()
+        if window_start is not None:
+            print(f"[RSS] 增量窗口: 只收 {window_start.strftime('%Y-%m-%d %H:%M')} 之后发布的内容")
+
         filtered_count = 0
         for tag_data in ai_filter_result.tags:
             tag_name = tag_data.get("tag", "")
@@ -1007,12 +1052,22 @@ class AppContext:
                 first_time = item.get("first_time", "")
                 last_time = item.get("last_time", "")
                 if source_type == "rss":
-                    # RSS 新鲜度过滤：跳过超过 max_age_days 的旧文章
-                    if freshness_enabled and first_time:
-                        feed_id = item.get("source_id", "")
-                        max_days = feed_max_age_map.get(feed_id, default_max_age_days)
-                        if max_days > 0 and not is_within_days(first_time, max_days, timezone):
-                            continue
+                    # RSS 时效过滤：只收「上次采集之后发布」的内容（增量窗口）
+                    # 注意：必须用 published_at（文章发布时间）判定，
+                    # 不能用 first_time —— RSSItem.first_time 是本次抓取时刻（HH:MM），
+                    # 用它判定等于"刚抓的永远新鲜"，时效过滤形同虚设（旧闻会漏进日报）
+                    published_at = item.get("published_at", "")
+                    if freshness_enabled and published_at:
+                        if window_start is not None:
+                            dt = parse_iso_time_aware(published_at)
+                            if dt is not None and dt <= window_start:
+                                continue
+                        else:
+                            # 无上次采集记录（首次运行/存储为空）：退回固定 max_days 窗口
+                            feed_id = item.get("source_id", "")
+                            max_days = feed_max_age_map.get(feed_id, default_max_age_days)
+                            if max_days > 0 and not is_within_days(published_at, max_days, timezone):
+                                continue
 
                     # RSS 条目：first_time 是 ISO 格式，用友好格式显示
                     if first_time:

@@ -14,6 +14,28 @@ import pytz
 DEFAULT_TIMEZONE = "Asia/Shanghai"
 
 
+def parse_iso_time_aware(iso_time: str) -> Optional[datetime]:
+    """
+    把 RSS 条目的发布时间字符串解析为带时区的 datetime。
+
+    兼容格式：
+    - 带 +08:00 / +00:00 / Z 的 ISO 字符串（直接解析）
+    - 无时区的 ISO 字符串（按 UTC 处理 —— parser 主路径 published_parsed
+      转出的值是 UTC；与 is_within_days 的 fallback 语义一致）
+
+    解析失败返回 None（调用方决定是否保留条目）。
+    """
+    if not iso_time:
+        return None
+    try:
+        if "+" in iso_time or iso_time.endswith("Z"):
+            return datetime.fromisoformat(iso_time.replace("Z", "+00:00"))
+        dt = datetime.fromisoformat(iso_time.split(".")[0])
+        return pytz.UTC.localize(dt)
+    except (ValueError, TypeError):
+        return None
+
+
 def get_configured_time(timezone: str = DEFAULT_TIMEZONE) -> datetime:
     """
     获取配置时区的当前时间

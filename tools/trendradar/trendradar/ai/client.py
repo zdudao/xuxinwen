@@ -38,6 +38,7 @@ class AIClient:
         self.timeout = config.get("TIMEOUT", 120)
         self.num_retries = config.get("NUM_RETRIES", 2)
         self.fallback_models = config.get("FALLBACK_MODELS", [])
+        self.extra_params = config.get("EXTRA_PARAMS") or {}
 
     def chat(
         self,
@@ -83,7 +84,8 @@ class AIClient:
         if self.fallback_models:
             params["fallbacks"] = self.fallback_models
 
-        # 合并其他额外参数
+        # 合并配置中的额外参数（如 reasoning_effort）与调用级 kwargs
+        params.update(self.extra_params)
         for key, value in kwargs.items():
             if key not in params:
                 params[key] = value

@@ -183,7 +183,9 @@ def call_ai(api_key: str, model: str, prompt: str, max_tokens: int = 6000,
     if not api_key:
         return {}
     sys_prompt = system_prompt if system_prompt else AI_SYSTEM_PROMPT
-    url = "https://api.deepseek.com/chat/completions"
+    # 兼容自定义 OpenAI 兼容端点（本地大模型等）：设 AI_API_BASE 即覆盖默认 Deepseek
+    base = (os.environ.get("AI_API_BASE") or "https://api.deepseek.com").rstrip("/")
+    url = base if base.endswith("/chat/completions") else base + "/chat/completions"
     last_err = None
     for attempt in range(retries + 1):
         try:
@@ -292,6 +294,8 @@ DAILY_CSS = """
   .story .s-title{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--ink);line-height:1.45;letter-spacing:.01em}
   .story .s-title:hover{color:var(--accent)}
   .story .s-src{margin-top:8px;font-size:11.5px;color:var(--faint);letter-spacing:.06em}
+  .evt-note{margin-top:6px;font-size:12px;color:var(--accent);letter-spacing:.02em}
+  .r-evt{font-style:normal;margin-left:8px;font-size:11px;color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:0 4px;white-space:nowrap}
   .story .s-src .sep{color:var(--faint);margin:0 8px}
   .story .s-src a:hover{color:var(--accent)}
   .story .tl{margin-top:16px;padding:13px 16px;background:var(--accent-wash);border-left:2px solid var(--accent);border-radius:0 4px 4px 0}
@@ -501,12 +505,21 @@ def render_daily(data: dict, ai: dict, period: int, output_dir: str = ".",
             hits = match_topics(it["title"], topic_history, data["date"])
             if hits:
                 tl_html = render_topic_timeline(hits)
+        # 同事件聚合徽标：主条目展示「同一事件 · N 个来源」，悬停可见其余报道标题
+        evt_html = ""
+        alts = it.get("alts") or []
+        if alts:
+            srcs = "、".join(dict.fromkeys(a.get("source", "") for a in alts if a.get("source")))
+            tips = "；".join(f"{a.get('source', '')}：{a.get('title', '')}" for a in alts)
+            evt_html = (f'<div class="evt-note" title="{esc(tips)}">⟲ 同一事件 · '
+                        f'{len(alts) + 1} 个来源（{esc(srcs)}）</div>')
         parts.append(f"""  <article class="story reveal" id="s{num}">
     <div class="story-head">
       <span class="s-num">{num}</span>
       <div>
         {link_html}
         <div class="s-src">{src_html}{f'<span class="sep">·</span><a href="{esc(it["link"])}" target="_blank" rel="noopener">原链</a>' if it.get("link") else ''}</div>
+        {evt_html}
       </div>
     </div>
 {fields}{tl_html}  </article>
@@ -517,7 +530,8 @@ def render_daily(data: dict, ai: dict, period: int, output_dir: str = ".",
         parts.append('  <div class="sec-head reveal"><span class="en">Readings</span><h2>深度阅读</h2></div>\n')
         parts.append('  <div class="read reveal">\n')
         for r in data["rss_items"]:
-            parts.append(f"""    <a class="read-item" href="{esc(r['link'])}" target="_blank" rel="noopener"><span class="r-src">{esc(r['source'])}</span><span class="r-title">{esc(r['title'])}</span></a>
+            evt_badge = f'<em class="r-evt">同事件 · {len(r["alts"]) + 1} 源</em>' if r.get("alts") else ""
+            parts.append(f"""    <a class="read-item" href="{esc(r['link'])}" target="_blank" rel="noopener"><span class="r-src">{esc(r['source'])}</span><span class="r-title">{esc(r['title'])}{evt_badge}</span></a>
 """)
         parts.append('  </div>\n')
 
@@ -1560,6 +1574,87 @@ def dedup_data(data: dict, html_root: str) -> int:
 
 
 # ══════════════════════════════════════════════════════════════
+# 4.9 同事件聚合（去重二级）：本期之内同一事件的多源报道合并为一条
+# 一级（跨期、链接/标题精确匹配）由 dedup_data 负责；本函数做二级聚类：
+# 字符二元组 Jaccard 相似度 ≥ 0.25 判为同一事件（复用 _bigrams）。
+# 例：「快手被罚 4.17 亿」在 3 个关键词组各占一条 → 聚成 1 个事件，
+# 主条目显示「同一事件 · 3 个来源」，其余 2 条剔除（条数口径 22 → 20）。
+# 只合并本期内的「完全重复」；跨日的「事件延续」是新进展，不受影响、正常入选。
+# ══════════════════════════════════════════════════════════════
+
+_EVT_JACCARD = 0.25   # 二元组 Jaccard 阈值：≥ 判为同一事件
+_EVT_MIN_SHARED = 4   # 至少共享 4 个二元组，防短标题偶然重合被误并
+_EVT_MIN_NORM = 6     # 规范化标题不足 6 字的条目不参与聚类
+
+
+def _same_event(a_bg: set, b_bg: set) -> bool:
+    shared = len(a_bg & b_bg)
+    if shared < _EVT_MIN_SHARED:
+        return False
+    union = a_bg | b_bg
+    return bool(union) and shared / len(union) >= _EVT_JACCARD
+
+
+def cluster_same_event(data: dict) -> int:
+    """就地合并本期同事件条目，返回并入主条目的条数。
+
+    主条目挑选：要闻组优先于深度阅读；同级取规范化标题最长者（信息最全）。
+    被并条目的标题/来源/链接存入主条目 alts 字段，渲染层展示「同一事件 · N 个来源」。
+    """
+    entries = []  # {"it": 条目dict, "kind": "g"/"r", "bg": 二元组集合}
+    for g in data.get("groups", []):
+        for it in g["items"]:
+            norm = _norm_title(it.get("title", ""))
+            if len(norm) >= _EVT_MIN_NORM:
+                entries.append({"it": it, "kind": "g", "bg": _bigrams(norm)})
+    for r in data.get("rss_items", []):
+        norm = _norm_title(r.get("title", ""))
+        if len(norm) >= _EVT_MIN_NORM:
+            entries.append({"it": r, "kind": "r", "bg": _bigrams(norm)})
+    if len(entries) < 2:
+        return 0
+
+    # 贪心聚类：每条与已有簇任一成员相似即入簇（条目量级 ~30，无需并查集）
+    clusters = []
+    for i, e in enumerate(entries):
+        for c in clusters:
+            if any(_same_event(e["bg"], entries[j]["bg"]) for j in c):
+                c.append(i)
+                break
+        else:
+            clusters.append([i])
+
+    removed_ids = set()
+    dropped = 0
+    for c in clusters:
+        if len(c) < 2:
+            continue
+        c.sort(key=lambda i: (0 if entries[i]["kind"] == "g" else 1,
+                              -len(_norm_title(entries[i]["it"].get("title", "")))))
+        primary = entries[c[0]]["it"]
+        primary.setdefault("alts", [])
+        for i in c[1:]:
+            other = entries[i]["it"]
+            primary["alts"].append({"title": other.get("title", ""),
+                                    "link": other.get("link", ""),
+                                    "source": other.get("source", "")})
+            removed_ids.add(id(other))
+            dropped += 1
+
+    if dropped:
+        for g in data.get("groups", []):
+            g["items"] = [it for it in g["items"] if id(it) not in removed_ids]
+            g["count"] = len(g["items"])
+        data["rss_items"] = [r for r in data.get("rss_items", [])
+                             if id(r) not in removed_ids]
+        n_evt = sum(1 for c in clusters if len(c) >= 2)
+        print(f"[ok] 同事件聚合: {dropped} 条多源报道并入 {n_evt} 个主事件，"
+              f"本期净 {sum(g['count'] for g in data['groups'])} 条要闻 "
+              f"+ {len(data['rss_items'])} 篇深度")
+    return dropped
+
+
+# ══════════════════════════════════════════════════════════════
 # 5.5 前情追踪：跨期话题时间线（HTML 文件即真相源，每次全量重建索引）
 # ══════════════════════════════════════════════════════════════
 
@@ -1708,6 +1803,9 @@ def main() -> int:
 
     # 跨期去重：剔除上一期已报内容，保证前后不重复（记忆存于 .xuxinwen-state/）
     dedup_data(data, args.output_dir)
+
+    # 同事件聚合：本期之内同一事件的多源报道合并为一条（显示「同一事件 · N 个来源」）
+    cluster_same_event(data)
 
     # AI 生成
     ai = {}

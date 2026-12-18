@@ -166,46 +166,58 @@ rss:
 
     # ===== 2026-12-18 新增：实体商业垂直媒体（官网均无公开 RSS）=====
     # 由 tools/vertical_spider.py 抓网页转成标准 RSS，workflow 在抓取前先跑该脚本。
+    # 2026-12-18 修复：垂直站列表页只给日期（无时分秒），spider 一律记为当日 00:00，
+    # 在 max_age_days=1 的 24h 窗口边缘会误杀昨天的文章，统一放宽到 2 天补偿精度损失。
     - id: "winshang"
       name: "赢商网"
       url: "file://data/winshang.xml"
+      max_age_days: 2
 
     - id: "linkshop"
       name: "联商网"
       url: "file://data/linkshop.xml"
+      max_age_days: 2
 
     - id: "canyin88"
       name: "餐饮老板内参"
       url: "file://data/canyin88.xml"
+      max_age_days: 2
 
     - id: "ccfa"
       name: "中国连锁经营协会"
       url: "file://data/ccfa.xml"
+      max_age_days: 2
 
     - id: "guandian"
       name: "观点网·商场零售"
       url: "file://data/guandian.xml"
+      max_age_days: 2
 
     # ===== 2026-12-18 第二批网页转RSS源：按 17 类关键词补齐 =====
     - id: "meadin"
       name: "迈点网·商业地产文旅"   # 选址/商业地产/县域下沉/开店投资
       url: "file://data/meadin.xml"
+      max_age_days: 2
 
     - id: "dsb"
       name: "电商报·平台快讯"       # 平台规则/外卖佣金/餐饮团购/即时零售
       url: "file://data/dsb.xml"
+      max_age_days: 2
 
     - id: "iheima"
       name: "i黑马·创业"            # 实体创业/开店/用工社保/消费场景
       url: "file://data/iheima.xml"
+      max_age_days: 2
 
     - id: "ebrun"
       name: "亿邦动力·电商零售"     # 电商/新零售/本地生活/消费趋势
       url: "file://data/ebrun.xml"
+      max_age_days: 2
 
     - id: "adquan"
       name: "广告门·营销案例"       # 营销节点/活动/探店/品牌营销
       url: "file://data/adquan.xml"
+      max_age_days: 2
 
     # 2026-12-17 修复：原 rsshub.app/cyzone 被 CF 拦截(403)，镜像该路由 503，暂时禁用
     # - id: "cyzone"

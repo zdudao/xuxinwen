@@ -431,6 +431,11 @@ class AIFilter:
             if not isinstance(item, dict):
                 continue
             news_id = item.get("id")
+            try:
+                news_id = int(news_id)  # 容错：模型可能返回字符串形式的 id
+            except (TypeError, ValueError):
+                skipped_news_ids += 1
+                continue
             if news_id not in title_ids:
                 skipped_news_ids += 1
                 continue

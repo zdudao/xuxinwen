@@ -9,7 +9,7 @@ import re
 import html
 import json
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timezone as dt_timezone
 from typing import List, Optional, Dict, Any
 from email.utils import parsedate_to_datetime
 
@@ -267,7 +267,9 @@ class RSSParser:
 
         if date_struct:
             try:
-                dt = datetime(*date_struct[:6])
+                # feedparser 的 published_parsed 是 UTC struct_time，
+                # 显式标注 +00:00，避免输出无时区 ISO 导致下游歧义解析
+                dt = datetime(*date_struct[:6], tzinfo=dt_timezone.utc)
                 return dt.isoformat()
             except (ValueError, TypeError):
                 pass
