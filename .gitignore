@@ -11,3 +11,16 @@ sample-upgraded-2026-08-11.html
 # Python 缓存
 __pycache__/
 *.pyc
+
+# 调试 / 本地专用（绝不上传，勿 git add -A 误带）
+# - 调试跑出来的 QA 产物、备份、拉取日志
+# - 本机社媒流水线（scripts/、双击 bat、本地 uv 环境）
+# - 工作区记忆
+.xuxinwen-state/qa/
+*.bak-v1-*
+pull.log
+/scripts/
+*.bat
+/pyproject.toml
+/uv.lock
+/.workbuddy/
