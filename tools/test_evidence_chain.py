@@ -143,6 +143,40 @@ def test_local():
     mb = cd._extract_body(meta_only, max_len=cd._FULL_TEXT_MAX)
     check("meta-only 站点仍可提取正文", "50191" in mb and "S2026M0156V" in mb, mb[:110])
 
+    # ── V2：full_text 完整度 + key_facts 结构化提取 + brief 优先 ──
+    long_html = "<html><body>" + "".join(
+        f"<p>第{i}段内容，涉及实体商业经营与监管的详细描述，长度足够触发提取。</p>"
+        for i in range(120)) + "</body></html>"
+    long_full = cd._extract_body(long_html, max_len=cd._FULL_TEXT_MAX)
+    check("V2-1 长文不截断", len(long_full) > 4000, f"len={len(long_full)}")
+
+    syn2 = ("<html><body>"
+            "<p>2026年9月3日，海口市一餐厅突发火灾。</p>"
+            "<p>经调查认定，招牌安装工人在屋顶电焊，高温焊渣掉落引燃可燃物，动火作业未审批。</p>"
+            "<p>事故造成6人死亡3人受伤。</p>"
+            "<p>相关部门已对涉事企业立案查处并责令停业整改。</p>"
+            "</body></html>")
+    f2 = cd._extract_body(syn2, max_len=cd._FULL_TEXT_MAX)
+    kf = cd._extract_key_facts(f2)
+    check("V2-2 cause 含焊渣/引燃", kf["cause"] and ("焊渣" in kf["cause"]["text"] or "引燃" in kf["cause"]["text"]),
+          str(kf.get("cause")))
+    check("V2-2 finding 含认定", kf["finding"] and "认定" in kf["finding"]["text"], str(kf.get("finding")))
+    check("V2-2 penalty 含立案", kf["penalty"] and "立案" in kf["penalty"]["text"], str(kf.get("penalty")))
+    check("V2-2 result 含伤亡", kf["result"] and ("死亡" in kf["result"]["text"] or "受伤" in kf["result"]["text"]),
+          str(kf.get("result")))
+    check("V2-2 dates 提取", any("9月3日" in d["text"] for d in kf["dates"]), str(kf["dates"]))
+    check("V2-2 source_span 可回指",
+          all(v["span_verified"] for v in [kf["cause"], kf["finding"]] if v), "")
+    check("V2-2 impact 无则 None", kf["impact"] is None or kf["impact"].get("text"), "")
+
+    b2 = cd._brief_from_full(f2, "测试", kf)
+    check("V2-3 brief 含 key_facts 核心", "焊渣" in b2 or "认定" in b2, b2[:110])
+
+    plain = "<html><body><p>某品牌宣布部分产品降价百分之二十，门店从下周起执行新价格。</p></body></html>"
+    pf = cd._extract_body(plain, max_len=cd._FULL_TEXT_MAX)
+    kfp = cd._extract_key_facts(pf)
+    check("V2-2 无处罚字段→None", kfp["penalty"] is None, str(kfp.get("penalty")))
+
 
 def test_live():
     """真实 Bing 反查 + 正文抓取：验证海口火灾终于拿到动火/焊渣材料。"""
@@ -170,8 +204,9 @@ def test_live():
     check("live: AI 输入标注候选源", "候选源正文" in line)
     qa = cd.qa_report(data, {"stories": [], "actions": [], "insights": [], "signals": []}, [])
     gate = [c for c in qa["checks"] if c["name"] == "高风险证据闸门"]
-    check("live: 海口火灾转候选源，不再计入硬未核实（3/4）",
-          bool(gate) and not gate[0]["ok"] and "3/4" in gate[0]["detail"],
+    check("live: 4条高风险均取得正文（海口火灾=候选源，不拖整期降级）",
+          bool(gate) and gate[0]["ok"] and "其中 1 条为候选源正文" in gate[0]["detail"]
+          and not qa["evidence"]["high_risk_unverified"],
           json.dumps(gate, ensure_ascii=False))
     cand_titles = [x["title"] for x in qa["evidence"]["high_risk_candidate"]]
     check("live: QA 候选源列表含海口火灾",

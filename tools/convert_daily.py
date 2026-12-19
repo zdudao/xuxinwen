@@ -459,7 +459,7 @@ _TOPIC_URL_HINT = ("weibo.com", "baidu.com/s?", "tieba.baidu.com", "zhihu.com",
                    "toutiao.com/trending", "douyin.com", "xiaohongshu.com")
 
 _BRIEF_MAX = 240          # brief 最长字符数（喂给 AI 的摘要，控制 token）
-_FULL_TEXT_MAX = 4000     # full_text 上限（可追溯正文片段，不喂 AI、只留证据链）
+_FULL_TEXT_MAX = 20000    # full_text 上限（可追溯正文片段，不喂 AI、只留证据链；V2 从 4000 提到 20000）
 _FETCH_TIMEOUT = 6        # 单条抓取超时（秒）——宁可跳过也不拖垮出报
 _FETCH_TOP_N = 999        # 默认补给全部热榜条目（条目本身已去重收敛到个位数）
 
@@ -489,7 +489,13 @@ def _extract_body(html_text: str, max_len: int = None) -> str:
     for p in paras:
         t = html_mod.unescape(re.sub(r"<[^>]+>", "", p)).strip()
         t = re.sub(r"\s+", " ", t)
-        if len(t) >= 20:
+        # 短段落过滤：≥20 字直接收；<20 字但含数字/结论/高风险信号的也收。
+        # 旧阈值 20 会丢掉「事故造成6人死亡3人受伤。」这类 13 字关键事实句，
+        # 导致 V2 的 result/cause 字段永远为空——这里按事实信号放行，导航/版权等短噪声仍被挡掉。
+        short_fact = re.search(
+            r"\d|认定|造成|死亡|受伤|遇难|损失|处罚|罚没|立案|查处|责令|整改|"
+            r"关停|召回|起火|引燃|焊渣|事故", t)
+        if len(t) >= 20 or (len(t) >= 8 and short_fact):
             texts.append(t)
         if len(" ".join(texts)) >= limit:
             break
@@ -670,12 +676,77 @@ def _lead_only_hint(item: dict) -> str:
             f"（该条未取得可核实正文，不得扩写标题外的事实与数字。）")[:_BRIEF_MAX]
 
 
-def _brief_from_full(full_text: str, title: str = "") -> str:
+_FACT_KEYWORDS = {
+    "cause": ("起火原因", "事故原因", "引发", "引燃", "动火", "焊渣", "短路", "明火", "系因"),
+    "finding": ("调查认定", "经调查", "查明", "认定", "事故调查报告", "通报", "调查发现"),
+    "penalty": ("处罚", "罚没", "罚款", "立案", "吊销", "责令", "没收", "查处", "问责", "刑拘"),
+    "rectification": ("整改", "关停", "停业", "召回", "下架", "限期", "整治", "排查"),
+    "result": ("造成", "致", "死亡", "受伤", "损失", "伤亡", "遇难"),
+    "impact": ("影响", "波及", "涉及", "受此影响"),
+}
+
+
+def _split_sentences_with_pos(text: str) -> list:
+    """按中文句末标点切句，保留在原文中的起止位置。"""
+    out = []
+    for m in re.finditer(r"[^。！？!?；;]+[。！？!?；;]?", text):
+        s = m.group(0).strip()
+        if s:
+            out.append((s, m.start(), m.end()))
+    return out
+
+
+def _extract_key_facts(full_text: str) -> dict:
+    """V2-2 从 full_text 规则提取关键事实；找不到的字段为 None，不编造。
+
+    每个字段：{text, source_span, span_verified}
+    source_span 存原句文本，用 full_text.find() 校验可回指。
+    """
+    facts = {k: None for k in _FACT_KEYWORDS}
+    facts["dates"] = []
+    if not full_text:
+        return facts
+    sents = _split_sentences_with_pos(full_text)
+    for field, kws in _FACT_KEYWORDS.items():
+        best, best_score = None, 0
+        for s, start, end in sents:
+            score = sum(1 for kw in kws if kw in s)
+            if score > best_score:
+                best_score, best = score, (s, start, end)
+        if best and best_score > 0:
+            s = best[0]
+            facts[field] = {
+                "text": s,
+                "source_span": s,
+                "span_verified": full_text.find(s) >= 0,
+            }
+    for m in re.finditer(r"\d{4}年\d{1,2}月\d{1,2}日|\d{1,2}月\d{1,2}日", full_text):
+        facts["dates"].append({"text": m.group(0), "source_span": m.group(0),
+                               "span_verified": True})
+    return facts
+
+
+def _brief_from_full(full_text: str, title: str = "", key_facts: dict = None) -> str:
     """从可追溯全文提取关键段做 brief——不再只取开头 240 字。
 
-    按中文句末标点切句，给含结论动词/数字/高风险词的句子加权，
-    取高分句后按原文顺序拼回，保证既覆盖关键事实又不打乱叙事。
+    V2-3：优先用 key_facts 核心句（cause/finding/penalty/result/rectification）
+    组织 brief；无 key_facts 或核心句为空时退回关键词打分。
     """
+    if key_facts:
+        core = []
+        for f in ("cause", "finding", "penalty", "result", "rectification"):
+            v = key_facts.get(f)
+            # 同一句常同时命中多个字段（如 cause/finding、penalty/rectification），按文本去重
+            if v and v.get("text") and v["text"] not in core:
+                core.append(v["text"])
+        if core:
+            out = ""
+            for c in core:
+                if len(out) + len(c) > _BRIEF_MAX and out:
+                    break
+                out += c
+            if out:
+                return out[:_BRIEF_MAX]
     if not full_text:
         return ""
     sents = [s.strip() for s in re.split(r"(?<=[。！？!?；;])", full_text) if s.strip()]
@@ -783,7 +854,8 @@ def enrich_briefs(data: dict, enable_fetch: bool = True) -> dict:
                 continue
 
             it["full_text"] = full
-            it["brief"] = _brief_from_full(full, it.get("title", ""))
+            it["key_facts"] = _extract_key_facts(full)
+            it["brief"] = _brief_from_full(full, it.get("title", ""), it.get("key_facts"))
             it["resolved_link"] = used_url
             stat["fetched"] += 1
             # 证据状态：官方域名正文=verified；话题类反查到的非官方候选=candidate_only
@@ -1436,7 +1508,8 @@ def qa_report(data: dict, ai: dict, issues: list) -> dict:
     # 6) 证据链字段完整性（记录项，不阻断出报）：来源类型/证据状态/时间字段
     evid = {"total": 0, "verified": 0, "candidate_only": 0, "no_candidate": 0,
             "fetch_failed": 0, "body_empty": 0, "title_only": 0,
-            "with_full_text": 0, "time_complete": 0, "source_types": {}}
+            "with_full_text": 0, "time_complete": 0, "source_types": {},
+            "key_facts_total": 0, "key_facts_verified": 0}
     for g in data.get("groups", []):
         for it in g["items"]:
             evid["total"] += 1
@@ -1448,11 +1521,27 @@ def qa_report(data: dict, ai: dict, issues: list) -> dict:
                 evid["with_full_text"] += 1
             if all([it.get("event_at"), it.get("published_at"), it.get("announced_at")]):
                 evid["time_complete"] += 1
+    # V2-4：key_facts 回指抽查（记录项，不阻断出报）
+    kf_total, kf_verified = 0, 0
+    for g in data.get("groups", []):
+        for it in g["items"]:
+            kf = it.get("key_facts")
+            if not kf:
+                continue
+            for f in ("cause", "finding", "penalty", "rectification", "result", "impact"):
+                v = kf.get(f)
+                if v and v.get("text"):
+                    kf_total += 1
+                    if v.get("span_verified"):
+                        kf_verified += 1
+    evid["key_facts_total"] = kf_total
+    evid["key_facts_verified"] = kf_verified
     checks.append({"name": "证据链字段完整性", "ok": True,
                    "detail": (f"{evid['total']} 条：已核实{evid['verified']} / 候选{evid['candidate_only']} / "
                               f"无候选{evid['no_candidate']} / 抓取失败{evid['fetch_failed']} / "
                               f"正文空{evid['body_empty']} / 仅标题{evid['title_only']}；"
-                              f"含全文片段{evid['with_full_text']}；时间字段齐全{evid['time_complete']}")})
+                              f"含全文片段{evid['with_full_text']}；时间字段齐全{evid['time_complete']}；"
+                              f"key_facts {kf_verified}/{kf_total} 可回指")})
 
     return {
         "passed": not hard_fail,
