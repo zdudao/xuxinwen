@@ -137,6 +137,18 @@ def clean_text(text: str, keep_br: bool = False) -> str:
 # 2. AI 生成（头条/信号/行动/三段式）
 # ══════════════════════════════════════════════════════════════
 
+# ══════════════════════════════════════════════════════════════
+# 稳定常识锚点（长期认知）：只放经过核实、长期不变的行业常识，如"Token券=AI算力补贴"。
+# 【维护原则】常量只放稳定认知；一次性/流动事实（如某条召回编号、当期数字）不进这里，
+# 一律靠下面的"数字与编号铁律"等规则 + 输入正文覆盖，避免常量越攒越脏。
+# 注入方式：prompt 里的 __COMMON_SENSE_ANCHORS__ 占位符在下方 replace。
+# ══════════════════════════════════════════════════════════════
+COMMON_SENSE_ANCHORS = [
+    "Token券/词元券 = 政府发放的 AI 算力补贴（企业买 AI 算力/模型服务用），不是消费券、不是门店引流券；普通门店不是受众，别写成到店引流工具。",
+]
+_COMMON_SENSE_TEXT = "\n".join(f"  - {a}" for a in COMMON_SENSE_ANCHORS)
+
+
 AI_SYSTEM_PROMPT = """你是「老许聊实体」的主笔老许，一位深耕实体商业（餐饮/零售/选址/政策）的行业分析师。
 你的日报读者是实体店老板与创业者，他们需要的是：新闻背后的判断，以及可落地的行动。
 
@@ -144,7 +156,7 @@ AI_SYSTEM_PROMPT = """你是「老许聊实体」的主笔老许，一位深耕�
 {
   "headline": "今日头条标题，用 3~5 个本期最值得关注的热点关键词概括，逗号分隔，40~60字",
   "signals": [
-    {"tag": "4字内标签", "title": "信号标题(10字内)", "desc": "一句话描述(30字内)"}
+    {"tag": "4字内标签", "title": "信号标题(10字内)", "desc": "为什么这是信号——说清它改变了什么/意味着什么(30~45字)，严禁复述标题"}
     × 4 条
   ],
   "actions": [
@@ -152,18 +164,57 @@ AI_SYSTEM_PROMPT = """你是「老许聊实体」的主笔老许，一位深耕�
     × 3 条
   ],
   "stories": [
-    {"fact": "核心事件，客观陈述发生了什么(50字内)", "read": "背景判断，怎么解读(70字内)", "act": "行动参考，老板该怎么做(70字内，可含**强调**)"}
+    {"fact": "核心事件，客观陈述发生了什么(50字内)", "read": "背景判断，怎么解读(70字内)", "act": "行动参考(70字内，可含**强调**)：必须给具体动作+具体对象+可核对的标准，"
+     "如'把肉类进货台账和检疫证明补齐，核对批次与供货方资质'；"
+     "严禁'关注动向/持续观察/保持关注/留个心'这类万能句"}
     × 每条新闻一条，顺序与输入一致
+  ],
+  "insights": [
+    {"title": "核心热点态势", "content": "该板块正文(150~250字)。用换行符 \\n 分成 3 行：第1行=本期事实，第2行=影响谁/意味着什么，第3行=接下来盯什么信号。每行直接写内容，不要加'事实层面/影响层面/信号层面'这类标签前缀"},
+    {"title": "舆论风向争议", "content": "该板块正文(150~250字)。同样用 \\n 按 事实/影响谁/接下来看什么信号 分成 3 行，不写标签前缀"},
+    {"title": "异动与弱信号", "content": "该板块正文(150~250字)。同样用 \\n 按 事实/影响谁/接下来看什么信号 分成 3 行，不写标签前缀"},
+    {"title": "研判策略建议", "content": "该板块正文(150~250字)。同样用 \\n 按 事实/影响谁/接下来看什么信号 分成 3 行，不写标签前缀"},
+    {"title": "独立源点速览", "content": "该板块正文(150~250字)。同样用 \\n 按 事实/影响谁/接下来看什么信号 分成 3 行，不写标签前缀"}
   ]
 }
 
 要求：
 - 语言干练、口语化、有老许自己的判断力，不说正确的废话
 - 事实要忠于新闻，判断与行动要有差异化价值
-- 【数字铁律】核心事件(fact)与现象(phenomenon)中出现的每一个数字（含金额/数量/比例/时间），
-  必须能在对应新闻的标题或摘要原文中找到；找不到就删掉该数字或改用"此前""一批"等模糊说法，
-  绝不允许自行推算、估算或补全。判断与动作(read/act/action)中如需引用数字，同样遵守此铁律。
-- 不要编造新闻里没有的数字与事实"""
+- 【常识锚点】以下为已核实的长期行业常识，遇到相关词必须按此解读，不得望文生义：
+__COMMON_SENSE_ANCHORS__
+- 【数字与编号铁律】
+  ① 数字：fact/phenomenon 里每个数字（金额/数量/比例/时间）必须能在对应新闻标题或摘要原文中找到；
+     找不到就删掉或改用"此前""一批"等模糊说法，绝不自行推算、估算或补全。read/act/action 引用数字同样遵守。
+  ② 编号（字母+数字混合、长度≥6，如召回编号/型号编码/文号）：一次性事实，按输入正文判定，不靠猜——
+     - 输入清单的正文/摘要里能逐字找到的编号，必须原样保留（老板拿它核对最直接，删掉反而丢了具体性）；
+     - 只有清单里完全找不到、无法核实的编号，才删掉或改成"涉事型号""相关编号"等模糊说法。
+     绝不自造编号：编号要么逐字来自输入，要么不写。
+- 【字符规范】只输出规范 UTF-8 中文，禁止出现乱码替换字符（U+FFFD、方块问号）或无法显示的异常字符。
+- 【insights 铁律】5 个 insights 必须只依据上面的新闻清单来写，且必须与你写的 stories 口径一致：
+  ① 只谈清单里真实存在、且已写入 stories 的事件；凡在清单里找不到的事件，一个字都不要提。
+  ② 不得写"某事件在 X、Y、Z 平台同步登顶/交叉发酵/传播"这类跨平台归因——
+     每个事件只可标注它在本清单里真实出现的来源，绝不可把别的条目的来源按到另一事件上。
+  ③ 不要写"轨迹突变/异常波动"之类无清单支撑的定性标签。
+  ④ 用「」标注你提到的事件名，便于核对；但引用新闻标题要改写压缩，禁止把整句标题原样嵌进「」再套一层叙述。
+     ❌ 反例（机器感套娃）：国务院食安办对「国务院食安办对黑龙江哈尔滨屠宰销售濒死猪肉事件查处挂牌督办」一事挂牌督办
+     ✅ 正例（改写后）：哈尔滨濒死猪肉事件被国务院食安办挂牌督办
+     「」里只放简短事件名（如「幽灵外卖」「铂智3X召回」），不放整句标题。
+  ⑤ 每块 150~250 字，正文用换行符 \n 分成三行（第1行事实、第2行影响谁、第3行接下来看什么信号），
+     每行都要有实质内容，不要只给一句概括。
+  ⑥ 五块的开头方式要各不相同，直接从该块最有信息量的事实或判断切入
+     （如"高租金正在挤走情怀书店""监管的刀落在了平台审核上"），
+     禁止五块都以"事实层面"起头，也不要写"事实层面：/影响层面：/信号层面："这类标签前缀。
+- 【ACT 铁律】act/action 必须是实体店老板能亲自执行的具体动作：写清查什么、查到什么标准、
+  找谁办；禁止"关注动向/持续观察/保持关注/留个心/重视起来"这类没有动作的万能句。
+- 【受众校验】action 的对象必须是实体店老板能做的事：
+  ① 政策/券/补贴若面向企业或特定行业（如"消费券发给企业买AI算力"），不能写成普通门店可用来引流——
+     先判断这条消息的受众是不是实体店老板，不是就不要给它配门店动作。
+  ② 只针对大厂/资本/上市公司的消息，act 要落到老板能做的应对（如合规、选品、避开赛道），
+     而不是"开店扩张"这类只有大厂做得了的事。
+- 不要编造新闻里没有的数字、编号与事实"""
+# 注入稳定常识锚点（占位符替换，避免 f-string 与 JSON 示例里的大量 {} 冲突）
+AI_SYSTEM_PROMPT = AI_SYSTEM_PROMPT.replace("__COMMON_SENSE_ANCHORS__", _COMMON_SENSE_TEXT)
 
 
 def _extract_json(text: str) -> dict:
@@ -190,13 +241,25 @@ def _extract_json(text: str) -> dict:
         return {}
 
 
+# 结构化 JSON 填充任务不需要深度推理：优先让模型关闭思考，省 token、提完整率。
+# - 通过 extra_params 传 reasoning_effort=disabled（兼容 Our Free Model / 部分推理模型）；
+# - 也尝试顶层 reasoning_effort（OpenAI 兼容端点常见写法）；两者互不冲突。
+# - 用 AI_THINKING=1 可强制开启思考（个别模型关不掉时按需打开）。
+_AI_DISABLE_THINKING = os.environ.get("AI_THINKING", "0") not in ("1", "true", "True")
+# length 截断自动重试时的 token 提升：max_tokens → max_tokens * 2，最低 4096
+_AI_MIN_TOKENS = 4096
+
+
 def call_ai(api_key: str, model: str, prompt: str, max_tokens: int = 6000,
             system_prompt: str = None, temperature: float = 0.3,
             retries: int = 2) -> dict:
-    """调用 Deepseek 生成结构化内容（标准库 urllib，无外部依赖）。
+    """调用 OpenAI 兼容端点生成结构化 JSON（标准库 urllib，无外部依赖）。
 
     - system_prompt: 不传则用默认 AI_SYSTEM_PROMPT（日报）；月总结传 MONTHLY_SYSTEM_PROMPT
     - 失败时自动降级温度重试，提升 JSON 稳定性
+    - 默认关闭推理模型的思考模式（见 _AI_DISABLE_THINKING），省 token、提高 JSON 完整率
+    - 解析为空时区分 finish_reason=length（截断）与真正格式错误；
+      截断则按更高 max_tokens 重试（至少 4096），并在日志里明确标注
     """
     if not api_key:
         return {}
@@ -205,19 +268,25 @@ def call_ai(api_key: str, model: str, prompt: str, max_tokens: int = 6000,
     base = (os.environ.get("AI_API_BASE") or "https://api.deepseek.com").rstrip("/")
     url = base if base.endswith("/chat/completions") else base + "/chat/completions"
     last_err = None
+    cur_tokens = max_tokens
     for attempt in range(retries + 1):
         try:
             t = temperature if attempt == 0 else max(0.1, temperature - 0.2)
-            payload = json.dumps({
+            body = {
                 "model": model,
                 "messages": [
                     {"role": "system", "content": sys_prompt},
                     {"role": "user", "content": prompt},
                 ],
                 "temperature": t,
-                "max_tokens": max_tokens,
+                "max_tokens": cur_tokens,
                 "response_format": {"type": "json_object"},
-            }).encode("utf-8")
+            }
+            if _AI_DISABLE_THINKING:
+                # 两种写法都带上：不同端点认的位置不同，无关字段一般被忽略
+                body["reasoning_effort"] = "disabled"
+                body["extra_params"] = {"reasoning_effort": "disabled"}
+            payload = json.dumps(body).encode("utf-8")
             headers = {
                 "Authorization": f"Bearer {api_key}",
                 "Content-Type": "application/json",
@@ -225,16 +294,376 @@ def call_ai(api_key: str, model: str, prompt: str, max_tokens: int = 6000,
             req = urllib.request.Request(url, data=payload, headers=headers, method="POST")
             with urllib.request.urlopen(req, timeout=120) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
-            content = data["choices"][0]["message"]["content"]
+            choice = data["choices"][0]
+            finish = choice.get("finish_reason")
+            msg = choice.get("message") or {}
+            content = msg.get("content") or ""
+            usage = data.get("usage") or {}
+            reasoning_tokens = (usage.get("completion_tokens_details") or {}).get("reasoning_tokens", 0)
             parsed = _extract_json(content)
             if parsed:
                 return parsed
-            last_err = "解析后为空或非 JSON"
+            # 区分失败原因：length 截断 vs 真正格式错误 / 思考烧光 token
+            if finish == "length":
+                last_err = (f"内容被截断(finish_reason=length, max_tokens={cur_tokens}, "
+                            f"reasoning_tokens={reasoning_tokens})——非格式错误")
+                bumped = max(_AI_MIN_TOKENS, cur_tokens * 2)
+                if bumped > cur_tokens:
+                    cur_tokens = bumped
+                    print(f"[warn] 第 {attempt + 1} 次输出被 length 截断，"
+                          f"提高 max_tokens 到 {cur_tokens} 重试", file=sys.stderr)
+                    continue
+            elif reasoning_tokens and not content:
+                last_err = (f"思考模式烧光输出(reasoning_tokens={reasoning_tokens}, "
+                            f"content 为空)——请换非推理模型或关闭思考")
+            else:
+                last_err = f"解析后为空或非 JSON(finish_reason={finish})"
         except Exception as e:
             last_err = str(e)
             print(f"[warn] AI 调用第 {attempt + 1} 次失败: {e}", file=sys.stderr)
     print(f"[warn] AI 调用最终失败（共 {retries + 1} 次）: {last_err}", file=sys.stderr)
     return {}
+
+
+
+# ══════════════════════════════════════════════════════════════
+# 2b. 热榜正文补给（媒体源抓正文 / 话题源拆标题线索）
+# ══════════════════════════════════════════════════════════════
+
+# 话题类来源：URL 指向搜索页/话题页，永远抓不到单篇正文，走结构化线索分支
+_TOPIC_SOURCES = ("微博", "百度", "贴吧", "知乎", "头条", "抖音", "小红书")
+_TOPIC_URL_HINT = ("weibo.com", "baidu.com/s?", "tieba.baidu.com", "zhihu.com",
+                   "toutiao.com/trending", "douyin.com", "xiaohongshu.com")
+
+_BRIEF_MAX = 240          # 补给正文最长字符数（控制 token）
+_FETCH_TIMEOUT = 6        # 单条抓取超时（秒）——宁可跳过也不拖垮出报
+_FETCH_TOP_N = 999        # 默认补给全部热榜条目（条目本身已去重收敛到个位数）
+
+
+def _is_topic_item(item: dict) -> bool:
+    """判断是否为话题类条目（无正文可抓）。来源名或 URL 命中任一即判话题类。"""
+    src = item.get("source", "")
+    url = item.get("link", "")
+    if any(t in src for t in _TOPIC_SOURCES):
+        return True
+    return any(h in url for h in _TOPIC_URL_HINT)
+
+
+def _extract_body(html_text: str) -> str:
+    """从文章页 HTML 提取正文摘要：meta description → og:description → <p> 文本。
+
+    只做静态提取，不执行 JS；抓不到返回空串（由调用方静默跳过）。
+    """
+    if not html_text:
+        return ""
+    # 1) meta[name=description] / meta[property=og:description]（金十等正文藏这里）
+    for pat in (
+        r'<meta[^>]+(?:name|property)=["\'](?:description|og:description)["\'][^>]+content=["\'](.*?)["\']',
+        r'<meta[^>]+content=["\'](.*?)["\'][^>]+(?:name|property)=["\'](?:description|og:description)["\']',
+    ):
+        m = re.search(pat, html_text, re.I | re.S)
+        if m:
+            cand = html_mod.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip()
+            cand = re.sub(r"\s+", " ", cand)
+            if len(cand) >= 40:
+                return cand[:_BRIEF_MAX]
+    # 2) 正文 <p> 段落（澎湃等）
+    paras = re.findall(r"<p[^>]*>(.*?)</p>", html_text, re.I | re.S)
+    texts = []
+    for p in paras:
+        t = html_mod.unescape(re.sub(r"<[^>]+>", "", p)).strip()
+        t = re.sub(r"\s+", " ", t)
+        if len(t) >= 20:
+            texts.append(t)
+        if len(" ".join(texts)) >= _BRIEF_MAX:
+            break
+    return " ".join(texts)[:_BRIEF_MAX]
+
+
+def _fetch_article_brief(url: str) -> str:
+    """抓取文章页正文摘要；任何异常/超时均静默返回空串，绝不影响出报。"""
+    if not url or not url.startswith("http"):
+        return ""
+    try:
+        req = urllib.request.Request(url, headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                          "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36",
+            "Accept-Language": "zh-CN,zh;q=0.9",
+        })
+        with urllib.request.urlopen(req, timeout=_FETCH_TIMEOUT) as resp:
+            raw = resp.read(300_000)  # 最多读 300KB，防止超大页面
+            charset = resp.headers.get_content_charset() or "utf-8"
+        text = raw.decode(charset, errors="replace")
+        return _extract_body(text)
+    except Exception:
+        return ""
+
+
+def _structured_hint(title: str, source: str) -> str:
+    """话题类条目的结构化线索：从标题本身拆出可用事实锚点。
+
+    话题页无正文，唯一可靠信息就是标题。这里不编造细节，只把标题里的
+    实体/动作/数字显式列出来，并明确告诉模型「不得扩写标题外的细节」。
+    """
+    nums = sorted(_extract_num_tokens(title))
+    actions = sorted(_title_actions(title))
+    parts = [f"标题原文：{title}"]
+    if nums:
+        parts.append("标题含数字：" + "、".join(nums))
+    if actions:
+        parts.append("标题含动作：" + "、".join(actions))
+    parts.append("说明：本条为热搜话题，除标题外无正文，不得扩写标题外的事实与数字。")
+    return " ".join(parts)[:_BRIEF_MAX]
+
+
+def enrich_briefs(data: dict, enable_fetch: bool = True) -> dict:
+    """给热榜条目补 brief 字段（正文摘要或结构化线索），供 AI 研判使用。
+
+    - 文章类（媒体源真实文章页）：抓 meta/p 正文；抓到写入 brief
+    - 话题类（微博/百度/贴吧等）：拆标题结构化线索写入 brief
+    - 已有 summary（RSS 深度）不覆盖；brief 只在缺失时补
+    - 返回统计 {articles, fetched, topics} 供日志与质检报告使用
+
+    幂等：已补过 brief 的条目不重复抓取。
+    """
+    stat = {"articles": 0, "fetched": 0, "topics": 0}
+    n = 0
+    for g in data.get("groups", []):
+        for it in g["items"]:
+            n += 1
+            if n > _FETCH_TOP_N:
+                break
+            if it.get("brief"):
+                continue
+            # 已有真实摘要的（罕见：热榜 HTML 偶尔带正文摘要）直接用
+            if it.get("summary") and len(it["summary"]) >= 40:
+                it["brief"] = it["summary"][:_BRIEF_MAX]
+                continue
+            if _is_topic_item(it):
+                it["brief"] = _structured_hint(it.get("title", ""), it.get("source", ""))
+                stat["topics"] += 1
+            elif enable_fetch:
+                stat["articles"] += 1
+                body = _fetch_article_brief(it.get("link", ""))
+                if body:
+                    it["brief"] = body
+                    stat["fetched"] += 1
+                else:
+                    # 抓取失败/无正文：退回结构化线索，保证 AI 至少拿到标题锚点
+                    # 加前缀标记，避免 prompt 误标为「正文」
+                    it["brief"] = "【未获正文】" + _structured_hint(it.get("title", ""), it.get("source", ""))
+    return stat
+
+
+# ══════════════════════════════════════════════════════════════
+# 2c. 分析块正文对齐校验（方案1）
+#     上游 TrendRadar 的 5 个 AI 分析块基于「去重前全量采集」撰写，
+#     convert_daily 做完跨期去重/同事件聚合后，块里点名的事件可能已不在正文，
+#     平台归因也常把别的条目的来源按到另一事件上（如"快手在澎湃/金十/贴吧三平台登顶"）。
+#     本模块在渲染前做两件事：
+#       ① 事实句的事件锚点在正文零命中 → 删除该句（整块删空则跳过整块）
+#       ② 平台断言（在 A、B、C 三平台登顶/发酵）→ 平台名须在正文真实来源集合，
+#          否则剔除该平台名，保证归因不越界。
+# ══════════════════════════════════════════════════════════════
+
+_INSIGHT_TITLES = ("核心热点态势", "舆论风向争议", "异动与弱信号",
+                   "研判策略建议", "独立源点速览")
+
+# "在 A、B、C 三平台同步登顶 / 交叉发酵" 类平台归因。
+# 平台名锚定在"在"之后、紧邻"平台"之前的一次顿号列表，不含「」事件名与动词前缀。
+_PLATFORM_CLAIM_RE = re.compile(
+    r'在((?:[\u4e00-\u9fa5A-Za-z0-9]{2,8}[、,，/和])*[\u4e00-\u9fa5A-Za-z0-9]{2,8})'
+    r'(?:三|四|两|多)?平台(?:同步|交叉)?(?:登顶|发酵|传播|热搜|刷屏)')
+
+
+def _insight_anchors(sentence: str) -> set:
+    """提取一句里的事件锚点：引号内专名 + 英文品牌 + 2-6字中文连续词。
+    判断性标签（如「品牌自宣」「文化实体」）不足以证明正文支撑，
+    故同时取裸中文词，供 _sentence_supported 与正文标题做重合比对。"""
+    out = set()
+    out |= {a for a in re.findall(r'[「《"\']([^「》"\']{2,12})[」》"\']', sentence) if len(a) >= 2}
+    out |= {w.lower() for w in re.findall(r'[A-Za-z]{2,}', sentence)}
+    # 2-6 字连续中文词（覆盖"成都Token券""香港书店"这类裸事件主体）
+    out |= {w for w in re.findall(r'[\u4e00-\u9fa5]{2,6}', sentence)}
+    return out
+
+
+# 判断性/结构性套话：这些词出现在句子里不代表"事件有正文支撑"，比对正文时要排除
+_INSIGHT_STOP = {"跨平台", "共振", "轨迹突变", "异常波动", "持续关注", "早期", "品牌自宣",
+                 "文化实体", "二次传播", "单点出现", "深度解读", "同步登顶", "交叉发酵",
+                 "形成监管", "警示强信号", "持续发酵", "多点开花", "值得关注"}
+
+
+def _sentence_supported(sentence: str, corpus: str) -> bool:
+    """判断一句是否有正文支撑：用字符二元组重合度，绕开中文分词难题。
+    句子去套话后的二元组，与正文语料二元组有 ≥3 个重合即认为事件有支撑
+    （"哈兜兜投产" vs "宗馥莉哈兜兜投产" 可命中；"品牌自宣/文化实体"等套话已剔除）。
+    """
+    clean = sentence
+    for w in _INSIGHT_STOP:
+        clean = clean.replace(w, "")
+    s_bg = _bigrams(clean)
+    if len(s_bg) < 2:
+        return False
+    c_bg = _bigrams(corpus)
+    return len(s_bg & c_bg) >= 3
+
+
+def _body_corpus(data: dict) -> tuple:
+    """返回 (正文全文语料, 正文来源集合)——以去重后的 groups/rss_items 为准。"""
+    text_parts, srcs = [], set()
+    for g in data.get("groups", []):
+        for it in g.get("items", []):
+            text_parts.append(it.get("title", ""))
+            text_parts.append(it.get("brief") or it.get("summary") or "")
+            if it.get("source"):
+                srcs.add(it["source"])
+    for r in data.get("rss_items", []):
+        text_parts.append(r.get("title", ""))
+        if r.get("source"):
+            srcs.add(r["source"])
+    return "\n".join(text_parts), srcs
+
+
+def _platform_of(src: str) -> str:
+    """来源归一：澎湃新闻→澎湃、金十数据→金十、百度热搜→百度。"""
+    for suf in ("新闻", "数据", "热搜", "日报"):
+        if src.endswith(suf) and len(src) > len(suf) + 1:
+            return src[:-len(suf)]
+    return src
+
+
+def sanitize_insight_blocks(data: dict, blocks: list = None,
+                            verbose: bool = False) -> tuple:
+    """方案1：分析块与正文对齐校验。返回 (清洗后的块列表, 统计dict)。
+    输入块可以是上游原始 ai_blocks，也可以是方案2 AI 重写后的 insights——
+    两者都过一遍护栏，保证口径与去重后正文一致。
+    """
+    corpus, srcs = _body_corpus(data)
+    src_norm = {_platform_of(s) for s in srcs} | set(srcs)
+    blocks = data.get("ai_blocks", []) if blocks is None else blocks
+    kept, stat = [], {"dropped_sentences": [], "fixed_claims": [], "dropped_blocks": []}
+
+    def _claim_in_body(names: list) -> bool:
+        return all(any(_platform_of(n) in s or n in s or s in _platform_of(n)
+                       for s in src_norm) for n in names)
+
+    for b in blocks or []:
+        if b.get("title") not in _INSIGHT_TITLES or not b.get("content"):
+            continue
+        # 按行处理，保留 AI 输出的 \n 三行分层（事实/影响/信号）——护栏只删句不改分层
+        out_lines = []
+        for line in b["content"].split("\n"):
+            out_sentences = []
+            for sent in re.findall(r'[^。；]+[。；]?', line):
+                s = sent.strip()
+                if not s:
+                    continue
+                # ① 事件锚点零命中 → 该事实句正文无支撑，删
+                if not _sentence_supported(s, corpus):
+                    stat["dropped_sentences"].append(s[:60])
+                    continue
+
+                # ② 平台归因白名单：只保留正文真实出现过的来源
+                def _fix_claim(m):
+                    raw = m.group(1) or ""
+                    # 剥掉紧邻"平台"的数量词后缀（如"贴吧三"→"贴吧"）
+                    raw = re.sub(r'(三|四|两|多)$', '', raw.strip())
+                    names = [n.strip() for n in re.split(r'[、,，/和]', raw) if n.strip()]
+                    if not names or _claim_in_body(names):
+                        return m.group(0)
+                    good = [n for n in names
+                            if any(_platform_of(n) in s or n in s or s in _platform_of(n)
+                                   for s in src_norm)]
+                    stat["fixed_claims"].append({"claim": raw,
+                                                 "dropped": [n for n in names if n not in good]})
+                    return ("在" + "、".join(good) + "等平台传播") if good else "在多平台传播"
+
+                out_sentences.append(_PLATFORM_CLAIM_RE.sub(_fix_claim, s))
+            if out_sentences:
+                out_lines.append("".join(out_sentences))
+        if out_lines:
+            nb = dict(b)
+            nb["content"] = "\n".join(out_lines)
+            kept.append(nb)
+        else:
+            stat["dropped_blocks"].append(b.get("title", ""))
+
+    if verbose and any(stat[k] for k in stat):
+        print(f"[对齐] 分析块护栏: 删无支撑句 {len(stat['dropped_sentences'])}, "
+              f"修正平台归因 {len(stat['fixed_claims'])}, 跳过整块 {len(stat['dropped_blocks'])}",
+              file=sys.stderr)
+    return kept, stat
+
+
+# ══════════════════════════════════════════════════════════════
+# 2d. 研判块二次扩写（用户 2026-12-19 定）
+#     模型即使被告知"150~250字"仍倾向往短写（实测 5 块合计仅 566 字）。
+#     对不足下限的块单独再调一次模型扩写，只针对该块、给它的现有内容 + 新闻清单，
+#     要求按「事实→影响谁→接下来看什么信号」三层展开到 180~220 字。
+#     扩写后仍会过 sanitize_insight_blocks 护栏，不会越事实边界。
+# ══════════════════════════════════════════════════════════════
+
+_INSIGHT_MIN_CHARS = 150       # 低于此字数触发扩写
+_INSIGHT_TARGET_CHARS = 200    # 扩写目标字数
+
+
+def expand_short_insights(data: dict, ai: dict, api_key: str, model: str) -> dict:
+    """对不足下限的 insights 逐块二次扩写；失败/无变化则保留原文。就地改 ai['insights']。
+    返回统计 {expanded, skipped, failed}。
+    """
+    insights = ai.get("insights") or []
+    if not insights or not api_key:
+        return {"expanded": 0, "skipped": len(insights), "failed": 0}
+
+    # 复用新闻清单作约束语料，防止扩写时编造清单外事件
+    news_lines = []
+    idx = 1
+    for g in data.get("groups", []):
+        for it in g.get("items", []):
+            news_lines.append(f"{idx}. [{g['name']}] {it['title']} —— {it.get('source', '')}")
+            idx += 1
+    news_corpus = "\n".join(news_lines)
+    stat = {"expanded": 0, "skipped": 0, "failed": 0}
+
+    sys_prompt = (
+        "你是「老许聊实体」的主笔。任务：把给定的一段研判扩写成 180~220 字，"
+        "用换行符 \\n 分成三行：第1行事实、第2行影响谁、第3行接下来看什么信号，"
+        "每行直接写内容，不要加'事实层面/影响层面/信号层面'标签前缀，开头要有信息量、别用固定套话。"
+        "严格约束：① 只能使用下面新闻清单里真实存在的事件，用「」标注事件名；"
+        "② 不得写清单外事件、不得编造数字；编号（字母+数字混合、长度≥6）必须能在清单正文里逐字找到——"
+        "找得到的要原样保留，找不到的才删掉，不得写跨平台登顶/发酵归因；"
+        "③ 不要写'轨迹突变/异常波动'等无支撑定性标签，不得输出乱码/替换字符；"
+        "④ 引用标题要改写：❌'国务院食安办对「国务院食安办对…挂牌督办」一事挂牌督办'，"
+        "✅'哈尔滨濒死猪肉事件被国务院食安办挂牌督办'，「」里只放简短事件名不放整句；"
+        "⑤ 常识：Token券/词元券=AI算力补贴，不是消费券、不是门店引流券；"
+        "⑥ 只输出 JSON：{\"content\": \"扩写后的正文\"}，不要 markdown 代码块。"
+    )
+    for b in insights:
+        title = b.get("title", "")
+        content = (b.get("content") or "").strip()
+        if title not in _INSIGHT_TITLES or len(content) >= _INSIGHT_MIN_CHARS:
+            stat["skipped"] += 1
+            continue
+        user = (f"【研判板块】{title}\n"
+                f"【现有内容（太短，需扩写）】{content}\n\n"
+                f"【今日新闻清单（唯一事实来源）】\n{news_corpus}\n\n"
+                f"请把上面内容扩写成 180~220 字，用换行符 \\n 分成三行"
+                f"（事实/影响谁/接下来看什么信号），开头要有信息量别用固定套话，只输出 JSON。")
+        try:
+            res = call_ai(api_key, model, user, max_tokens=1500,
+                          system_prompt=sys_prompt, retries=1)
+            new = (res.get("content") or "").strip() if isinstance(res, dict) else ""
+            if new and len(new) > len(content):
+                b["content"] = new
+                stat["expanded"] += 1
+                print(f"[扩写] {title}: {len(content)} → {len(new)} 字", file=sys.stderr)
+            else:
+                stat["failed"] += 1
+        except Exception as e:
+            stat["failed"] += 1
+            print(f"[warn] 扩写失败({title}): {e}", file=sys.stderr)
+    return stat
 
 
 def build_ai_prompt(data: dict) -> str:
@@ -247,11 +676,18 @@ def build_ai_prompt(data: dict) -> str:
     for g in data["groups"]:
         for it in g["items"]:
             line = f"{idx}. [{g['name']}] {it['title']} —— {it['source']}"
-            if it.get("summary"):
-                line += f"｜摘要：{it['summary'][:180]}"
+            # 正文补给（brief）优先于原始摘要（summary），二者不重复输出
+            detail = it.get("brief") or it.get("summary")
+            if detail:
+                # 话题类 或 降级线索（带前缀）都标「线索」，只有真抓到正文才标「正文」
+                label = "线索" if (_is_topic_item(it) or detail.startswith("【未获正文】")) else "正文"
+                line += f"｜{label}：{detail[:180]}"
             lines.append(line)
             idx += 1
     lines.append("\n请按 system 要求输出 JSON。stories 数组必须与上面 1..N 顺序一一对应。")
+    lines.append("insights 的 5 个板块只写本清单里真实存在的事件（用「」标注），"
+                 "不得写清单外的跨平台登顶/发酵归因，口径须与 stories 一致；"
+                 "文中编号必须逐字取自本清单，清单里没有的编号一律不写。")
     return "\n".join(lines)
 
 
@@ -261,7 +697,7 @@ def build_ai_prompt(data: dict) -> str:
 
 DAILY_CSS = """
   :root{
-    --bg:#100E0C; --ink:#EDE7DD; --muted:#9C9388; --faint:#635B51;
+    --bg:#100E0C; --ink:#EDE7DD; --muted:#9C9388; --faint:#8A8074;
     --hair:rgba(237,231,221,0.12); --accent:#D2553F; --accent-soft:rgba(210,85,63,0.14); --accent-wash:rgba(210,85,63,0.08);
     --serif:'Noto Serif SC','Songti SC',serif;
     --sans:'Inter','Noto Sans SC',-apple-system,'Microsoft YaHei',sans-serif;
@@ -283,6 +719,7 @@ DAILY_CSS = """
   .edition .prev{margin-left:14px;font-size:11px;letter-spacing:.06em;color:var(--muted)}
   .edition .prev:hover{color:var(--accent)}
   .low-note{display:inline-block;margin-top:6px;padding:4px 12px;border:1px solid var(--accent);border-radius:3px;font-size:11px;letter-spacing:.14em;color:var(--accent)}
+  .degraded-note{display:block;margin:10px auto 0;padding:8px 14px;max-width:34em;border:1px dashed var(--accent);border-radius:3px;background:var(--accent-wash);font-size:12px;letter-spacing:.04em;color:var(--accent);line-height:1.6}
 
   .lead{position:relative;padding:30px 0 30px 26px;margin:8px 0 6px;border-left:3px solid var(--accent)}
   .lead::before{content:"";position:absolute;left:-3px;top:0;width:3px;height:0;background:var(--accent);transition:height .3s ease}
@@ -350,6 +787,9 @@ DAILY_CSS = """
   .insight-block h3{font-size:12px;font-weight:600;letter-spacing:.2em;color:var(--accent);text-transform:uppercase;margin-bottom:14px}
   .insight-block p{font-size:14px;color:var(--ink);line-height:1.85;max-width:48em}
   .insight-block .lbl{color:var(--muted);font-weight:600}
+  .insight-block p.insight-seg{position:relative;padding-left:52px;margin-top:11px}
+  .insight-block p.insight-seg:first-of-type{margin-top:0}
+  .insight-block .seg-dot{position:absolute;left:0;top:3px;padding:2px 6px;border:1px solid var(--accent);border-radius:3px;font-size:10px;font-weight:600;letter-spacing:.08em;color:var(--accent);font-family:var(--sans);white-space:nowrap}
 
   .footer{margin-top:72px;padding-top:34px;border-top:1px solid var(--hair);text-align:center}
   .footer .f-main{font-family:var(--serif);font-size:14px;color:var(--ink);letter-spacing:.08em}
@@ -357,8 +797,11 @@ DAILY_CSS = """
   .footer .f-copy a{color:var(--muted);text-decoration:underline}
   .footer .f-copy a:hover{color:var(--accent)}
 
-  .reveal{opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease}
-  .reveal.in{opacity:1;transform:none}
+  /* 渐进增强：默认全部可见。只有 JS 确认 IntersectionObserver 可用后，
+     才给 <html> 加 .js-reveal 启用隐藏+淡入；脚本异常/IO 缺失时页面始终可读。 */
+  .reveal{opacity:1;transform:none}
+  html.js-reveal .reveal{opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease}
+  html.js-reveal .reveal.in{opacity:1;transform:none}
   /* ── 自适应：同一页面按屏幕宽度自动重排（桌面 / 平板 / 手机） ── */
   @media (max-width:900px){
     .container{padding:0 22px 84px}
@@ -402,7 +845,7 @@ DAILY_CSS = """
     .wordmark{letter-spacing:.02em}
     .story .s-title{font-size:16.5px}
   }
-  @media (prefers-reduced-motion:reduce){*{transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}html.js-reveal .reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
 """
 
 
@@ -432,6 +875,9 @@ def find_prev_daily(date_str: str, output_dir: str, lookback_days: int = 7) -> s
 
 
 _NUM_TOKEN_RE = re.compile(r"\d+(?:\.\d+)?\s*(?:万亿|亿元|万元|亿|万|千|百|%|％|家|个|条|件|人|天|年|月|日|次|成|倍)?")
+# 编号：字母+数字混合，长度≥6，如召回编号 S2026M0156V / 型号编码 / 文号
+# 不用 \b（中文属 \w，边界会误判），改为取出连续串后在函数里过滤"同时含字母和数字"
+_CODE_TOKEN_RE = re.compile(r"[A-Za-z0-9]{6,}")
 
 
 def _extract_num_tokens(text: str) -> set:
@@ -439,6 +885,19 @@ def _extract_num_tokens(text: str) -> set:
     if not text:
         return set()
     return {re.sub(r"\s+", "", m.group(0)) for m in _NUM_TOKEN_RE.finditer(str(text))}
+
+
+def _extract_code_tokens(text: str) -> set:
+    """抽取编号 token（字母+数字混合、长度≥6），用于编号回查。"""
+    if not text:
+        return set()
+    out = set()
+    for m in _CODE_TOKEN_RE.finditer(str(text)):
+        tok = m.group(0)
+        # 必须同时含字母与数字，纯字母(如英文词)或纯数字不算编号
+        if re.search(r"[A-Za-z]", tok) and re.search(r"\d", tok):
+            out.add(tok)
+    return out
 
 
 def check_number_provenance(data: dict, ai: dict) -> list:
@@ -454,12 +913,15 @@ def check_number_provenance(data: dict, ai: dict) -> list:
         for it in g["items"]:
             corpus.append(it.get("title", ""))
             corpus.append(it.get("summary", ""))
+            corpus.append(it.get("brief", ""))
     for it in data.get("rss_items", []):
         corpus.append(it.get("title", ""))
         corpus.append(it.get("summary", ""))
     allowed = set()
+    allowed_codes = set()
     for c in corpus:
         allowed |= _extract_num_tokens(c)
+        allowed_codes |= _extract_code_tokens(c)
     # 允许纯个位数 0-9（结构性表述如"3条""1家"兜底，避免误报）
     for n in range(10):
         allowed.add(str(n))
@@ -474,6 +936,8 @@ def check_number_provenance(data: dict, ai: dict) -> list:
             fields.append((f"actions[{i}].{k}", a.get(k, "")))
     for i, s in enumerate(ai.get("signals", [])):
         fields.append((f"signals[{i}].desc", s.get("desc", "")))
+    for i, b in enumerate(ai.get("insights", [])):
+        fields.append((f"insights[{i}].content", b.get("content", "")))
 
     for field, text in fields:
         if not text:
@@ -482,6 +946,11 @@ def check_number_provenance(data: dict, ai: dict) -> list:
         for tok in _extract_num_tokens(plain):
             if tok not in allowed:
                 issues.append({"field": field, "token": tok, "context": plain[:80]})
+        # 编号回查：输出里的编号必须能在输入语料里逐字找到
+        for code in _extract_code_tokens(plain):
+            if code not in allowed_codes:
+                issues.append({"field": field, "token": code,
+                               "context": plain[:80], "kind": "编号无出处"})
     return issues
 
 
@@ -509,6 +978,9 @@ def qa_report(data: dict, ai: dict, issues: list) -> dict:
         for k in ("title", "phenomenon", "judgment", "action"):
             if not str(a.get(k, "")).strip():
                 empty_fields.append(f"actions[{i}].{k}")
+    for i, b in enumerate(ai.get("insights", [])):
+        if not str(b.get("content", "")).strip():
+            empty_fields.append(f"insights[{i}].content")
     if empty_fields:
         checks.append({"name": "空字段检查", "ok": False,
                        "detail": f"{len(empty_fields)} 个空字段: {', '.join(empty_fields[:8])}"})
@@ -516,7 +988,17 @@ def qa_report(data: dict, ai: dict, issues: list) -> dict:
     else:
         checks.append({"name": "空字段检查", "ok": True, "detail": "无空字段"})
 
-    # 3) 条数一致性（stories 数应等于最终新闻条数）
+    # 3) 乱码字符检查（U+FFFD 替换符，命中即拦截）
+    all_ai_text = json.dumps(ai, ensure_ascii=False)
+    bad_char_count = all_ai_text.count("\ufffd")
+    if bad_char_count:
+        checks.append({"name": "乱码字符检查", "ok": False,
+                       "detail": f"{bad_char_count} 处乱码替换字符 U+FFFD"})
+        hard_fail = True
+    else:
+        checks.append({"name": "乱码字符检查", "ok": True, "detail": "无乱码字符"})
+
+    # 4) 条数一致性（stories 数应等于最终新闻条数）
     n_news = sum(g["count"] for g in data.get("groups", []))
     n_stories = len(ai.get("stories", []))
     ok_count = (n_stories == n_news)
@@ -554,6 +1036,46 @@ def render_daily(data: dict, ai: dict, period: int, output_dir: str = ".",
     prev_link = f'<a class="prev" href="{prev_rel}">← 上一期</a>' if prev_rel else ""
     low_volume_note = ('<div class="low-note">今日资讯较少 · 宁缺毋滥，不凑数</div>'
                        if data.get("low_volume") else "")
+    # 降级版醒目横幅：AI 三段式生成失败时，页面必须一眼可辨，避免半成品当成品
+    degraded_note = ('<div class="degraded-note">⚠ 降级版 · AI 研判未生成（信号/行动/逐条研判缺失）</div>'
+                     if data.get("degraded") else "")
+
+    # ── SEO / 分享元信息（18号）──
+    # 站点根与日报实际部署路径一致：html/YYYY-MM-DD/HH-MM.html
+    _SITE = "https://zdudao.github.io/xuxinwen/"
+    _page_url = _SITE + f"html/{data['date']}/{data['hh_mm']}.html"
+    _og_image = _SITE + "logo.jpg"
+    _seo_title = f"老许聊实体 · {d[1]}月{d[2]}日实体生意日报（第{period}期）"
+    _seo_desc = f"第{period}期：{headline}。每天5分钟，看透实体生意。"
+    # JSON-LD：用 json.dumps 保证转义正确；把 < 转成 \\u003c 防止 headline 里出现 </script> 破坏文档
+    _ld_json = json.dumps({
+        "@context": "https://schema.org", "@type": "Article",
+        "headline": headline, "description": _seo_desc,
+        "datePublished": data["date"], "dateModified": data["date"],
+        "author": {"@type": "Person", "name": "老许"},
+        "publisher": {"@type": "Organization", "name": "老许聊实体"},
+        "image": _og_image, "mainEntityOfPage": _page_url,
+    }, ensure_ascii=False).replace("<", "\\u003c")
+    # 属性里的双引号用单引号包裹值，避免与三引号字符串拼接时产生 """" 边界歧义
+    _e_title, _e_desc = esc(_seo_title), esc(_seo_desc)
+    _head_meta = (
+        f'<title>{_e_title}</title>\n'
+        f'<meta name="description" content="{_e_desc}">\n'
+        f'<link rel="canonical" href="{_page_url}">\n'
+        f'<meta property="og:title" content="{_e_title}">\n'
+        f'<meta property="og:description" content="{_e_desc}">\n'
+        '<meta property="og:type" content="article">\n'
+        '<meta property="og:site_name" content="老许聊实体">\n'
+        f'<meta property="og:url" content="{_page_url}">\n'
+        f'<meta property="og:image" content="{_og_image}">\n'
+        '<meta property="og:image:width" content="2044">\n'
+        '<meta property="og:image:height" content="1024">\n'
+        '<meta name="twitter:card" content="summary_large_image">\n'
+        f'<meta name="twitter:title" content="{_e_title}">\n'
+        f'<meta name="twitter:description" content="{_e_desc}">\n'
+        f'<meta name="twitter:image" content="{_og_image}">\n'
+        f'<script type="application/ld+json">{_ld_json}</script>\n'
+    )
 
     parts = []
     parts.append("""<!DOCTYPE html>
@@ -561,37 +1083,32 @@ def render_daily(data: dict, ai: dict, period: int, output_dir: str = ".",
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>""" + esc(f"老许聊实体 · {d[1]}月{d[2]}日实体生意日报") + """</title>
-<meta name="description" content="今日实体商业要闻速览，每天 5 分钟，看透实体生意。">
-<meta property="og:title" content="老许聊实体 · 实体生意日报">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="老许聊实体">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+""" + _head_meta + """<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../donate.css">
 <style>""" + DAILY_CSS + """</style>
 </head>
 <body>
-<div class="container">
+<main class="container">
   <header class="masthead">
     <div class="rule"></div>
     <div class="kicker">实体商业 · 每日内参</div>
     <h1 class="wordmark">老许聊实体<span class="dot">.</span></h1>
     <div class="edition">第 """ + str(period) + """ 期　·　""" + cn_date + """　·　每日更新""" + prev_link + """</div>
-    """ + low_volume_note + """
+    """ + low_volume_note + degraded_note + """
 
     <div class="rule"></div>
   </header>
 
-  <div class="lead reveal">
+  <section class="lead reveal" aria-labelledby="lead-title">
     <div class="lead-label">今日头条 · TODAY</div>
-    <div class="lead-title">""" + esc(headline) + """</div>
+    <h2 class="lead-title" id="lead-title">""" + esc(headline) + """</h2>
     <div class="lead-meta">""" + cn_date + """　·　阅读约 6 分钟　·　共 """ + str(total_news) + """ 条</div>
-  </div>
+  </section>
 """)
 
     # ── 行动建议 ──
     if actions:
-        parts.append('  <div class="sec-head reveal"><span class="en">Action</span><h2>今日行动建议</h2></div>\n')
+        parts.append('  <section class="sec-head reveal" aria-label="今日行动建议"><span class="en">Action</span><h2>今日行动建议</h2></section>\n')
         for a in actions[:3]:
             parts.append(f"""  <div class="action-card reveal">
     <div class="ac-num">{esc(a.get('num', ''))}</div>
@@ -604,7 +1121,7 @@ def render_daily(data: dict, ai: dict, period: int, output_dir: str = ".",
 
     # ── 信号速览 ──
     if signals:
-        parts.append('  <div class="sec-head reveal"><span class="en">Signals</span><h2>信号速览</h2></div>\n')
+        parts.append('  <section class="sec-head reveal" aria-label="信号速览"><span class="en">Signals</span><h2>信号速览</h2></section>\n')
         parts.append('  <div class="signals reveal">\n')
         for s in signals[:4]:
             parts.append(f"""    <div class="signal"><span class="s-tag">{esc(s.get('tag', ''))}</span><div class="s-title">{esc(s.get('title', ''))}</div><div class="s-desc">{esc(s.get('desc', ''))}</div></div>
@@ -612,7 +1129,7 @@ def render_daily(data: dict, ai: dict, period: int, output_dir: str = ".",
         parts.append('  </div>\n')
 
     # ── 新闻条目 ──
-    parts.append(f'  <div class="sec-head reveal"><span class="en">Stories</span><h2>今日 {total_news} 条要闻</h2></div>\n')
+    parts.append(f'  <section class="sec-head reveal" aria-label="今日 {total_news} 条要闻"><span class="en">Stories</span><h2>今日 {total_news} 条要闻</h2></section>\n')
     idx = 1
     flat_items = [it for g in data["groups"] for it in g["items"]]
     for i, it in enumerate(flat_items):
@@ -662,7 +1179,7 @@ def render_daily(data: dict, ai: dict, period: int, output_dir: str = ".",
 
     # ── 深度阅读 ──
     if data["rss_items"]:
-        parts.append('  <div class="sec-head reveal"><span class="en">Readings</span><h2>深度阅读</h2></div>\n')
+        parts.append('  <section class="sec-head reveal" aria-label="深度阅读"><span class="en">Readings</span><h2>深度阅读</h2></section>\n')
         parts.append('  <div class="read reveal">\n')
         for r in data["rss_items"]:
             evt_badge = f'<em class="r-evt">同事件 · {len(r["alts"]) + 1} 源</em>' if r.get("alts") else ""
@@ -674,20 +1191,33 @@ def render_daily(data: dict, ai: dict, period: int, output_dir: str = ".",
     insight_map = {"核心热点态势": "核心热点态势", "舆论风向争议": "舆论风向争议",
                    "异动与弱信号": "异动与弱信号", "独立源点速览": "独立源点速览",
                    "研判策略建议": "研判策略建议"}
-    insight_blocks = []
-    for b in data["ai_blocks"]:
-        if b["title"] in insight_map:
-            insight_blocks.append(b)
+    # 方案2：AI 基于去重后正文重写的 insights 优先；否则用上游原始 ai_blocks。
+    # 两者都过方案1护栏，保证块里的事件/平台归因与正文一致。
+    raw_insights = ai.get("insights") or []
+    # AI 重写可能漏块（如只给 4 个）：缺的板块用上游原始块补齐，保证 5 块齐全
+    if raw_insights:
+        have = {b.get("title") for b in raw_insights}
+        for b in data.get("ai_blocks", []):
+            if b.get("title") in _INSIGHT_TITLES and b.get("title") not in have:
+                raw_insights.append(b)
+    else:
+        raw_insights = data.get("ai_blocks", [])
+    insight_blocks, _ = sanitize_insight_blocks(data, raw_insights)
     if insight_blocks:
-        parts.append('  <div class="sec-head reveal"><span class="en">Insight</span><h2>老许研判</h2></div>\n')
+        parts.append('  <section class="sec-head reveal" aria-label="老许研判"><span class="en">Insight</span><h2>老许研判</h2></section>\n')
         for b in insight_blocks:
             paras = []
-            for para in b["content"].split("\n"):
-                para = para.strip()
+            # 三层标签：事实 / 影响 / 信号；只有分到多行时才加序号点，避免单段也挂牌
+            lines = [p.strip() for p in b["content"].split("\n") if p.strip()]
+            seg_labels = ["事实", "影响", "信号"]
+            multi = len(lines) > 1
+            for idx, para in enumerate(lines):
+                para = para.replace("\ufffd", "")  # 兜底清洗乱码（QA 已拦截，这里再保险）
                 if not para:
                     continue
-                if para.startswith("【") or "：" in para[:10]:
-                    paras.append(f'<p style="margin-top:12px">{esc(para)}</p>')
+                if multi:
+                    label = seg_labels[idx] if idx < len(seg_labels) else str(idx + 1)
+                    paras.append(f'<p class="insight-seg"><span class="seg-dot">{label}</span>{esc(para)}</p>')
                 else:
                     paras.append(f"<p>{esc(para)}</p>")
             parts.append(f"""  <div class="insight-block reveal">
@@ -701,11 +1231,21 @@ def render_daily(data: dict, ai: dict, period: int, output_dir: str = ".",
     <div class="f-main">老许聊实体</div>
     <div class="f-copy">每天 5 分钟，看透实体生意　·　第 {period} 期 · {cn_date}　·　共 {total_news} 条 / {data['total']} 条</div>
   </footer>
-</div>
+</main>
 
 <script>
-  var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{e.target.classList.add('in');io.unobserve(e.target);}}}});}},{{threshold:0.08}});
-  document.querySelectorAll('.reveal').forEach(function(el){{io.observe(el);}});
+(function(){{
+  // 渐进增强：默认可见；只有确认 IO 可用、观察器初始化成功后才启用淡入。
+  // 任何一步失败都保持 .reveal 的默认可见态，绝不让整页空白。
+  try{{
+    if(typeof IntersectionObserver!=='function') return;
+    var els=document.querySelectorAll('.reveal');
+    if(!els.length) return;
+    var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{e.target.classList.add('in');io.unobserve(e.target);}}}});}},{{threshold:0.08}});
+    els.forEach(function(el){{io.observe(el);}});
+    document.documentElement.classList.add('js-reveal');  // 观察器就位后才隐藏，避免首屏空白
+  }}catch(err){{ /* 静默降级：页面本就可见，什么都不做 */ }}
+}})();
 </script>
 <script src="../../donate.js" data-donate-img="../../donate.png"></script>
 </body>
@@ -1986,6 +2526,8 @@ def main() -> int:
     ap.add_argument("--ai-key", default=os.environ.get("AI_API_KEY", ""), help="Deepseek API Key")
     ap.add_argument("--ai-model", default="deepseek-chat", help="AI 模型名")
     ap.add_argument("--skip-ai", action="store_true", help="跳过 AI 生成（降级：仅标题+来源）")
+    ap.add_argument("--no-fetch", action="store_true", help="关闭热榜正文抓取（仅拆标题线索，CI 提速/防抓失败时用）")
+    ap.add_argument("--no-expand", action="store_true", help="关闭研判块二次扩写（CI 提速时用；默认对不足150字的块扩写）")
     ap.add_argument("--period", type=int, default=0, help="期数（0=自动从首页探测+1）")
     ap.add_argument("--monthly-summary", action="store_true", help="仅生成月度总结（配合 --month 指定月份，不生成日报）")
     ap.add_argument("--month", default="", help="指定月份 YYYY-MM（用于 --monthly-summary 补历史月；缺省取当月）")
@@ -2029,17 +2571,51 @@ def main() -> int:
     # 同事件聚合：本期之内同一事件的多源报道合并为一条（显示「同一事件 · N 个来源」）
     cluster_same_event(data)
 
+    # 正文补给：媒体源抓原文正文、话题源拆标题结构化线索（抓不到静默降级）
+    if not args.skip_ai:
+        brief_stat = enrich_briefs(data, enable_fetch=not args.no_fetch)
+        print(f"[ok] 正文补给: 文章{brief_stat['articles']}条抓到{brief_stat['fetched']}条, "
+              f"话题{brief_stat['topics']}条拆线索")
+
     # AI 生成
     ai = {}
+    data["degraded"] = False
     if not args.skip_ai:
         prompt = build_ai_prompt(data)
         ai = call_ai(args.ai_key, args.ai_model, prompt)
         if ai:
             print(f"[ok] AI 生成完成: 信号{len(ai.get('signals', []))} 行动{len(ai.get('actions', []))} 故事{len(ai.get('stories', []))}")
+            # 研判块二次扩写：不达字下限的块单独再调一次（可用 --no-expand 关闭）
+            if not args.no_expand and ai.get("insights"):
+                es = expand_short_insights(data, ai, args.ai_key, args.ai_model)
+                print(f"[ok] 研判扩写: 扩写{es['expanded']}块 / 跳过{es['skipped']}块 / 失败{es['failed']}块")
         else:
-            print("[warn] AI 生成失败，降级为无三段式模式", file=sys.stderr)
+            # 降级必须显式标记：页面横幅 + 机器可读标记文件，避免半成品当成品发出去
+            data["degraded"] = True
+            print("=" * 60, file=sys.stderr)
+            print("[DEGRADED] AI 生成失败，本期为降级版（无信号/行动/研判三段式）！", file=sys.stderr)
+            print("[DEGRADED] 常见原因：API 超时/502、推理模型思考烧光 token、JSON 解析失败；"
+                  "详见上方 AI 调用日志。", file=sys.stderr)
+            print("=" * 60, file=sys.stderr)
     else:
-        print("[warn] --skip-ai，仅生成标题列表", file=sys.stderr)
+        data["degraded"] = True
+        print("[warn] --skip-ai，仅生成标题列表（降级版）", file=sys.stderr)
+
+    # 降级标记文件：CI / 人工可据此拦截，不把降级版当正常成品发布
+    from pathlib import Path as _Path
+    state_dir = _Path(__file__).resolve().parent.parent / ".xuxinwen-state"
+    try:
+        state_dir.mkdir(parents=True, exist_ok=True)
+        flag = state_dir / "degraded-flag.json"
+        flag.write_text(json.dumps({
+            "degraded": data["degraded"],
+            "date": data["date"], "hh_mm": data["hh_mm"],
+            "model": args.ai_model, "generated_at": _now_iso(),
+            "note": "AI 三段式生成失败或 --skip-ai 时为真；发布前应检查此标记",
+        }, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"[ok] 降级标记文件: {flag} (degraded={data['degraded']})")
+    except Exception as e:
+        print(f"[warn] 降级标记写入失败: {e}", file=sys.stderr)
 
     # 发布前质检：数字出处 + 空字段 + 条数一致性；报告落 .xuxinwen-state/qa/
     if ai:
