@@ -135,6 +135,13 @@ def test_local():
     check("媒体正文有 full_text", bool(it4.get("full_text")))
     check("媒体 brief 含关键信息", "降价" in it4.get("brief", ""))
 
+    # 金十等正文只在 meta 的站点：改成 <p> 优先后不能把它改坏
+    meta_only = ('<html><head><meta name="description" content="金十数据12月18日讯，日前某企业宣布召回部分车辆共计50191辆，'
+                 '召回编号S2026M0156V，涉及泊车辅助系统软件控制策略，向监管部门备案了召回计划。"></head>'
+                 '<body><p>导航</p></body></html>')
+    mb = cd._extract_body(meta_only, max_len=cd._FULL_TEXT_MAX)
+    check("meta-only 站点仍可提取正文", "50191" in mb and "S2026M0156V" in mb, mb[:110])
+
 
 def test_live():
     """真实 Bing 反查 + 正文抓取：验证海口火灾终于拿到动火/焊渣材料。"""
