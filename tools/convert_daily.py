@@ -408,8 +408,9 @@ def _extract_json(text: str) -> dict:
 
 
 # 结构化 JSON 填充任务不需要深度推理：优先让模型关闭思考，省 token、提完整率。
-# - 通过 extra_params 传 reasoning_effort=disabled（兼容 Our Free Model / 部分推理模型）；
-# - 也尝试顶层 reasoning_effort（OpenAI 兼容端点常见写法）；两者互不冲突。
+# - 通过顶层 reasoning_effort=none 关闭思考（DeepSeek 官方 API 合法值：none/minimal/low/medium/high/xhigh/ultra）；
+#   旧写法 "disabled" 会被 deepseek-flash 拒 422，已改 none。
+# - extra_params 一并带上（兼容 Our Free Model / 部分推理模型的传参位置），无关字段一般被忽略。
 # - 用 AI_THINKING=1 可强制开启思考（个别模型关不掉时按需打开）。
 _AI_DISABLE_THINKING = os.environ.get("AI_THINKING", "0") not in ("1", "true", "True")
 # length 截断自动重试时的 token 提升：max_tokens → max_tokens * 2，最低 4096
@@ -449,9 +450,10 @@ def call_ai(api_key: str, model: str, prompt: str, max_tokens: int = 6000,
                 "response_format": {"type": "json_object"},
             }
             if _AI_DISABLE_THINKING:
-                # 两种写法都带上：不同端点认的位置不同，无关字段一般被忽略
-                body["reasoning_effort"] = "disabled"
-                body["extra_params"] = {"reasoning_effort": "disabled"}
+                # DeepSeek 官方 API 的 reasoning_effort 合法值：none/minimal/low/medium/high/xhigh/ultra
+                # （旧写法 "disabled" 会被 deepseek-flash 拒 422）。用 "none" 关闭思考。
+                body["reasoning_effort"] = "none"
+                body["extra_params"] = {"reasoning_effort": "none"}
             payload = json.dumps(body).encode("utf-8")
             headers = {
                 "Authorization": f"Bearer {api_key}",

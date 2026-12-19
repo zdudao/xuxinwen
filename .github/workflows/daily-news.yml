@@ -105,4 +105,9 @@ jobs:
           else
             git commit -m "auto: 每日实体生意日报 $(TZ=Asia/Shanghai date +%F) [bot]"
           fi
+          # 推送前 rebase 到远端最新，避免与期间他人提交（如手动 push）冲突导致非快进被拒
+          git pull --rebase origin main || {
+            echo "::warning::rebase 冲突，回退到远端再重提交日报"
+            git rebase --abort 2>/dev/null || true
+          }
           git push origin main
