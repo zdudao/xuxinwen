@@ -1,0 +1,209 @@
+# -*- coding: utf-8 -*-
+"""V1 证据链回归测试：海口火灾案例（2026-12-18 第179期）。
+
+用法（在仓库根目录或任意目录）：
+    python tools/test_evidence_chain.py          # 纯本地，不发网络，23+ 项断言
+    python tools/test_evidence_chain.py --live   # 额外跑真实 Bing 反查 + 正文抓取
+
+样本固定为 tools/trendradar/output/html/2026-12-18/17-49.html 中的
+「海口餐厅火灾致6死3伤事故调查报告」。该话题在原始 HTML 里只有百度搜索页，
+没有原链、没有正文——是"输入决定输出"的典型案例，必须永久保留为回归样本。
+"""
+import sys
+import os
+import json
+import copy
+import importlib.util
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+spec = importlib.util.spec_from_file_location("cd", os.path.join(HERE, "convert_daily.py"))
+cd = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(cd)
+
+RAW = os.path.join(ROOT, "tools", "trendradar", "output", "html", "2026-12-18", "17-49.html")
+FIRE_TITLE_KWS = ("海口", "火灾")
+
+results = []
+
+
+def check(name, cond, detail=""):
+    results.append((name, bool(cond), detail))
+
+
+def load_data():
+    with open(RAW, encoding="utf-8") as f:
+        html = f.read()
+    return cd.parse_trendradar(html)
+
+
+def find_fire(data):
+    items = [i for g in data["groups"] for i in g["items"]]
+    hits = [i for i in items if all(k in i.get("title", "") for k in FIRE_TITLE_KWS)]
+    return hits[0] if hits else None
+
+
+def test_local():
+    data = load_data()
+    items = [i for g in data["groups"] for i in g["items"]]
+    print(f"[info] date={data['date']} hh_mm={data['hh_mm']} items={len(items)}")
+
+    h = find_fire(data)
+    check("找到海口火灾样本", h is not None, (h or {}).get("title", ""))
+    if h is None:
+        return
+
+    # V1-1 稳定 ID 与字段打底
+    required = ["item_id", "group_id", "discovery_source", "discovery_url",
+                "original_link", "source_type", "evidence_status",
+                "evidence_candidates", "risk_flags", "retrieved_at",
+                "event_at", "published_at", "announced_at", "discovery_time", "trend_time"]
+    check("V1-1 字段完整", not [k for k in required if k not in h],
+          f"缺: {[k for k in required if k not in h]}")
+    check("item_id 格式", h["item_id"].startswith("it-") and len(h["item_id"]) == 15, h["item_id"])
+    check("源头判为话题", h["source_type"] == "topic", h["source_type"])
+    check("高风险标记消防安全", "消防安全" in h["risk_flags"], str(h["risk_flags"]))
+    check("默认证据状态=title_only", h["evidence_status"] == cd.EVIDENCE_TITLE_ONLY,
+          h["evidence_status"])
+
+    # V1-2 话题证据解析（关搜索 → 显式 no_candidate）
+    stat = cd.resolve_topic_evidence(data, enable_search=False)
+    check("话题解析统计", stat["topics"] >= 1 and stat["high_risk"] >= 1,
+          json.dumps(stat, ensure_ascii=False))
+    check("无原链→no_candidate", h["evidence_status"] == cd.EVIDENCE_NO_CANDIDATE,
+          h["evidence_status"])
+
+    # V1-3 抓不到正文时不用线索冒充正文
+    bs = cd.enrich_briefs(data, enable_fetch=False)
+    check("抓不到正文→显式线索标记",
+          h.get("brief", "").startswith("【仅标题线索·无正文】"), h.get("brief", "")[:70])
+    check("抓不到正文→无 full_text", not h.get("full_text"), str(h.get("full_text", ""))[:40])
+    print(f"[info] 正文补给统计: {json.dumps(bs, ensure_ascii=False)}")
+
+    # V1-4 prompt 携带证据状态与风险标记
+    prompt = cd.build_ai_prompt(data)
+    check("prompt 带材料等级", ("线索（无正文）" in prompt or "候选源正文" in prompt))
+    check("prompt 带高风险约束", "高风险·未核实" in prompt and "不得给出具体经营指令" in prompt)
+    check("prompt 带消防安全标记", "消防安全" in prompt)
+
+    # V1-5 高风险闸门（负向 / 正向）
+    ai_stub = {"stories": [], "actions": [], "insights": [], "signals": []}
+    qa = cd.qa_report(data, ai_stub, [])
+    gate = [c for c in qa["checks"] if c["name"] == "高风险证据闸门"]
+    check("高风险闸门触发", bool(gate) and not gate[0]["ok"], json.dumps(gate, ensure_ascii=False))
+    check("闸门列出海口火灾",
+          any("海口" in x["title"] for x in qa["evidence"]["high_risk_unverified"]))
+    check("证据链字段记录", qa["evidence"]["fields"]["total"] == len(items),
+          json.dumps(qa["evidence"]["fields"], ensure_ascii=False)[:160])
+    data2 = copy.deepcopy(data)
+    for i in [x for g in data2["groups"] for x in g["items"] if x.get("risk_flags")]:
+        i["evidence_status"] = cd.EVIDENCE_VERIFIED
+    gate2 = [c for c in cd.qa_report(data2, ai_stub, [])["checks"]
+             if c["name"] == "高风险证据闸门"]
+    check("有可信正文则闸门放行", bool(gate2) and gate2[0]["ok"])
+
+    # 候选正文路径：给材料就该让它用，但须标注来源、不给经营指令
+    d3 = {"date": "2026-12-20", "groups": [{"name": "监管", "items": [{
+        "title": "某地餐厅火灾事故调查报告", "source": "百度热搜",
+        "brief": "经调查认定，焊工在屋顶电焊，高温焊渣引燃可燃物，动火作业未审批。",
+        "risk_flags": ["消防安全"], "evidence_status": cd.EVIDENCE_CANDIDATE}]}]}
+    p3 = cd.build_ai_prompt(d3)
+    check("候选正文高风险标注", "高风险·候选源正文" in p3 and "可引用但须注明" in p3)
+
+    # full_text / brief 关键段提取（合成 HTML，证明不只取开头 240 字）
+    synthetic = ("<html><body>" + "导航版权声明" * 30
+                 + "<p>2026年9月3日，海口市一餐厅突发火灾。</p>"
+                 + "<p>经调查认定，招牌安装工人在屋顶电焊，高温焊渣掉落引燃可燃物，动火作业未审批。</p>"
+                 + "<p>事故造成6人死亡3人受伤，相关部门已立案查处。</p></body></html>")
+    full = cd._extract_body(synthetic, max_len=cd._FULL_TEXT_MAX)
+    brief = cd._brief_from_full(full)
+    check("full_text 保留全文", "焊渣" in full and "未审批" in full, full[:110])
+    check("brief 提取关键段", "焊渣" in brief, brief[:110])
+    check("brief 长度受限", len(brief) <= cd._BRIEF_MAX, str(len(brief)))
+
+    # 正常媒体文章抓到正文 → verified（桩替换，不发网络）
+    d4 = {"date": "2026-12-20", "groups": [{"name": "test", "count": 1, "items": [{
+        "title": "某品牌宣布降价", "link": "https://thepaper.cn/news/1", "source": "澎湃新闻",
+        "source_type": "media", "evidence_status": cd.EVIDENCE_TITLE_ONLY,
+        "risk_flags": [], "summary": "", "brief": "", "full_text": ""}]}]}
+    orig = cd._fetch_article_brief
+    cd._fetch_article_brief = lambda url, max_len=None: ("这是一段来自澎湃新闻的真实正文，讲的是某品牌宣布降价百分之二十。" * 6)
+    cd.enrich_briefs(d4, enable_fetch=True)
+    cd._fetch_article_brief = orig
+    it4 = d4["groups"][0]["items"][0]
+    check("媒体正文=verified", it4["evidence_status"] == cd.EVIDENCE_VERIFIED, it4["evidence_status"])
+    check("媒体正文有 full_text", bool(it4.get("full_text")))
+    check("媒体 brief 含关键信息", "降价" in it4.get("brief", ""))
+
+
+def test_live():
+    """真实 Bing 反查 + 正文抓取：验证海口火灾终于拿到动火/焊渣材料。"""
+    data = load_data()
+    ev = cd.resolve_topic_evidence(data, enable_search=True)
+    bs = cd.enrich_briefs(data, enable_fetch=True)
+    print(f"[live] ev={json.dumps(ev, ensure_ascii=False)}")
+    print(f"[live] bs={json.dumps(bs, ensure_ascii=False)}")
+    h = find_fire(data)
+    if h is None:
+        check("live: 找到样本", False)
+        return
+    full = h.get("full_text", "")
+    brief = h.get("brief", "")
+    check("live: 反查拿到候选", len(h.get("evidence_candidates", [])) >= 1,
+          str(len(h.get("evidence_candidates", []))))
+    check("live: full_text 有动火细节", "动火" in full and "焊渣" in full and "电焊" in full,
+          f"len={len(full)}")
+    check("live: brief 带出因果事实", "焊渣" in brief or "电焊" in brief, brief[:110])
+    check("live: 话题候选仍为 candidate_only（候选制不自动采信）",
+          h["evidence_status"] == cd.EVIDENCE_CANDIDATE, h["evidence_status"])
+    prompt = cd.build_ai_prompt(data)
+    line = [x for x in prompt.splitlines() if "海口" in x][0]
+    check("live: AI 输入含焊渣/电焊", "焊渣" in line and "电焊" in line, line[:160])
+    check("live: AI 输入标注候选源", "候选源正文" in line)
+    qa = cd.qa_report(data, {"stories": [], "actions": [], "insights": [], "signals": []}, [])
+    gate = [c for c in qa["checks"] if c["name"] == "高风险证据闸门"]
+    check("live: 仅海口火灾未核实", bool(gate) and not gate[0]["ok"]
+          and "1/4" in gate[0]["detail"], json.dumps(gate, ensure_ascii=False))
+
+
+def test_degraded_render():
+    """闸门降级版：高风险未核实 → 顶部横幅 + 逐条标记；正常期无此元素。"""
+    import tempfile
+    tmp = tempfile.mkdtemp()
+    base = {"date": "2026-12-20", "hh_mm": "10-00", "rss_items": [],
+            "ai_blocks": [], "degraded": False, "total": 1, "filtered": 1}
+    ai = {"stories": [], "signals": [], "actions": [], "insights": [], "headline": "测试头条"}
+    risk = {"title": "海口餐厅火灾致6死3伤事故调查报告",
+            "link": "https://www.baidu.com/s?wd=x", "source": "百度热搜",
+            "risk_flags": ["消防安全"], "evidence_status": cd.EVIDENCE_NO_CANDIDATE}
+    d = dict(base)
+    d["groups"] = [{"name": "监管", "count": 1, "items": [risk]}]
+    h = cd.render_daily(d, ai, 180, tmp)
+    for s in ('<div class="review-note"', '<div class="risk-badge"',
+              "高风险·待核实", "待人工确认版"):
+        check("降级版渲染含 " + s, s in h)
+    ok = {"title": "某品牌宣布降价", "link": "https://thepaper.cn/news/1",
+          "source": "澎湃新闻", "risk_flags": [], "evidence_status": cd.EVIDENCE_VERIFIED}
+    d2 = dict(base)
+    d2["groups"] = [{"name": "市场", "count": 1, "items": [ok]}]
+    h2 = cd.render_daily(d2, ai, 180, tmp)
+    check("正常期不出现待确认横幅", '<div class="review-note"' not in h2)
+    check("正常期不出现风险标记", '<div class="risk-badge"' not in h2)
+
+
+if __name__ == "__main__":
+    test_local()
+    test_degraded_render()
+    if "--live" in sys.argv:
+        test_live()
+    print("\n===== 回归测试结果 =====")
+    fails = []
+    for name, ok, detail in results:
+        print(("PASS" if ok else "FAIL") + " | " + name + ((" | " + detail) if detail else ""))
+        if not ok:
+            fails.append(name)
+    print(f"\n合计 {len(results)} 项，通过 {len(results) - len(fails)}，失败 {len(fails)}")
+    if fails:
+        print("失败项: " + ", ".join(fails))
+        sys.exit(1)
+    print("ALL_PASS")

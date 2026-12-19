@@ -26,10 +26,83 @@ import os
 import re
 import sys
 import urllib.request
+import urllib.parse
 
 # ══════════════════════════════════════════════════════════════
 # 1. 解析 TrendRadar 原始 HTML
 # ══════════════════════════════════════════════════════════════
+
+# ─────────────────────────────────────────────────────────────
+# V1 证据链基础定义（采集层打底）
+# 设计原则：话题=发现入口，不是内容本身；原链补全走"候选制"，不自动采信。
+# ─────────────────────────────────────────────────────────────
+import hashlib
+
+# 高风险类别关键词：命中即打 risk_flags，触发发布闸门
+_HIGH_RISK_RULES = {
+    "食品安全": ("食安", "食品", "猪肉", "肉类", "餐饮", "食物中毒", "添加剂", "过期", "变质"),
+    "消防安全": ("火灾", "消防", "起火", "动火", "爆炸", "燃", "疏散", "逃生"),
+    "监管处罚": ("处罚", "罚没", "罚款", "督办", "立案", "查处", "吊销", "召回", "整治"),
+    "公共安全": ("事故", "伤亡", "死亡", "坍塌", "中毒", "遇难", "刑事", "刑拘", "逮捕"),
+}
+
+# 官方源域名白名单（高风险候选优先采信）：政府/监管/应急/央媒
+_OFFICIAL_DOMAINS = (
+    "gov.cn", "people.com.cn", "xinhuanet.com", "news.cn", "cctv.com",
+    "cctvnews.cn", "chinanews.com.cn", "aqsc.cn", "mem.gov.cn", "samr.gov.cn",
+    "news.cn", "cnr.cn", "chinadaily.com.cn", "legaldaily.com.cn", "jcrb.com",
+)
+# 媒体源域名（次优先）
+_MEDIA_DOMAINS = (
+    "thepaper.cn", "news.qq.com", "jin10.com", "cls.cn", "yicai.com",
+    "21jingji.com", "caixin.com", "stcn.com", "eeo.com.cn", "jiemian.com",
+    "sina.com.cn", "163.com", "sohu.com", "ifeng.com", "wallstreetcn.com",
+    "xueqiu.com", "geelongweekly.com", "36kr.com", "ithome.com",
+)
+
+# 证据状态枚举
+EVIDENCE_VERIFIED = "verified"          # 已找到官方/权威正文
+EVIDENCE_CANDIDATE = "candidate_only"   # 仅有候选链接，未核实
+EVIDENCE_NO_CANDIDATE = "no_candidate"  # 没搜到候选
+EVIDENCE_FETCH_FAILED = "fetch_failed"  # 有链接但抓取失败
+EVIDENCE_BODY_EMPTY = "body_empty"      # 抓到页面但正文为空
+EVIDENCE_TITLE_ONLY = "title_only"      # 只有标题线索（默认）
+_EVIDENCE_TRUSTED = (EVIDENCE_VERIFIED, "official_body")
+
+
+def _stable_item_id(date: str, group: str, title: str, link: str) -> str:
+    """稳定 item_id：同日期+组+标题+链接 → 同一 ID（重跑幂等、可追溯）。"""
+    raw = f"{date}|{group}|{title}|{link}".encode("utf-8")
+    return "it-" + hashlib.sha1(raw).hexdigest()[:12]
+
+
+def _classify_risk(title: str) -> list:
+    """返回命中的高风险类别列表（空=非高风险）。"""
+    return [cat for cat, kws in _HIGH_RISK_RULES.items() if any(k in title for k in kws)]
+
+
+def _domain_of(url: str) -> str:
+    """从 URL 提取主域名（去掉 www.）。"""
+    m = re.match(r"https?://([^/]+)", url or "")
+    if not m:
+        return ""
+    host = m.group(1).lower()
+    parts = host.split(".")
+    # 取最后两段作为主域（co.com.cn 等少数情况不完美，够用）
+    return ".".join(parts[-2:]) if len(parts) >= 2 else host
+
+
+def _source_type(source: str, url: str) -> str:
+    """来源类型：official / media / topic。话题源名命中优先，其次域名白名单。"""
+    if any(t in source for t in ("微博", "百度", "贴吧", "知乎", "头条", "抖音", "小红书")):
+        return "topic"
+    dom = _domain_of(url)
+    if any(d in dom for d in _OFFICIAL_DOMAINS):
+        return "official"
+    if any(d in dom for d in _MEDIA_DOMAINS):
+        return "media"
+    return "media"  # 未知域名按媒体处理（至少不是话题）
+
 
 def parse_trendradar(html_text: str) -> dict:
     """从 TrendRadar 原始 HTML 提取结构化数据"""
@@ -65,11 +138,28 @@ def parse_trendradar(html_text: str) -> dict:
             summary = clean_text(sum_m.group(1)) if sum_m else ""
             if summary and (summary == title or summary in title or title in summary):
                 summary = ""
+            _src = clean_text(src_m.group(1)) if src_m else ""
+            _link = link_m.group(1).strip()
+            _gname = clean_text(name_m.group(1))
             items.append({
                 "title": title,
-                "link": link_m.group(1).strip(),
-                "source": clean_text(src_m.group(1)) if src_m else "",
+                "link": _link,
+                "source": _src,
                 "summary": summary,
+                # V1 证据链字段
+                "item_id": _stable_item_id(date_str, _gname, title, _link),
+                "group_id": "g-" + hashlib.sha1(_gname.encode("utf-8")).hexdigest()[:8],
+                "discovery_source": _src,      # 发现来源（热搜入口）
+                "discovery_url": _link,        # 发现链接（搜索页/话题页）
+                "original_link": "",           # 补全后的真实报道链接（候选制，待填）
+                "source_type": _source_type(_src, _link),
+                "evidence_status": EVIDENCE_TITLE_ONLY,
+                "evidence_candidates": [],
+                "risk_flags": _classify_risk(title),
+                "retrieved_at": hh_mm,
+                # 时间字段：原始 HTML 只给在榜时段，其余待证据解析/正文提取填充
+                "event_at": "", "published_at": "", "announced_at": "",
+                "discovery_time": "", "trend_time": "",
             })
         if items:
             groups.append({
@@ -94,11 +184,24 @@ def parse_trendradar(html_text: str) -> dict:
                 rss_summary = clean_text(sm.group(1)) if sm else ""
                 if rss_summary and (rss_summary == rss_title or rss_summary in rss_title):
                     rss_summary = ""
+                _rlink = im.group(1).strip()
                 rss_items.append({
                     "title": rss_title,
-                    "link": im.group(1).strip(),
+                    "link": _rlink,
                     "source": src,
                     "summary": rss_summary,
+                    "item_id": _stable_item_id(date_str, "rss", rss_title, _rlink),
+                    "group_id": "rss",
+                    "discovery_source": src,
+                    "discovery_url": _rlink,
+                    "original_link": "",
+                    "source_type": _source_type(src, _rlink),
+                    "evidence_status": EVIDENCE_TITLE_ONLY,
+                    "evidence_candidates": [],
+                    "risk_flags": _classify_risk(rss_title),
+                    "retrieved_at": hh_mm,
+                    "event_at": "", "published_at": "", "announced_at": "",
+                    "discovery_time": "", "trend_time": "",
                 })
 
     # ── AI 分析块 ──
@@ -335,7 +438,8 @@ _TOPIC_SOURCES = ("微博", "百度", "贴吧", "知乎", "头条", "抖音", "�
 _TOPIC_URL_HINT = ("weibo.com", "baidu.com/s?", "tieba.baidu.com", "zhihu.com",
                    "toutiao.com/trending", "douyin.com", "xiaohongshu.com")
 
-_BRIEF_MAX = 240          # 补给正文最长字符数（控制 token）
+_BRIEF_MAX = 240          # brief 最长字符数（喂给 AI 的摘要，控制 token）
+_FULL_TEXT_MAX = 4000     # full_text 上限（可追溯正文片段，不喂 AI、只留证据链）
 _FETCH_TIMEOUT = 6        # 单条抓取超时（秒）——宁可跳过也不拖垮出报
 _FETCH_TOP_N = 999        # 默认补给全部热榜条目（条目本身已去重收敛到个位数）
 
@@ -349,14 +453,30 @@ def _is_topic_item(item: dict) -> bool:
     return any(h in url for h in _TOPIC_URL_HINT)
 
 
-def _extract_body(html_text: str) -> str:
-    """从文章页 HTML 提取正文摘要：meta description → og:description → <p> 文本。
+def _extract_body(html_text: str, max_len: int = None) -> str:
+    """从文章页 HTML 提取正文：meta description → og:description → <p> 文本。
 
-    只做静态提取，不执行 JS；抓不到返回空串（由调用方静默跳过）。
+    只做静态提取，不执行 JS；抓不到返回空串（由调用方显式标记）。
+    max_len=None 时用 _BRIEF_MAX；V1-3 传 _FULL_TEXT_MAX 取可追溯全文片段。
     """
+    limit = max_len if max_len else _BRIEF_MAX
     if not html_text:
         return ""
-    # 1) meta[name=description] / meta[property=og:description]（金十等正文藏这里）
+    # 1) 正文 <p> 段落优先：真实正文远长于 meta 摘要，不能让 meta 短路。
+    #    澎湃等站点正文全在 <p> 里，meta 只有 80 字导语——旧逻辑在这里丢掉了关键事实。
+    paras = re.findall(r"<p[^>]*>(.*?)</p>", html_text, re.I | re.S)
+    texts = []
+    for p in paras:
+        t = html_mod.unescape(re.sub(r"<[^>]+>", "", p)).strip()
+        t = re.sub(r"\s+", " ", t)
+        if len(t) >= 20:
+            texts.append(t)
+        if len(" ".join(texts)) >= limit:
+            break
+    body = " ".join(texts)[:limit]
+
+    # 2) meta description 兜底（金十等站点正文只藏在 meta 里）
+    meta = ""
     for pat in (
         r'<meta[^>]+(?:name|property)=["\'](?:description|og:description)["\'][^>]+content=["\'](.*?)["\']',
         r'<meta[^>]+content=["\'](.*?)["\'][^>]+(?:name|property)=["\'](?:description|og:description)["\']',
@@ -366,26 +486,23 @@ def _extract_body(html_text: str) -> str:
             cand = html_mod.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip()
             cand = re.sub(r"\s+", " ", cand)
             if len(cand) >= 40:
-                return cand[:_BRIEF_MAX]
-    # 2) 正文 <p> 段落（澎湃等）
-    paras = re.findall(r"<p[^>]*>(.*?)</p>", html_text, re.I | re.S)
-    texts = []
-    for p in paras:
-        t = html_mod.unescape(re.sub(r"<[^>]+>", "", p)).strip()
-        t = re.sub(r"\s+", " ", t)
-        if len(t) >= 20:
-            texts.append(t)
-        if len(" ".join(texts)) >= _BRIEF_MAX:
-            break
-    return " ".join(texts)[:_BRIEF_MAX]
+                meta = cand[:limit]
+                break
+
+    # <p> 正文足够长就用它；否则退回 meta；两者都没有返回空串。
+    if len(body) >= 60 and len(body) >= len(meta):
+        return body
+    return meta or body
 
 
-def _fetch_article_brief(url: str) -> str:
-    """抓取文章页正文摘要；任何异常/超时均静默返回空串，绝不影响出报。"""
+def _fetch_article_brief(url: str, max_len: int = None) -> str:
+    """抓取文章页正文；任何异常/超时均返回空串（由调用方显式标记，不静默冒充）。"""
     if not url or not url.startswith("http"):
         return ""
     try:
-        req = urllib.request.Request(url, headers={
+        # 候选链接可能含中文路径（如政府调查报告附件），先百分号编码再请求
+        url_q = urllib.parse.quote(url, safe=":/?&=#%@+,$~!*'();")
+        req = urllib.request.Request(url_q, headers={
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
                           "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36",
             "Accept-Language": "zh-CN,zh;q=0.9",
@@ -394,7 +511,7 @@ def _fetch_article_brief(url: str) -> str:
             raw = resp.read(300_000)  # 最多读 300KB，防止超大页面
             charset = resp.headers.get_content_charset() or "utf-8"
         text = raw.decode(charset, errors="replace")
-        return _extract_body(text)
+        return _extract_body(text, max_len=max_len)
     except Exception:
         return ""
 
@@ -416,42 +533,250 @@ def _structured_hint(title: str, source: str) -> str:
     return " ".join(parts)[:_BRIEF_MAX]
 
 
-def enrich_briefs(data: dict, enable_fetch: bool = True) -> dict:
-    """给热榜条目补 brief 字段（正文摘要或结构化线索），供 AI 研判使用。
+# ─────────────────────────────────────────────────────────────
+# V1-2 话题证据解析层（候选制）
+# 话题=发现入口，不是内容本身。搜索反查只产候选，不自动采信首条。
+# 实测：百度搜索页=验证码墙不可用；DuckDuckGo 经沙箱代理 502；
+#       Bing 精确短语（标题加引号）可用，site: 站点限定失效 → 改为域名白名单筛候选。
+# ─────────────────────────────────────────────────────────────
+_BING_SEARCH = "https://www.bing.com/search?q="
+_SEARCH_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+              "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36")
+_CANDIDATE_FETCH_MAX = 4      # 话题候选最多尝试几个链接（官方优先，抓到正文即停）
+_DOC_EXTS = (".pdf", ".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx", ".zip", ".rar")
 
-    - 文章类（媒体源真实文章页）：抓 meta/p 正文；抓到写入 brief
-    - 话题类（微博/百度/贴吧等）：拆标题结构化线索写入 brief
-    - 已有 summary（RSS 深度）不覆盖；brief 只在缺失时补
-    - 返回统计 {articles, fetched, topics} 供日志与质检报告使用
 
-    幂等：已补过 brief 的条目不重复抓取。
+def _is_doc_url(url: str) -> bool:
+    """候选链接是否为文档附件（PDF/Word 等）——正文提取器读不了，跳过。"""
+    path = urllib.parse.urlparse(url).path.lower()
+    return path.endswith(_DOC_EXTS)
+
+
+def _search_candidates(title: str, max_n: int = 6) -> list:
+    """Bing 精确短语搜索（标题原文加引号），返回候选证据列表。
+    候选按来源类型排序：official > media > topic，不自动采信首条。
+    任何异常返回空列表（由调用方标记 no_candidate）。"""
+    if not title:
+        return []
+    q = f'"{title}"'  # 精确短语：实测比 site: 有效得多
+    url = _BING_SEARCH + urllib.parse.quote(q)
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": _SEARCH_UA,
+                                                  "Accept-Language": "zh-CN,zh;q=0.9"})
+        with urllib.request.urlopen(req, timeout=_FETCH_TIMEOUT) as resp:
+            raw = resp.read(400_000).decode("utf-8", errors="replace")
+    except Exception:
+        return []
+
+    blocks = re.findall(r'<li class="b_algo".*?</li>', raw, re.S)
+    cands = []
+    for b in blocks:
+        m = re.search(r'<h2[^>]*>\s*<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', b, re.S)
+        if not m:
+            continue
+        link = html_mod.unescape(m.group(1))
+        name = re.sub(r"<[^>]+>", "", m.group(2))
+        name = html_mod.unescape(name).strip()
+        dom = _domain_of(link)
+        # 来源类型判定：域名白名单优先
+        if any(d in dom for d in _OFFICIAL_DOMAINS):
+            stype, ver = "official", "official_domain"
+        elif any(d in dom for d in _MEDIA_DOMAINS):
+            stype, ver = "media", "media_domain"
+        else:
+            stype, ver = "topic", "unverified_domain"
+        cands.append({
+            "source_name": name or dom,
+            "source_type": stype,
+            "url": link,
+            "domain": dom,
+            "published_at": "",     # V2：从候选页/搜索摘要提取
+            "match_reason": "标题精确短语匹配",
+            "verification_status": ver,  # 仅标记域名可信度，不代表正文已核实
+        })
+    # official > media > topic
+    rank = {"official": 0, "media": 1, "topic": 2}
+    cands.sort(key=lambda c: rank.get(c["source_type"], 3))
+    return cands[:max_n]
+
+
+def resolve_topic_evidence(data: dict, enable_search: bool = True) -> dict:
+    """给话题类条目补候选证据，不直接覆盖原 link（候选制）。
+    - 高风险：官方域名优先，抓到官方正文才置 verified；否则 candidate_only
+    - 普通话题：只产候选 candidate_only
+    - 失败：no_candidate
+    返回统计 {topics, with_candidates, verified, high_risk}。"""
+    stat = {"topics": 0, "with_candidates": 0, "official_candidate": 0, "high_risk": 0}
+    for g in data.get("groups", []):
+        for it in g["items"]:
+            if it.get("source_type") != "topic":
+                continue
+            stat["topics"] += 1
+            is_high = bool(it.get("risk_flags"))
+            if is_high:
+                stat["high_risk"] += 1
+            if not enable_search:
+                it["evidence_status"] = EVIDENCE_NO_CANDIDATE
+                continue
+            cands = _search_candidates(it.get("title", ""))
+            it["evidence_candidates"] = cands
+            if not cands:
+                it["evidence_status"] = EVIDENCE_NO_CANDIDATE
+                continue
+            stat["with_candidates"] += 1
+            # 原链补全：取排序第一的候选（仅作为"待抓取链接"，不表示已核实）
+            it["original_link"] = cands[0]["url"]
+            it["evidence_status"] = EVIDENCE_CANDIDATE
+            # 高风险：若首位候选是官方域名，标记供后续抓取优先验证
+            if is_high and cands[0]["source_type"] == "official":
+                it["_verify_primary"] = True
+                stat["official_candidate"] += 1
+    return stat
+
+
+# 从 full_text 提取 brief 时的价值信号：结论动词 / 数字 / 高风险实词
+_CLAIM_VERBS = ("表示", "称", "指出", "通报", "认定", "决定", "发现", "数据显示",
+                "据统计", "获悉", "回应", "确认", "透露", "调查", "起火原因")
+_HIGH_VALUE = ("起火", "动火", "焊", "焊渣", "审批", "原因", "损失", "伤亡", "停产",
+               "召回", "处罚", "罚", "整改", "关停", "涨价", "降价", "免费", "补贴",
+               "开业", "关店", "倒闭", "破产", "下线", "退市")
+
+
+def _lead_only_hint(item: dict) -> str:
+    """抓不到正文时的显式线索标记：只用标题，明确告诉模型这不是正文。"""
+    title = item.get("title", "")
+    src = item.get("source", "")
+    return (f"【仅标题线索·无正文】标题：{title}｜来源：{src}"
+            f"（该条未取得可核实正文，不得扩写标题外的事实与数字。）")[:_BRIEF_MAX]
+
+
+def _brief_from_full(full_text: str, title: str = "") -> str:
+    """从可追溯全文提取关键段做 brief——不再只取开头 240 字。
+
+    按中文句末标点切句，给含结论动词/数字/高风险词的句子加权，
+    取高分句后按原文顺序拼回，保证既覆盖关键事实又不打乱叙事。
     """
-    stat = {"articles": 0, "fetched": 0, "topics": 0}
+    if not full_text:
+        return ""
+    sents = [s.strip() for s in re.split(r"(?<=[。！？!?；;])", full_text) if s.strip()]
+    if not sents:
+        return full_text[:_BRIEF_MAX]
+    scored = []
+    for i, s in enumerate(sents):
+        score = 0
+        if any(v in s for v in _CLAIM_VERBS):
+            score += 3
+        if re.search(r"\d", s):
+            score += 2
+        if any(k in s for k in _HIGH_VALUE):
+            score += 3
+        if i == 0:
+            score += 2  # 导语给基础权重，保证有上下文
+        scored.append((score, i, s))
+    picked, used = [], 0
+    for score, i, s in sorted(scored, key=lambda x: (-x[0], x[1])):
+        if used + len(s) > _BRIEF_MAX and picked:
+            continue
+        picked.append((i, s))
+        used += len(s)
+        if used >= _BRIEF_MAX:
+            break
+    picked.sort(key=lambda x: x[0])
+    out = "".join(s for _, s in picked)[:_BRIEF_MAX]
+    return out or full_text[:_BRIEF_MAX]
+
+
+def enrich_briefs(data: dict, enable_fetch: bool = True) -> dict:
+    """V1-3 正文补给：话题先补原链再抓正文；抓不到显式标记，不用线索冒充正文。
+
+    - full_text：可追溯正文片段（≤_FULL_TEXT_MAX），只留证据链、不喂 AI
+    - brief：从 full_text 关键段提取（≤_BRIEF_MAX），喂 AI
+    - 话题无原链 → no_candidate；有链抓取失败 → fetch_failed；
+      抓到但正文为空 → body_empty；三者都不写「正文」标签
+    - 官方域名抓到正文 → verified；候选/媒体高风险 → candidate_only
+    幂等：已有 full_text/brief 的条目不重复抓取。
+    """
+    stat = {"articles": 0, "fetched": 0, "topics": 0,
+            "verified": 0, "failed": 0, "empty": 0, "no_candidate": 0}
     n = 0
     for g in data.get("groups", []):
         for it in g["items"]:
             n += 1
             if n > _FETCH_TOP_N:
                 break
-            if it.get("brief"):
+            if it.get("full_text") or it.get("brief"):
                 continue
-            # 已有真实摘要的（罕见：热榜 HTML 偶尔带正文摘要）直接用
+            is_topic = (it.get("source_type") == "topic") or _is_topic_item(it)
+            if is_topic:
+                stat["topics"] += 1
+
+            # 已有真实摘要（RSS 深度文章）直接用，但不视为正文已核实
             if it.get("summary") and len(it["summary"]) >= 40:
                 it["brief"] = it["summary"][:_BRIEF_MAX]
                 continue
-            if _is_topic_item(it):
-                it["brief"] = _structured_hint(it.get("title", ""), it.get("source", ""))
-                stat["topics"] += 1
-            elif enable_fetch:
+
+            # 话题：优先用解析层补全的 original_link；没有原链就别抓搜索页
+            fetch_url = it.get("original_link") or it.get("link", "")
+            if is_topic and not it.get("original_link"):
+                it["evidence_status"] = EVIDENCE_NO_CANDIDATE
+                it["brief"] = _lead_only_hint(it)
+                stat["no_candidate"] += 1
+                continue
+
+            if not enable_fetch:
+                it["evidence_status"] = (EVIDENCE_NO_CANDIDATE if is_topic
+                                         else EVIDENCE_FETCH_FAILED)
+                it["brief"] = _lead_only_hint(it)
+                stat["no_candidate" if is_topic else "failed"] += 1
+                continue
+
+            if not is_topic:
                 stat["articles"] += 1
-                body = _fetch_article_brief(it.get("link", ""))
-                if body:
-                    it["brief"] = body
-                    stat["fetched"] += 1
-                else:
-                    # 抓取失败/无正文：退回结构化线索，保证 AI 至少拿到标题锚点
-                    # 加前缀标记，避免 prompt 误标为「正文」
-                    it["brief"] = "【未获正文】" + _structured_hint(it.get("title", ""), it.get("source", ""))
+
+            # 话题走候选制：按 official>media 顺序试抓，抓到正文即停；
+            # 文档附件（PDF/Word）正文提取器读不了，直接跳过。
+            urls = []
+            if is_topic:
+                seen = set()
+                for u in [fetch_url] + [c.get("url", "") for c in it.get("evidence_candidates", [])]:
+                    if u and u not in seen and not _is_doc_url(u):
+                        seen.add(u)
+                        urls.append(u)
+            else:
+                urls = [fetch_url]
+            full, used_url = "", ""
+            for u in urls[:_CANDIDATE_FETCH_MAX]:
+                got = _fetch_article_brief(u, max_len=_FULL_TEXT_MAX)
+                if len(got.strip()) >= 40:
+                    full, used_url = got, u
+                    break
+            if not full:
+                it["evidence_status"] = EVIDENCE_FETCH_FAILED
+                it["brief"] = _lead_only_hint(it)
+                stat["failed"] += 1
+                continue
+            if len(full.strip()) < 40:
+                it["evidence_status"] = EVIDENCE_BODY_EMPTY
+                it["full_text"] = full
+                it["brief"] = _lead_only_hint(it)
+                stat["empty"] += 1
+                continue
+
+            it["full_text"] = full
+            it["brief"] = _brief_from_full(full, it.get("title", ""))
+            it["resolved_link"] = used_url
+            stat["fetched"] += 1
+            # 证据状态：官方域名正文=verified；话题类反查到的非官方候选=candidate_only
+            # （候选制：话题即使抓到正文也不自动采信；媒体源真实文章页抓到正文即 verified）
+            dom = _domain_of(used_url)
+            if any(d in dom for d in _OFFICIAL_DOMAINS):
+                it["evidence_status"] = EVIDENCE_VERIFIED
+            elif is_topic:
+                it["evidence_status"] = EVIDENCE_CANDIDATE
+            else:
+                it["evidence_status"] = EVIDENCE_VERIFIED
+            if it["evidence_status"] == EVIDENCE_VERIFIED:
+                stat["verified"] += 1
     return stat
 
 
@@ -666,28 +991,67 @@ def expand_short_insights(data: dict, ai: dict, api_key: str, model: str) -> dic
     return stat
 
 
+def _detail_label(it: dict) -> str:
+    """材料等级标签：由证据状态决定，不由来源猜测。"""
+    st = it.get("evidence_status", "")
+    if st in _EVIDENCE_TRUSTED:
+        return "已核实正文"
+    if st == EVIDENCE_CANDIDATE:
+        return "候选源正文（未人工核实）"
+    return "线索（无正文）"
+
+
 def build_ai_prompt(data: dict) -> str:
-    """构造 AI prompt：输入新闻清单"""
+    """V1-4 构造 AI prompt：把证据等级与风险标记带进输入。
+
+    不改 AI_SYSTEM_PROMPT 总 prompt；只在清单里逐条标注材料可信度，
+    让模型自己知道哪些能写事实、哪些只能当线索。
+    """
     n_news = len([i for g in data["groups"] for i in g["items"]])
     lines = [f"今日日期：{data['date']}，共 {n_news} 条新闻。\n"]
-    lines.append("【新闻清单】（每条格式：序号. [分类] 标题 —— 来源；有摘要时附「摘要：…」）")
+    lines.append("【新闻清单】（每条格式：序号. [分类] 标题 —— 来源；有材料时附等级与内容）")
+    lines.append("【材料等级】「已核实正文」=抓到可追溯原文，可写事实；"
+                 "「候选源正文」=搜索反查的候选、未人工核实，只可谨慎引用；"
+                 "「线索（无正文）」=仅有标题，不得扩写标题外的事实与数字。")
     lines.append("【重要】写 fact/phenomenon 时，数字只能取用本清单对应条目里出现的数字，不得引入清单外的数字。\n")
     idx = 1
+    n_risk_no_body, n_risk_candidate = 0, 0
     for g in data["groups"]:
         for it in g["items"]:
             line = f"{idx}. [{g['name']}] {it['title']} —— {it['source']}"
             # 正文补给（brief）优先于原始摘要（summary），二者不重复输出
             detail = it.get("brief") or it.get("summary")
             if detail:
-                # 话题类 或 降级线索（带前缀）都标「线索」，只有真抓到正文才标「正文」
-                label = "线索" if (_is_topic_item(it) or detail.startswith("【未获正文】")) else "正文"
-                line += f"｜{label}：{detail[:180]}"
+                line += f"｜{_detail_label(it)}：{detail[:220]}"
+            risks = it.get("risk_flags") or []
+            st = it.get("evidence_status", "")
+            if risks and st not in _EVIDENCE_TRUSTED:
+                # 有候选正文：给材料就该让它用，但要求标注来源、不给经营指令
+                has_candidate_body = (st == EVIDENCE_CANDIDATE and detail
+                                      and not detail.startswith("【仅标题线索"))
+                if has_candidate_body:
+                    line += (f"｜【高风险·候选源正文：{'/'.join(risks)}】"
+                             "本条事实来自搜索反查候选，可引用但须注明「据报道/待官方核实」，"
+                             "不得给出具体经营指令")
+                    n_risk_candidate += 1
+                else:
+                    line += (f"｜【高风险·未核实：{'/'.join(risks)}】"
+                             "本条仅可作为线索，不得扩写标题外的事实与数字，不得给出具体经营指令")
+                    n_risk_no_body += 1
             lines.append(line)
             idx += 1
     lines.append("\n请按 system 要求输出 JSON。stories 数组必须与上面 1..N 顺序一一对应。")
     lines.append("insights 的 5 个板块只写本清单里真实存在的事件（用「」标注），"
                  "不得写清单外的跨平台登顶/发酵归因，口径须与 stories 一致；"
                  "文中编号必须逐字取自本清单，清单里没有的编号一律不写。")
+    if n_risk_no_body:
+        lines.append(f"【高风险约束·无线索正文】{n_risk_no_body} 条高风险条目只有标题："
+                     "只可复述标题线索，不得编造起火原因/处罚结果/伤亡数字等标题外细节，"
+                     "不得给出具体经营指令；若信息不足，宁可写「以官方通报为准」。")
+    if n_risk_candidate:
+        lines.append(f"【高风险约束·候选正文】{n_risk_candidate} 条高风险条目有反查候选正文："
+                     "可引用候选正文里的事实，但须写明「据报道/调查报告显示，待官方最终核实」，"
+                     "不得给出具体经营指令，不得把候选源说成官方定论。")
     return "\n".join(lines)
 
 
@@ -719,7 +1083,8 @@ DAILY_CSS = """
   .edition .prev{margin-left:14px;font-size:11px;letter-spacing:.06em;color:var(--muted)}
   .edition .prev:hover{color:var(--accent)}
   .low-note{display:inline-block;margin-top:6px;padding:4px 12px;border:1px solid var(--accent);border-radius:3px;font-size:11px;letter-spacing:.14em;color:var(--accent)}
-  .degraded-note{display:block;margin:10px auto 0;padding:8px 14px;max-width:34em;border:1px dashed var(--accent);border-radius:3px;background:var(--accent-wash);font-size:12px;letter-spacing:.04em;color:var(--accent);line-height:1.6}
+  .degraded-note,.review-note{display:block;margin:10px auto 0;padding:8px 14px;max-width:34em;border:1px dashed var(--accent);border-radius:3px;background:var(--accent-wash);font-size:12px;letter-spacing:.04em;color:var(--accent);line-height:1.6}
+  .risk-badge{display:inline-block;margin-top:7px;padding:2px 8px;border:1px solid var(--accent);border-radius:3px;background:var(--accent-wash);font-size:10.5px;letter-spacing:.06em;color:var(--accent);line-height:1.5}
 
   .lead{position:relative;padding:30px 0 30px 26px;margin:8px 0 6px;border-left:3px solid var(--accent)}
   .lead::before{content:"";position:absolute;left:-3px;top:0;width:3px;height:0;background:var(--accent);transition:height .3s ease}
@@ -1012,10 +1377,60 @@ def qa_report(data: dict, ai: dict, issues: list) -> dict:
     checks.append({"name": "同事件合并", "ok": True,
                    "detail": f"本期 {n_evt} 条为多源合并（含来源标注）"})
 
+    # 5) 高风险证据闸门（V1-5 主闸门）：高风险且未拿到可信正文 → 硬拦截
+    high_risk_unverified, high_risk_total = [], 0
+    for g in data.get("groups", []):
+        for it in g["items"]:
+            risks = it.get("risk_flags") or []
+            if not risks:
+                continue
+            high_risk_total += 1
+            if it.get("evidence_status") not in _EVIDENCE_TRUSTED:
+                high_risk_unverified.append({
+                    "item_id": it.get("item_id", ""),
+                    "title": it.get("title", ""),
+                    "risk_flags": risks,
+                    "evidence_status": it.get("evidence_status", ""),
+                    "candidates": len(it.get("evidence_candidates", [])),
+                    "original_link": it.get("original_link", ""),
+                })
+    if high_risk_unverified:
+        checks.append({"name": "高风险证据闸门", "ok": False,
+                       "detail": f"{len(high_risk_unverified)}/{high_risk_total} 条高风险未核实正文："
+                                 + "；".join(x["title"][:24] for x in high_risk_unverified[:5])})
+        hard_fail = True
+    else:
+        checks.append({"name": "高风险证据闸门", "ok": True,
+                       "detail": f"高风险 {high_risk_total} 条均有可信正文或已排除"})
+
+    # 6) 证据链字段完整性（记录项，不阻断出报）：来源类型/证据状态/时间字段
+    evid = {"total": 0, "verified": 0, "candidate_only": 0, "no_candidate": 0,
+            "fetch_failed": 0, "body_empty": 0, "title_only": 0,
+            "with_full_text": 0, "time_complete": 0, "source_types": {}}
+    for g in data.get("groups", []):
+        for it in g["items"]:
+            evid["total"] += 1
+            st = it.get("evidence_status", EVIDENCE_TITLE_ONLY)
+            evid[st] = evid.get(st, 0) + 1
+            stype = it.get("source_type", "")
+            evid["source_types"][stype] = evid["source_types"].get(stype, 0) + 1
+            if it.get("full_text"):
+                evid["with_full_text"] += 1
+            if all([it.get("event_at"), it.get("published_at"), it.get("announced_at")]):
+                evid["time_complete"] += 1
+    checks.append({"name": "证据链字段完整性", "ok": True,
+                   "detail": (f"{evid['total']} 条：已核实{evid['verified']} / 候选{evid['candidate_only']} / "
+                              f"无候选{evid['no_candidate']} / 抓取失败{evid['fetch_failed']} / "
+                              f"正文空{evid['body_empty']} / 仅标题{evid['title_only']}；"
+                              f"含全文片段{evid['with_full_text']}；时间字段齐全{evid['time_complete']}")})
+
     return {
         "passed": not hard_fail,
         "checks": checks,
         "issues": issues,
+        "evidence": {"high_risk_total": high_risk_total,
+                     "high_risk_unverified": high_risk_unverified,
+                     "fields": evid},
         "summary": "通过" if not hard_fail else "待人工确认",
     }
 
@@ -1039,6 +1454,18 @@ def render_daily(data: dict, ai: dict, period: int, output_dir: str = ".",
     # 降级版醒目横幅：AI 三段式生成失败时，页面必须一眼可辨，避免半成品当成品
     degraded_note = ('<div class="degraded-note">⚠ 降级版 · AI 研判未生成（信号/行动/逐条研判缺失）</div>'
                      if data.get("degraded") else "")
+    # V1-5 闸门降级版：高风险未核实不物理拦截出报，而是整期标「待人工确认」+ 逐条标记。
+    # 读者一眼可辨状态，人工确认后再发布；QA JSON 仍落盘 passed=False。
+    unverified_risk_items = [
+        it for g in data.get("groups", []) for it in g["items"]
+        if (it.get("risk_flags") or [])
+        and it.get("evidence_status") not in _EVIDENCE_TRUSTED
+    ]
+    review_note = (
+        f'<div class="review-note">⚠ 待人工确认版 · 本期 {len(unverified_risk_items)} 条高风险新闻'
+        '未取得可核实正文，已逐条标注「高风险·待核实」；请人工确认后再发布</div>'
+        if unverified_risk_items else ""
+    )
 
     # ── SEO / 分享元信息（18号）──
     # 站点根与日报实际部署路径一致：html/YYYY-MM-DD/HH-MM.html
@@ -1094,7 +1521,7 @@ def render_daily(data: dict, ai: dict, period: int, output_dir: str = ".",
     <div class="kicker">实体商业 · 每日内参</div>
     <h1 class="wordmark">老许聊实体<span class="dot">.</span></h1>
     <div class="edition">第 """ + str(period) + """ 期　·　""" + cn_date + """　·　每日更新""" + prev_link + """</div>
-    """ + low_volume_note + degraded_note + """
+    """ + low_volume_note + degraded_note + review_note + """
 
     <div class="rule"></div>
   </header>
@@ -1165,11 +1592,18 @@ def render_daily(data: dict, ai: dict, period: int, output_dir: str = ".",
             tips = "；".join(f"{a.get('source', '')}：{a.get('title', '')}" for a in alts)
             evt_html = (f'<div class="evt-note" title="{esc(tips)}">⟲ 同一事件 · '
                         f'{len(alts) + 1} 个来源（{esc(srcs)}）</div>')
+        # V1-5 逐条高风险标记：闸门未过的条目读者一眼可辨，且明确「以官方通报为准」
+        risk_html = ""
+        risks = it.get("risk_flags") or []
+        if risks and it.get("evidence_status") not in _EVIDENCE_TRUSTED:
+            risk_html = (f'<div class="risk-badge">⚠ 高风险·待核实（'
+                         f'{" / ".join(esc(r) for r in risks)}） · 以官方通报为准</div>')
         parts.append(f"""  <article class="story reveal" id="s{num}">
     <div class="story-head">
       <span class="s-num">{num}</span>
       <div>
         {link_html}
+        {risk_html}
         <div class="s-src">{src_html}{f'<span class="sep">·</span><a href="{esc(it["link"])}" target="_blank" rel="noopener">原链</a>' if it.get("link") else ''}</div>
         {evt_html}
       </div>
@@ -2385,9 +2819,15 @@ def cluster_same_event(data: dict) -> int:
         primary.setdefault("alts", [])
         for i in c[1:]:
             other = entries[i]["it"]
-            primary["alts"].append({"title": other.get("title", ""),
-                                    "link": other.get("link", ""),
-                                    "source": other.get("source", "")})
+            primary["alts"].append({
+                "item_id": other.get("item_id", ""),
+                "title": other.get("title", ""),
+                "link": other.get("link", ""),
+                "source": other.get("source", ""),
+                "source_type": other.get("source_type", ""),
+                "evidence_status": other.get("evidence_status", ""),
+                "original_link": other.get("original_link", ""),
+            })
             removed_ids.add(id(other))
             dropped += 1
 
@@ -2571,11 +3011,18 @@ def main() -> int:
     # 同事件聚合：本期之内同一事件的多源报道合并为一条（显示「同一事件 · N 个来源」）
     cluster_same_event(data)
 
-    # 正文补给：媒体源抓原文正文、话题源拆标题结构化线索（抓不到静默降级）
+    # 话题证据解析（V1-2）：话题=发现入口，搜索反查只产候选，不自动采信首条
+    if not args.skip_ai:
+        ev_stat = resolve_topic_evidence(data, enable_search=not args.no_fetch)
+        print(f"[ok] 话题证据解析: 话题{ev_stat['topics']}条, 候选{ev_stat['with_candidates']}条, "
+              f"高风险{ev_stat['high_risk']}条, 官方候选{ev_stat['official_candidate']}条")
+
+    # 正文补给（V1-3）：话题先补原链再抓正文；抓不到显式标记，不用线索冒充正文
     if not args.skip_ai:
         brief_stat = enrich_briefs(data, enable_fetch=not args.no_fetch)
-        print(f"[ok] 正文补给: 文章{brief_stat['articles']}条抓到{brief_stat['fetched']}条, "
-              f"话题{brief_stat['topics']}条拆线索")
+        print(f"[ok] 正文补给: 文章{brief_stat['articles']}条, 抓到正文{brief_stat['fetched']}条"
+              f"(已核实{brief_stat['verified']}), 话题{brief_stat['topics']}条; "
+              f"失败{brief_stat['failed']} 空{brief_stat['empty']} 无候选{brief_stat['no_candidate']}")
 
     # AI 生成
     ai = {}
@@ -2625,20 +3072,45 @@ def main() -> int:
         try:
             qa_dir.mkdir(parents=True, exist_ok=True)
             qa_file = qa_dir / f"{data['date']}-{data['hh_mm']}.json"
+            # 证据链账本：原始来源→采集 brief 的逐条留痕（V3 将扩展为四段全链落盘）
+            ev_ledger = []
+            for gg in data.get("groups", []):
+                for ii in gg["items"]:
+                    ev_ledger.append({
+                        "item_id": ii.get("item_id", ""),
+                        "title": ii.get("title", ""),
+                        "source_type": ii.get("source_type", ""),
+                        "evidence_status": ii.get("evidence_status", ""),
+                        "risk_flags": ii.get("risk_flags", []),
+                        "original_link": ii.get("original_link", ""),
+                        "resolved_link": ii.get("resolved_link", ""),
+                        "brief": (ii.get("brief") or "")[:240],
+                        "full_text_len": len(ii.get("full_text") or ""),
+                    })
             qa_file.write_text(json.dumps({
                 "date": data["date"], "hh_mm": data["hh_mm"],
                 "result": qa["summary"], "checks": qa["checks"],
                 "number_issues": num_issues[:50],
+                "evidence": qa.get("evidence", {}),
+                "evidence_ledger": ev_ledger,
             }, ensure_ascii=False, indent=2), encoding="utf-8")
             print(f"[ok] 质检报告: {qa_file} ({qa['summary']})")
         except Exception as e:
             print(f"[warn] 质检报告写入失败: {e}", file=sys.stderr)
+        # V1-5 降级版（非物理拦截）：闸门不过 → 页面顶部横幅 + 逐条风险标记，
+        # QA passed=False 已落盘，人工确认前不发布。
+        data["review_required"] = not qa["passed"]
         if not qa["passed"]:
             if num_issues:
                 for iss in num_issues[:10]:
                     print(f"[QA] 数字无出处: {iss['field']} = {iss['token']} （{iss['context'][:40]}）",
                           file=sys.stderr)
-            print("[QA] 本期标记「待人工确认」，已生成质检报告，不阻断出报", file=sys.stderr)
+            for hr in qa.get("evidence", {}).get("high_risk_unverified", [])[:10]:
+                print(f"[QA] 高风险未核实: {hr['title'][:40]} "
+                      f"({' / '.join(hr['risk_flags'])}, {hr['evidence_status']})",
+                      file=sys.stderr)
+            print("[QA] 本期出「待人工确认版」：页面顶部横幅 + 高风险条目逐条标记；"
+                  "质检报告 passed=False 已落盘，人工确认前不发布", file=sys.stderr)
 
     # 期数探测：今日条目已存在则不递增（重跑幂等）
     period = args.period
