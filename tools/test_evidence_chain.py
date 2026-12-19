@@ -105,6 +105,7 @@ def test_local():
     # 候选正文路径：给材料就该让它用，但须标注来源、不给经营指令
     d3 = {"date": "2026-12-20", "groups": [{"name": "监管", "items": [{
         "title": "某地餐厅火灾事故调查报告", "source": "百度热搜",
+        "full_text": "经调查认定，焊工在屋顶电焊，高温焊渣引燃可燃物，动火作业未审批。事故造成6死3伤。",
         "brief": "经调查认定，焊工在屋顶电焊，高温焊渣引燃可燃物，动火作业未审批。",
         "risk_flags": ["消防安全"], "evidence_status": cd.EVIDENCE_CANDIDATE}]}]}
     p3 = cd.build_ai_prompt(d3)
@@ -169,12 +170,20 @@ def test_live():
     check("live: AI 输入标注候选源", "候选源正文" in line)
     qa = cd.qa_report(data, {"stories": [], "actions": [], "insights": [], "signals": []}, [])
     gate = [c for c in qa["checks"] if c["name"] == "高风险证据闸门"]
-    check("live: 仅海口火灾未核实", bool(gate) and not gate[0]["ok"]
-          and "1/4" in gate[0]["detail"], json.dumps(gate, ensure_ascii=False))
+    check("live: 海口火灾转候选源，不再计入硬未核实（3/4）",
+          bool(gate) and not gate[0]["ok"] and "3/4" in gate[0]["detail"],
+          json.dumps(gate, ensure_ascii=False))
+    cand_titles = [x["title"] for x in qa["evidence"]["high_risk_candidate"]]
+    check("live: QA 候选源列表含海口火灾",
+          any("海口" in t for t in cand_titles), str(cand_titles))
 
 
 def test_degraded_render():
-    """闸门降级版：高风险未核实 → 顶部横幅 + 逐条标记；正常期无此元素。"""
+    """闸门两级降级版：
+    hard（无正文）→ 整期横幅 + 逐条「高风险·待核实」，页面无运营词；
+    candidate（候选源已有正文）→ 不进整期横幅，只逐条「高风险·候选源·待核实」；
+    正常期 → 两种元素都不出现。QA 同步记录 high_risk_unverified / high_risk_candidate。
+    """
     import tempfile
     tmp = tempfile.mkdtemp()
     base = {"date": "2026-12-20", "hh_mm": "10-00", "rss_items": [],
@@ -187,8 +196,26 @@ def test_degraded_render():
     d["groups"] = [{"name": "监管", "count": 1, "items": [risk]}]
     h = cd.render_daily(d, ai, 180, tmp)
     for s in ('<div class="review-note"', '<div class="risk-badge"',
-              "高风险·待核实", "待人工确认版"):
+              "高风险·待核实", "本期 1 条高风险新闻待核实", "相关结论以官方通报为准"):
         check("降级版渲染含 " + s, s in h)
+    for s in ("待人工确认版", "请人工确认后再发布", "人工确认后再发布"):
+        check("读者页不出现运营词 " + s, s not in h)
+
+    # 候选源已有正文：海口火灾反查到澎湃 2865 字 → 不拖整期降级
+    cand = {"title": "海口餐厅火灾致6死3伤事故调查报告",
+            "link": "https://www.baidu.com/s?wd=x", "source": "百度热搜",
+            "risk_flags": ["消防安全"], "evidence_status": cd.EVIDENCE_CANDIDATE,
+            "resolved_link": "https://www.thepaper.cn/newsDetail_forward_xxx",
+            "full_text": "调查认定起火原因为焊渣引燃可燃物，动火作业未经审批……" * 40,
+            "brief": "据报道，调查认定动火作业焊渣引燃，相关审批手续缺失"}
+    d3 = dict(base)
+    d3["groups"] = [{"name": "监管", "count": 1, "items": [cand]}]
+    h3 = cd.render_daily(d3, ai, 180, tmp)
+    check("候选源不触发整期待确认横幅", '<div class="review-note"' not in h3)
+    check("候选源仍逐条标注", '<div class="risk-badge"' in h3
+          and "高风险·候选源·待核实" in h3 and "以官方通报为准" in h3)
+    check("候选源读者页不出现运营词", "人工确认" not in h3 and "再发布" not in h3)
+
     ok = {"title": "某品牌宣布降价", "link": "https://thepaper.cn/news/1",
           "source": "澎湃新闻", "risk_flags": [], "evidence_status": cd.EVIDENCE_VERIFIED}
     d2 = dict(base)
@@ -196,6 +223,24 @@ def test_degraded_render():
     h2 = cd.render_daily(d2, ai, 180, tmp)
     check("正常期不出现待确认横幅", '<div class="review-note"' not in h2)
     check("正常期不出现风险标记", '<div class="risk-badge"' not in h2)
+
+    # QA 两级记录：stories 与新闻数对齐，隔离其他硬检查，单独验证闸门
+    def _ai_one(title):
+        return {"stories": [{"title": title, "fact": "事实", "read": "影响", "act": "动作"}],
+                "signals": [], "actions": [], "insights": [], "headline": "测试头条"}
+
+    qa = cd.qa_report(d, _ai_one(risk["title"]), [])
+    check("QA: 硬未核实 passed=False", qa["passed"] is False)
+    check("QA: 硬未核实进 high_risk_unverified",
+          len(qa["evidence"]["high_risk_unverified"]) == 1
+          and len(qa["evidence"]["high_risk_candidate"]) == 0)
+    check("QA: summary=待人工确认", qa["summary"] == "待人工确认")
+    qa3 = cd.qa_report(d3, _ai_one(cand["title"]), [])
+    check("QA: 候选源不触发整期失败", qa3["passed"] is True)
+    check("QA: 候选源进 high_risk_candidate",
+          len(qa3["evidence"]["high_risk_candidate"]) == 1
+          and len(qa3["evidence"]["high_risk_unverified"]) == 0)
+    check("QA: 候选源 summary=通过", qa3["summary"] == "通过")
 
 
 if __name__ == "__main__":

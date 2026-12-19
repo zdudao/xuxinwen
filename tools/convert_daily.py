@@ -67,7 +67,27 @@ EVIDENCE_NO_CANDIDATE = "no_candidate"  # 没搜到候选
 EVIDENCE_FETCH_FAILED = "fetch_failed"  # 有链接但抓取失败
 EVIDENCE_BODY_EMPTY = "body_empty"      # 抓到页面但正文为空
 EVIDENCE_TITLE_ONLY = "title_only"      # 只有标题线索（默认）
-_EVIDENCE_TRUSTED = (EVIDENCE_VERIFIED, "official_body")
+# 只有 verified 才算可信正文：官方源抓到正文同样走 verified 路径，不存在 "official_body" 状态。
+_EVIDENCE_TRUSTED = (EVIDENCE_VERIFIED,)
+
+
+def _risk_gate_level(it: dict) -> str:
+    """高风险条目的闸门级别——qa_report / 页面横幅 / 逐条徽标三处统一走这里。
+
+    clear     非高风险，或已拿到可信正文（verified）
+    candidate 候选源已有正文（candidate_only + full_text 非空）：逐条标
+              「高风险·候选源·待核实」，QA 记录供抽查，不把整期拖成待确认版
+    hard      硬未核实（title_only / no_candidate / fetch_failed / body_empty，
+              以及 candidate_only 但没抓到正文）：整期待人工确认 + 逐条徽标
+    """
+    if not (it.get("risk_flags") or []):
+        return "clear"
+    st = it.get("evidence_status", EVIDENCE_TITLE_ONLY)
+    if st in _EVIDENCE_TRUSTED:
+        return "clear"
+    if st == EVIDENCE_CANDIDATE and (it.get("full_text") or "").strip():
+        return "candidate"
+    return "hard"
 
 
 def _stable_item_id(date: str, group: str, title: str, link: str) -> str:
@@ -1024,12 +1044,10 @@ def build_ai_prompt(data: dict) -> str:
             if detail:
                 line += f"｜{_detail_label(it)}：{detail[:220]}"
             risks = it.get("risk_flags") or []
-            st = it.get("evidence_status", "")
-            if risks and st not in _EVIDENCE_TRUSTED:
-                # 有候选正文：给材料就该让它用，但要求标注来源、不给经营指令
-                has_candidate_body = (st == EVIDENCE_CANDIDATE and detail
-                                      and not detail.startswith("【仅标题线索"))
-                if has_candidate_body:
+            level = _risk_gate_level(it)
+            if level != "clear":
+                # 候选源已有正文：给材料就该让它用，但要求标注来源、不给经营指令
+                if level == "candidate":
                     line += (f"｜【高风险·候选源正文：{'/'.join(risks)}】"
                              "本条事实来自搜索反查候选，可引用但须注明「据报道/待官方核实」，"
                              "不得给出具体经营指令")
@@ -1377,31 +1395,43 @@ def qa_report(data: dict, ai: dict, issues: list) -> dict:
     checks.append({"name": "同事件合并", "ok": True,
                    "detail": f"本期 {n_evt} 条为多源合并（含来源标注）"})
 
-    # 5) 高风险证据闸门（V1-5 主闸门）：高风险且未拿到可信正文 → 硬拦截
-    high_risk_unverified, high_risk_total = [], 0
+    # 5) 高风险证据闸门（V1-5 主闸门，两级判定）：
+    #    hard      = 硬未核实（没拿到任何正文材料）→ passed=False + 整期待人工确认版
+    #    candidate = 候选源已有正文 → 逐条标「候选源·待核实」，QA 记录供抽查，不触发整期降级
+    high_risk_unverified, high_risk_candidate, high_risk_total = [], [], 0
     for g in data.get("groups", []):
         for it in g["items"]:
             risks = it.get("risk_flags") or []
             if not risks:
                 continue
             high_risk_total += 1
-            if it.get("evidence_status") not in _EVIDENCE_TRUSTED:
-                high_risk_unverified.append({
-                    "item_id": it.get("item_id", ""),
-                    "title": it.get("title", ""),
-                    "risk_flags": risks,
-                    "evidence_status": it.get("evidence_status", ""),
-                    "candidates": len(it.get("evidence_candidates", [])),
-                    "original_link": it.get("original_link", ""),
-                })
+            level = _risk_gate_level(it)
+            if level == "clear":
+                continue
+            rec = {
+                "item_id": it.get("item_id", ""),
+                "title": it.get("title", ""),
+                "risk_flags": risks,
+                "evidence_status": it.get("evidence_status", ""),
+                "candidates": len(it.get("evidence_candidates", [])),
+                "original_link": it.get("original_link", ""),
+            }
+            if level == "candidate":
+                rec["resolved_link"] = it.get("resolved_link", "")
+                rec["full_text_len"] = len(it.get("full_text") or "")
+                high_risk_candidate.append(rec)
+            else:
+                high_risk_unverified.append(rec)
     if high_risk_unverified:
         checks.append({"name": "高风险证据闸门", "ok": False,
-                       "detail": f"{len(high_risk_unverified)}/{high_risk_total} 条高风险未核实正文："
+                       "detail": f"{len(high_risk_unverified)}/{high_risk_total} 条高风险无正文材料："
                                  + "；".join(x["title"][:24] for x in high_risk_unverified[:5])})
         hard_fail = True
     else:
-        checks.append({"name": "高风险证据闸门", "ok": True,
-                       "detail": f"高风险 {high_risk_total} 条均有可信正文或已排除"})
+        detail = f"高风险 {high_risk_total} 条均有可信正文或已排除"
+        if high_risk_candidate:
+            detail += f"；其中 {len(high_risk_candidate)} 条为候选源正文（逐条标注、运营抽查）"
+        checks.append({"name": "高风险证据闸门", "ok": True, "detail": detail})
 
     # 6) 证据链字段完整性（记录项，不阻断出报）：来源类型/证据状态/时间字段
     evid = {"total": 0, "verified": 0, "candidate_only": 0, "no_candidate": 0,
@@ -1430,6 +1460,7 @@ def qa_report(data: dict, ai: dict, issues: list) -> dict:
         "issues": issues,
         "evidence": {"high_risk_total": high_risk_total,
                      "high_risk_unverified": high_risk_unverified,
+                     "high_risk_candidate": high_risk_candidate,
                      "fields": evid},
         "summary": "通过" if not hard_fail else "待人工确认",
     }
@@ -1454,17 +1485,18 @@ def render_daily(data: dict, ai: dict, period: int, output_dir: str = ".",
     # 降级版醒目横幅：AI 三段式生成失败时，页面必须一眼可辨，避免半成品当成品
     degraded_note = ('<div class="degraded-note">⚠ 降级版 · AI 研判未生成（信号/行动/逐条研判缺失）</div>'
                      if data.get("degraded") else "")
-    # V1-5 闸门降级版：高风险未核实不物理拦截出报，而是整期标「待人工确认」+ 逐条标记。
-    # 读者一眼可辨状态，人工确认后再发布；QA JSON 仍落盘 passed=False。
-    unverified_risk_items = [
+    # V1-5 闸门降级版（两级）：只有「硬未核实」高风险才让整期降级；候选源已有正文的
+    # 条目只在自己卡片上标注，不把整期拖成待确认（避免降级变常态、信号脱敏）。
+    # 页面文案给读者看：只说"待核实/以官方通报为准"，不出现"人工确认/发布"等运营词；
+    # "请人工确认"只出现在 QA JSON 与 stderr 日志（给运营看）。
+    hard_risk_items = [
         it for g in data.get("groups", []) for it in g["items"]
-        if (it.get("risk_flags") or [])
-        and it.get("evidence_status") not in _EVIDENCE_TRUSTED
+        if _risk_gate_level(it) == "hard"
     ]
     review_note = (
-        f'<div class="review-note">⚠ 待人工确认版 · 本期 {len(unverified_risk_items)} 条高风险新闻'
-        '未取得可核实正文，已逐条标注「高风险·待核实」；请人工确认后再发布</div>'
-        if unverified_risk_items else ""
+        f'<div class="review-note">⚠ 本期 {len(hard_risk_items)} 条高风险新闻待核实，'
+        '相关结论以官方通报为准</div>'
+        if hard_risk_items else ""
     )
 
     # ── SEO / 分享元信息（18号）──
@@ -1592,12 +1624,16 @@ def render_daily(data: dict, ai: dict, period: int, output_dir: str = ".",
             tips = "；".join(f"{a.get('source', '')}：{a.get('title', '')}" for a in alts)
             evt_html = (f'<div class="evt-note" title="{esc(tips)}">⟲ 同一事件 · '
                         f'{len(alts) + 1} 个来源（{esc(srcs)}）</div>')
-        # V1-5 逐条高风险标记：闸门未过的条目读者一眼可辨，且明确「以官方通报为准」
+        # V1-5 逐条高风险标记：硬未核实 vs 候选源已有正文，两级文案，均明确以官方通报为准
         risk_html = ""
         risks = it.get("risk_flags") or []
-        if risks and it.get("evidence_status") not in _EVIDENCE_TRUSTED:
+        gate_level = _risk_gate_level(it)
+        if gate_level == "hard":
             risk_html = (f'<div class="risk-badge">⚠ 高风险·待核实（'
                          f'{" / ".join(esc(r) for r in risks)}） · 以官方通报为准</div>')
+        elif gate_level == "candidate":
+            risk_html = (f'<div class="risk-badge">⚠ 高风险·候选源·待核实（'
+                         f'{" / ".join(esc(r) for r in risks)}） · 据报道，以官方通报为准</div>')
         parts.append(f"""  <article class="story reveal" id="s{num}">
     <div class="story-head">
       <span class="s-num">{num}</span>
@@ -3097,6 +3133,11 @@ def main() -> int:
             print(f"[ok] 质检报告: {qa_file} ({qa['summary']})")
         except Exception as e:
             print(f"[warn] 质检报告写入失败: {e}", file=sys.stderr)
+        # 候选源已有正文的高风险：不触发整期降级，但 QA 已记录，运营可抽查
+        for hc in qa.get("evidence", {}).get("high_risk_candidate", [])[:10]:
+            print(f"[QA] 高风险候选源正文(运营抽查): {hc['title'][:40]} "
+                  f"({' / '.join(hc['risk_flags'])}, full_text={hc.get('full_text_len', 0)}字)",
+                  file=sys.stderr)
         # V1-5 降级版（非物理拦截）：闸门不过 → 页面顶部横幅 + 逐条风险标记，
         # QA passed=False 已落盘，人工确认前不发布。
         data["review_required"] = not qa["passed"]
