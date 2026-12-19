@@ -59,10 +59,17 @@ def parse_trendradar(html_text: str) -> dict:
             src_m = re.search(r'class="source-name">([^<]+)</span>', ib)
             if not link_m:
                 continue
+            title = clean_text(link_m.group(2))
+            # 摘要：仅当与标题不同才保留（热榜的 news-summary 多为标题复制，无信息量）
+            sum_m = re.search(r'class="news-summary">(.*?)</div>', ib, re.S)
+            summary = clean_text(sum_m.group(1)) if sum_m else ""
+            if summary and (summary == title or summary in title or title in summary):
+                summary = ""
             items.append({
-                "title": clean_text(link_m.group(2)),
+                "title": title,
                 "link": link_m.group(1).strip(),
                 "source": clean_text(src_m.group(1)) if src_m else "",
+                "summary": summary,
             })
         if items:
             groups.append({
@@ -80,10 +87,18 @@ def parse_trendradar(html_text: str) -> dict:
             src_m = re.search(r'class="feed-name">([^<]+)</h3>', fb)
             src = clean_text(src_m.group(1)) if src_m else ""
             for im in re.finditer(r'<a href="([^"]+)"[^>]*class="rss-link">(.*?)</a>', fb, re.S):
+                rss_title = clean_text(im.group(2))
+                # RSS 摘要取 rss-link 所在 rss-item 内的 .rss-summary（向上找父块）
+                item_block = fb[max(0, im.start() - 200): im.end() + 600]
+                sm = re.search(r'class="rss-summary">(.*?)</div>', item_block, re.S)
+                rss_summary = clean_text(sm.group(1)) if sm else ""
+                if rss_summary and (rss_summary == rss_title or rss_summary in rss_title):
+                    rss_summary = ""
                 rss_items.append({
-                    "title": clean_text(im.group(2)),
+                    "title": rss_title,
                     "link": im.group(1).strip(),
                     "source": src,
+                    "summary": rss_summary,
                 })
 
     # ── AI 分析块 ──
@@ -145,6 +160,9 @@ AI_SYSTEM_PROMPT = """你是「老许聊实体」的主笔老许，一位深耕�
 要求：
 - 语言干练、口语化、有老许自己的判断力，不说正确的废话
 - 事实要忠于新闻，判断与行动要有差异化价值
+- 【数字铁律】核心事件(fact)与现象(phenomenon)中出现的每一个数字（含金额/数量/比例/时间），
+  必须能在对应新闻的标题或摘要原文中找到；找不到就删掉该数字或改用"此前""一批"等模糊说法，
+  绝不允许自行推算、估算或补全。判断与动作(read/act/action)中如需引用数字，同样遵守此铁律。
 - 不要编造新闻里没有的数字与事实"""
 
 
@@ -173,7 +191,7 @@ def _extract_json(text: str) -> dict:
 
 
 def call_ai(api_key: str, model: str, prompt: str, max_tokens: int = 6000,
-            system_prompt: str = None, temperature: float = 0.7,
+            system_prompt: str = None, temperature: float = 0.3,
             retries: int = 2) -> dict:
     """调用 Deepseek 生成结构化内容（标准库 urllib，无外部依赖）。
 
@@ -221,12 +239,17 @@ def call_ai(api_key: str, model: str, prompt: str, max_tokens: int = 6000,
 
 def build_ai_prompt(data: dict) -> str:
     """构造 AI prompt：输入新闻清单"""
-    lines = [f"今日日期：{data['date']}，共 {len([i for g in data['groups'] for i in g['items']])} 条新闻。\n"]
-    lines.append("【新闻清单】（每条格式：序号. [分类] 标题 —— 来源）\n")
+    n_news = len([i for g in data["groups"] for i in g["items"]])
+    lines = [f"今日日期：{data['date']}，共 {n_news} 条新闻。\n"]
+    lines.append("【新闻清单】（每条格式：序号. [分类] 标题 —— 来源；有摘要时附「摘要：…」）")
+    lines.append("【重要】写 fact/phenomenon 时，数字只能取用本清单对应条目里出现的数字，不得引入清单外的数字。\n")
     idx = 1
     for g in data["groups"]:
         for it in g["items"]:
-            lines.append(f"{idx}. [{g['name']}] {it['title']} —— {it['source']}")
+            line = f"{idx}. [{g['name']}] {it['title']} —— {it['source']}"
+            if it.get("summary"):
+                line += f"｜摘要：{it['summary'][:180]}"
+            lines.append(line)
             idx += 1
     lines.append("\n请按 system 要求输出 JSON。stories 数组必须与上面 1..N 顺序一一对应。")
     return "\n".join(lines)
@@ -259,6 +282,7 @@ DAILY_CSS = """
   .edition{font-size:12.5px;letter-spacing:.18em;color:var(--faint);padding:16px 0 18px;font-variant-numeric:tabular-nums}
   .edition .prev{margin-left:14px;font-size:11px;letter-spacing:.06em;color:var(--muted)}
   .edition .prev:hover{color:var(--accent)}
+  .low-note{display:inline-block;margin-top:6px;padding:4px 12px;border:1px solid var(--accent);border-radius:3px;font-size:11px;letter-spacing:.14em;color:var(--accent)}
 
   .lead{position:relative;padding:30px 0 30px 26px;margin:8px 0 6px;border-left:3px solid var(--accent)}
   .lead::before{content:"";position:absolute;left:-3px;top:0;width:3px;height:0;background:var(--accent);transition:height .3s ease}
@@ -407,6 +431,113 @@ def find_prev_daily(date_str: str, output_dir: str, lookback_days: int = 7) -> s
     return ""
 
 
+_NUM_TOKEN_RE = re.compile(r"\d+(?:\.\d+)?\s*(?:万亿|亿元|万元|亿|万|千|百|%|％|家|个|条|件|人|天|年|月|日|次|成|倍)?")
+
+
+def _extract_num_tokens(text: str) -> set:
+    """抽取文本中的数字 token（含紧随的单位），用于出处校验。"""
+    if not text:
+        return set()
+    return {re.sub(r"\s+", "", m.group(0)) for m in _NUM_TOKEN_RE.finditer(str(text))}
+
+
+def check_number_provenance(data: dict, ai: dict) -> list:
+    """校验 AI 输出里的数字是否都能在输入新闻中找到出处。
+
+    返回问题列表 [{field, token, context}]；空列表表示全部有出处。
+    对 fact/phenomenon 这类事实字段严格校验；read/act 等判断字段同样检查但
+    允许模型用"3条建议"这类结构性数字（白名单：1~10 的纯个位数）。
+    """
+    # 输入语料 = 所有标题 + 摘要
+    corpus = []
+    for g in data.get("groups", []):
+        for it in g["items"]:
+            corpus.append(it.get("title", ""))
+            corpus.append(it.get("summary", ""))
+    for it in data.get("rss_items", []):
+        corpus.append(it.get("title", ""))
+        corpus.append(it.get("summary", ""))
+    allowed = set()
+    for c in corpus:
+        allowed |= _extract_num_tokens(c)
+    # 允许纯个位数 0-9（结构性表述如"3条""1家"兜底，避免误报）
+    for n in range(10):
+        allowed.add(str(n))
+
+    issues = []
+    fields = []
+    for i, s in enumerate(ai.get("stories", [])):
+        for k in ("fact", "read", "act"):
+            fields.append((f"stories[{i}].{k}", s.get(k, "")))
+    for i, a in enumerate(ai.get("actions", [])):
+        for k in ("phenomenon", "judgment", "action"):
+            fields.append((f"actions[{i}].{k}", a.get(k, "")))
+    for i, s in enumerate(ai.get("signals", [])):
+        fields.append((f"signals[{i}].desc", s.get("desc", "")))
+
+    for field, text in fields:
+        if not text:
+            continue
+        plain = re.sub(r"<[^>]+>|\*\*", "", str(text))
+        for tok in _extract_num_tokens(plain):
+            if tok not in allowed:
+                issues.append({"field": field, "token": tok, "context": plain[:80]})
+    return issues
+
+
+def qa_report(data: dict, ai: dict, issues: list) -> dict:
+    """发布前自动检查清单。返回 {passed, checks, summary}。
+    任一硬检查不过 → passed=False → 标记"待人工确认"（报告落 .xuxinwen-state/qa/）。"""
+    checks = []
+    hard_fail = False
+
+    # 1) 数字出处
+    if issues:
+        checks.append({"name": "数字出处校验", "ok": False,
+                       "detail": f"{len(issues)} 处数字在输入中无出处"})
+        hard_fail = True
+    else:
+        checks.append({"name": "数字出处校验", "ok": True, "detail": "全部有出处"})
+
+    # 2) 空字段检查
+    empty_fields = []
+    for i, s in enumerate(ai.get("stories", [])):
+        for k in ("fact", "read", "act"):
+            if not str(s.get(k, "")).strip():
+                empty_fields.append(f"stories[{i}].{k}")
+    for i, a in enumerate(ai.get("actions", [])):
+        for k in ("title", "phenomenon", "judgment", "action"):
+            if not str(a.get(k, "")).strip():
+                empty_fields.append(f"actions[{i}].{k}")
+    if empty_fields:
+        checks.append({"name": "空字段检查", "ok": False,
+                       "detail": f"{len(empty_fields)} 个空字段: {', '.join(empty_fields[:8])}"})
+        hard_fail = True
+    else:
+        checks.append({"name": "空字段检查", "ok": True, "detail": "无空字段"})
+
+    # 3) 条数一致性（stories 数应等于最终新闻条数）
+    n_news = sum(g["count"] for g in data.get("groups", []))
+    n_stories = len(ai.get("stories", []))
+    ok_count = (n_stories == n_news)
+    checks.append({"name": "条数一致性", "ok": ok_count,
+                   "detail": f"新闻 {n_news} 条 / stories {n_stories} 条"})
+    if not ok_count:
+        hard_fail = True
+
+    # 4) 同事件边界对提示（聚类已处理，此项仅记录本期 alts 供人工复核）
+    n_evt = sum(1 for g in data.get("groups", []) for it in g["items"] if it.get("alts"))
+    checks.append({"name": "同事件合并", "ok": True,
+                   "detail": f"本期 {n_evt} 条为多源合并（含来源标注）"})
+
+    return {
+        "passed": not hard_fail,
+        "checks": checks,
+        "issues": issues,
+        "summary": "通过" if not hard_fail else "待人工确认",
+    }
+
+
 def render_daily(data: dict, ai: dict, period: int, output_dir: str = ".",
                  topic_history: list = None) -> str:
     """渲染黑红报纸风格日报 HTML"""
@@ -421,6 +552,8 @@ def render_daily(data: dict, ai: dict, period: int, output_dir: str = ".",
     # 上一期链接：定位到具体日报文件（目录无 index.html，旧写法会 404）
     prev_rel = find_prev_daily(data["date"], output_dir)
     prev_link = f'<a class="prev" href="{prev_rel}">← 上一期</a>' if prev_rel else ""
+    low_volume_note = ('<div class="low-note">今日资讯较少 · 宁缺毋滥，不凑数</div>'
+                       if data.get("low_volume") else "")
 
     parts = []
     parts.append("""<!DOCTYPE html>
@@ -444,6 +577,8 @@ def render_daily(data: dict, ai: dict, period: int, output_dir: str = ".",
     <div class="kicker">实体商业 · 每日内参</div>
     <h1 class="wordmark">老许聊实体<span class="dot">.</span></h1>
     <div class="edition">第 """ + str(period) + """ 期　·　""" + cn_date + """　·　每日更新""" + prev_link + """</div>
+    """ + low_volume_note + """
+
     <div class="rule"></div>
   </header>
 
@@ -1529,13 +1664,34 @@ def _seed_seen_from_latest(html_root: str) -> dict:
 
 
 def dedup_data(data: dict, html_root: str) -> int:
-    """就地剔除上一期已报条目；返回剔除数量。记忆写入 .xuxinwen-state/last_report.json。"""
+    """就地剔除上一期已报条目；返回剔除数量。记忆写入 .xuxinwen-state/last_report.json。
+
+    双重判定：① 精确键（链接/标题）匹配；② 同事件相似度（复用 cluster 的
+    _same_event，拦住"换个标题/换个平台转发"的旧闻）。
+    """
     seen = load_seen()
     if not seen:
         seen = _seed_seen_from_latest(html_root)
 
+    # 从记忆键里还原已报标题的二元组集合（仅 T: 标题键参与相似度；L: 链接键走精确匹配）
+    seen_title_bgs = []
+    for k in seen.keys():
+        if k.startswith("T:") and len(k) >= 7:
+            norm = _norm_title(k[2:])
+            if len(norm) >= _EVT_MIN_NORM:
+                seen_title_bgs.append(_bigrams(norm))
+
+    def _was_reported(it: dict) -> bool:
+        if _keys_of(it) & seen.keys():
+            return True
+        norm = _norm_title(it.get("title", ""))
+        if len(norm) < _EVT_MIN_NORM:
+            return False
+        bg = _bigrams(norm)
+        return any(_same_event(bg, sbg, norm, _norm_title("")) for sbg in seen_title_bgs)
+
     def _kept(items):
-        return [it for it in items if not (_keys_of(it) & seen.keys())]
+        return [it for it in items if not _was_reported(it)]
 
     trial_groups = [_kept(g["items"]) for g in data.get("groups", [])]
     trial_rss = _kept(data.get("rss_items", []))
@@ -1560,9 +1716,10 @@ def dedup_data(data: dict, html_root: str) -> int:
 
     MIN_KEEP = 5
     if kept_total < MIN_KEEP and orig_total >= MIN_KEEP:
-        print(f"[warn] 去重后仅剩 {kept_total} 条（<{MIN_KEEP}），本期停用去重以免日报过空；记忆已更新",
+        # 不再停用去重：宁可发短日报，也不放旧闻进来看起来"凑数"
+        data["low_volume"] = True
+        print(f'[info] 去重后仅 {kept_total} 条（<{MIN_KEEP}）：按短日报发布，页面标注「今日资讯较少」',
               file=sys.stderr)
-        return 0
 
     dropped = orig_total - kept_total
     for g, kp in zip(data["groups"], trial_groups):
@@ -1582,17 +1739,68 @@ def dedup_data(data: dict, html_root: str) -> int:
 # 只合并本期内的「完全重复」；跨日的「事件延续」是新进展，不受影响、正常入选。
 # ══════════════════════════════════════════════════════════════
 
-_EVT_JACCARD = 0.25   # 二元组 Jaccard 阈值：≥ 判为同一事件
-_EVT_MIN_SHARED = 4   # 至少共享 4 个二元组，防短标题偶然重合被误并
-_EVT_MIN_NORM = 6     # 规范化标题不足 6 字的条目不参与聚类
+_EVT_JACCARD = 0.25     # 二元组 Jaccard 阈值：≥ 直接判为同一事件
+_EVT_MIN_SHARED = 4     # 至少共享 4 个二元组，防短标题偶然重合被误并
+_EVT_MIN_NORM = 6       # 规范化标题不足 6 字的条目不参与聚类
+_EVT_EDGE_LO = 0.08     # 边界对下界：Jaccard 在 [0.08,0.25) 进入实体+动作二次判定
+# 动作同义组：同一语义组内任一说法命中即算同一动作（破解"换说法报同一件事"）
+_EVT_ACTION_GROUPS = {
+    "调价": ("涨价", "降价", "提价", "上调", "下调", "调价", "售价", "价格调整", "价格上调", "折扣"),
+    "处罚": ("被罚", "罚款", "处罚", "立案", "查处", "整改", "获刑", "洗钱", "挂牌督办", "停业整顿"),
+    "关停": ("关店", "闭店", "停业", "歇业", "倒闭", "停工", "撤店", "清仓"),
+    "开张": ("开业", "开张", "启幕", "投产", "上线", "发布", "亮相", "进驻"),
+    "资本": ("融资", "上市", "退市", "收购", "并购", "重整", "破产"),
+    "人事": ("卸任", "接任", "换帅", "裁员", "涨薪", "任命", "离职"),
+    "事故": ("召回", "起火", "火灾", "事故", "调查"),
+    "招商": ("加盟", "招商", "拓店", "开店"),
+    "限购": ("限购", "限售", "排队", "抢购"),
+}
 
 
-def _same_event(a_bg: set, b_bg: set) -> bool:
+def _title_actions(s: str) -> set:
+    """提取标题命中的动作同义组（同一事件多源报道的核心身份锚点）。"""
+    hits = set()
+    for group, words in _EVT_ACTION_GROUPS.items():
+        if any(w in s for w in words):
+            hits.add(group)
+    return hits
+
+
+def _entity_overlap(a: str, b: str) -> bool:
+    """实体锚点重合：提取引号内专名、连续大写英文、2-6字中文机构/品牌候选，
+    两者共享至少一个≥2字实体即认为指向同一主体。"""
+    def entities(s: str) -> set:
+        out = set()
+        # 引号内专名（「」《》"" ''）
+        out |= set(re.findall(r'[「《"\']([^「》"\']{2,12})[」》"\']', s))
+        # 连续英文字母（品牌名，如 McDonald's / SHEIN / Labubu）
+        out |= {w.lower() for w in re.findall(r'[A-Za-z]{2,}', s)}
+        return {e for e in out if len(e) >= 2}
+
+    ea, eb = entities(a), entities(b)
+    if ea & eb:
+        return True
+    # 无引号时：取两标题共有且长度≥2的连续汉字串（品牌/公司名片段），
+    # 用 3-gram 交集近似（比单纯二元组更能锁定专名）
+    ga = {a[i:i+3] for i in range(max(0, len(a) - 2))}
+    gb = {b[i:i+3] for i in range(max(0, len(b) - 2))}
+    return len(ga & gb) >= 1
+
+
+def _same_event(a_bg: set, b_bg: set, a_title: str = "", b_title: str = "") -> bool:
     shared = len(a_bg & b_bg)
-    if shared < _EVT_MIN_SHARED:
-        return False
     union = a_bg | b_bg
-    return bool(union) and shared / len(union) >= _EVT_JACCARD
+    if not union:
+        return False
+    jac = shared / len(union)
+    # 分支一：字面高度相似 → 直接判同事件
+    if shared >= _EVT_MIN_SHARED and jac >= _EVT_JACCARD:
+        return True
+    # 分支二：边界对（换说法报同一件事）—— 不要求字面重合数，
+    # 靠「共享实体锚点 + 同一动作同义组」双条件判定，二者缺一不可
+    if a_title and b_title and jac >= _EVT_EDGE_LO:
+        return bool(_title_actions(a_title) & _title_actions(b_title)) and _entity_overlap(a_title, b_title)
+    return False
 
 
 def cluster_same_event(data: dict) -> int:
@@ -1617,8 +1825,10 @@ def cluster_same_event(data: dict) -> int:
     # 贪心聚类：每条与已有簇任一成员相似即入簇（条目量级 ~30，无需并查集）
     clusters = []
     for i, e in enumerate(entries):
+        ei_norm = _norm_title(e["it"].get("title", ""))
         for c in clusters:
-            if any(_same_event(e["bg"], entries[j]["bg"]) for j in c):
+            if any(_same_event(e["bg"], entries[j]["bg"], ei_norm,
+                               _norm_title(entries[j]["it"].get("title", ""))) for j in c):
                 c.append(i)
                 break
         else:
@@ -1721,27 +1931,39 @@ def build_topic_index(output_dir: str) -> list:
     return deduped
 
 
-def match_topics(title: str, history: list, before_date: str,
-                 min_score: float = 0.30, min_shared: int = 3) -> list:
-    """在历史条目中找与 title 同话题的条目，按日期升序返回完整时间线（不设条数上限）。
+_TOPIC_MIN_SCORE = 0.45   # 重合系数阈值（原 0.30 偏宽，混入大量仅共享词条的无关项）
+_TOPIC_MIN_SHARED = 5     # 至少共享 5 个二元组
+_TOPIC_MAX_HITS = 5       # 时间线最多展示 5 期，按相关度降序（条条相关 > 多多益善）
 
-    相似度 = 二元组重合数 / 较短标题的二元组数（重合系数）。
-    min_shared 防止短偶然重合；阈值偏宽时宁可多给线索（时间线完整性优先）。
+
+def match_topics(title: str, history: list, before_date: str,
+                 min_score: float = _TOPIC_MIN_SCORE,
+                 min_shared: int = _TOPIC_MIN_SHARED) -> list:
+    """在历史条目中找与 title 同话题的条目。
+
+    严格判定：重合系数达标 + 共享实体锚点（同一品牌/公司/政策名），避免"共享几个词"
+    就被挂进时间线。按相关度降序，最多返回 _TOPIC_MAX_HITS 期。
     """
     norm = _norm_title(title)
     if len(norm) < 6 or not history:
         return []
     bg = _bigrams(norm)
-    hits = []
+    scored = []
     for h in history:
         if h["date"] >= before_date:
             continue
         shared = len(bg & h["bg"])
         if shared < min_shared:
             continue
-        if shared / min(len(bg), len(h["bg"])) >= min_score:
-            hits.append(h)
-    return hits
+        score = shared / min(len(bg), len(h["bg"]))
+        if score < min_score:
+            continue
+        # 实体锚点：两标题必须共享≥1个实体（英文品牌名/引号专名/共同3字专名片段）
+        if not _entity_overlap(norm, _norm_title(h["title"])):
+            continue
+        scored.append((score, h))
+    scored.sort(key=lambda x: -x[0])
+    return [h for _, h in scored[:_TOPIC_MAX_HITS]]
 
 
 def render_topic_timeline(hits: list) -> str:
@@ -1818,6 +2040,29 @@ def main() -> int:
             print("[warn] AI 生成失败，降级为无三段式模式", file=sys.stderr)
     else:
         print("[warn] --skip-ai，仅生成标题列表", file=sys.stderr)
+
+    # 发布前质检：数字出处 + 空字段 + 条数一致性；报告落 .xuxinwen-state/qa/
+    if ai:
+        num_issues = check_number_provenance(data, ai)
+        qa = qa_report(data, ai, num_issues)
+        qa_dir = STATE_DIR / "qa"
+        try:
+            qa_dir.mkdir(parents=True, exist_ok=True)
+            qa_file = qa_dir / f"{data['date']}-{data['hh_mm']}.json"
+            qa_file.write_text(json.dumps({
+                "date": data["date"], "hh_mm": data["hh_mm"],
+                "result": qa["summary"], "checks": qa["checks"],
+                "number_issues": num_issues[:50],
+            }, ensure_ascii=False, indent=2), encoding="utf-8")
+            print(f"[ok] 质检报告: {qa_file} ({qa['summary']})")
+        except Exception as e:
+            print(f"[warn] 质检报告写入失败: {e}", file=sys.stderr)
+        if not qa["passed"]:
+            if num_issues:
+                for iss in num_issues[:10]:
+                    print(f"[QA] 数字无出处: {iss['field']} = {iss['token']} （{iss['context'][:40]}）",
+                          file=sys.stderr)
+            print("[QA] 本期标记「待人工确认」，已生成质检报告，不阻断出报", file=sys.stderr)
 
     # 期数探测：今日条目已存在则不递增（重跑幂等）
     period = args.period
