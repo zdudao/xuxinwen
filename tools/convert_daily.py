@@ -1254,11 +1254,63 @@ def _detail_label(it: dict) -> str:
     return "线索（无正文）"
 
 
+# ── V4-1：把 V2/V3 已采集的结构化字段喂给模型（只改输入格式，不动 AI_SYSTEM_PROMPT）──
+_KF_PROMPT_ORDER = ("cause", "finding", "penalty", "result", "rectification", "impact")
+_KF_PROMPT_MAX = 100        # 每个关键事实字段截断长度（控 token）
+_TIME_TAG = {"auto_extracted": "auto", "verified": "verified", "discovery_only": "unknown"}
+
+
+def _prompt_key_facts_text(it: dict) -> str:
+    kf = it.get("key_facts") or {}
+    parts = []
+    for f in _KF_PROMPT_ORDER:
+        v = kf.get(f)
+        if isinstance(v, dict) and v.get("text"):
+            mark = "已回指" if v.get("span_verified") else "未回指"
+            parts.append(f"{f}=「{v['text'][:_KF_PROMPT_MAX]}」({mark})")
+    return "；".join(parts)
+
+
+def _prompt_times_text(it: dict) -> str:
+    parts = []
+    for field, label in (("event_at", "事件"), ("announced_at", "公布"), ("trend_time", "在榜")):
+        t = it.get(field) or {}
+        if not isinstance(t, dict):
+            t = _t(str(t)) if t else {}
+        if t.get("value"):
+            tag = _TIME_TAG.get(t.get("verification_status", ""), "unknown")
+            parts.append(f"{label}={t['value']}({tag})")
+    return " / ".join(parts)
+
+
+def _prompt_sources_text(it: dict) -> str:
+    srcs = it.get("evidence_sources")
+    if not srcs:
+        srcs = _build_evidence_sources(it)
+    parts = []
+    disc = next((s for s in srcs if s.get("role") == "discovery"), None)
+    if disc and disc.get("source_name"):
+        parts.append(f"发现={disc['source_name']}")
+    evs = [s for s in srcs if s.get("role") == "evidence"]
+    sel = next((s for s in evs if s.get("selected")), None)
+    if sel:
+        name = (sel.get("source_name") or "").strip()[:24]
+        parts.append(f"证据={name}({sel.get('verification_status', '')},selected)")
+    elif evs:
+        top = evs[0]
+        parts.append(f"候选源={top.get('source_name', '').strip()[:24]}({top.get('verification_status', '')})")
+    n_cand = len(it.get("evidence_candidates") or [])
+    if n_cand:
+        parts.append(f"候选{n_cand}条")
+    return "；".join(parts)
+
+
 def build_ai_prompt(data: dict) -> str:
-    """V1-4 构造 AI prompt：把证据等级与风险标记带进输入。
+    """V1-4/V4-1 构造 AI prompt：把证据等级与风险标记带进输入。
 
     不改 AI_SYSTEM_PROMPT 总 prompt；只在清单里逐条标注材料可信度，
     让模型自己知道哪些能写事实、哪些只能当线索。
+    V4-1：逐条追加结构化材料（关键事实/时间/来源），模型才能用上 V2/V3 的字段。
     """
     n_news = len([i for g in data["groups"] for i in g["items"]])
     lines = [f"今日日期：{data['date']}，共 {n_news} 条新闻。\n"]
@@ -1290,6 +1342,16 @@ def build_ai_prompt(data: dict) -> str:
                              "本条仅可作为线索，不得扩写标题外的事实与数字，不得给出具体经营指令")
                     n_risk_no_body += 1
             lines.append(line)
+            # V4-1：结构化材料逐条展示（缩进子行，不改标题行既有格式，旧断言仍成立）
+            _kf_txt = _prompt_key_facts_text(it)
+            if _kf_txt:
+                lines.append(f"   ├ 关键事实：{_kf_txt}")
+            _tm_txt = _prompt_times_text(it)
+            if _tm_txt:
+                lines.append(f"   ├ 时间：{_tm_txt}")
+            _src_txt = _prompt_sources_text(it)
+            if _src_txt:
+                lines.append(f"   └ 来源：{_src_txt}")
             idx += 1
     lines.append("\n请按 system 要求输出 JSON。stories 数组必须与上面 1..N 顺序一一对应。")
     lines.append("insights 的 5 个板块只写本清单里真实存在的事件（用「」标注），"

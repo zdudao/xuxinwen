@@ -213,6 +213,40 @@ def test_local():
     check("V3-4 event_id 格式",
           h["event_id"].startswith("ev-") and len(h["event_id"]) == 15, h["event_id"])
 
+    # ── V4-1：prompt 逐条带结构化材料（key_facts / 时间 / 来源）──
+    d6 = {"date": "2026-12-20", "groups": [{"name": "监管", "count": 1, "items": [{
+        "title": "海口餐厅火灾致6死3伤事故调查报告", "source": "百度热搜",
+        "evidence_status": cd.EVIDENCE_CANDIDATE, "risk_flags": ["消防安全"],
+        "brief": "调查认定焊渣引燃",
+        "full_text": "2026年9月3日，海口市一餐厅突发火灾。经调查认定，焊渣引燃可燃物。",
+        "key_facts": {
+            "cause": {"text": "焊工在屋顶电焊，高温焊渣掉落引燃可燃物，动火作业未审批",
+                      "source_span": "x", "span_verified": True},
+            "finding": {"text": "经调查认定，招牌安装工人在屋顶电焊",
+                        "source_span": "x", "span_verified": False},
+            "penalty": None,
+            "result": {"text": "事故造成6人死亡3人受伤", "source_span": "x", "span_verified": True},
+            "rectification": None, "impact": None, "dates": []},
+        "event_at": cd._t("2026年9月3日", "full_text", "auto_extracted"),
+        "announced_at": cd._t("12月17日", "full_text", "auto_extracted"),
+        "trend_time": cd._t("16:35~16:48", "trendradar_html", "verified"),
+        "discovery_source": "百度热搜", "discovery_url": "https://baidu.com/s?wd=x",
+        "evidence_candidates": [{"source_name": "澎湃", "source_type": "media",
+                                 "url": "https://thepaper.cn/1",
+                                 "verification_status": "media_domain"}],
+        "resolved_link": "https://thepaper.cn/1",
+    }]}]}
+    p6 = cd.build_ai_prompt(d6)
+    check("V4-1 关键事实行", "关键事实：cause=「焊工在屋顶电焊" in p6 and "(已回指)" in p6)
+    check("V4-1 未回指标注", "finding=「经调查认定，招牌安装工人在屋顶电焊」(未回指)" in p6)
+    check("V4-1 关键事实字段顺序", p6.index("cause=") < p6.index("finding=") < p6.index("result="))
+    check("V4-1 时间行",
+          "时间：事件=2026年9月3日(auto) / 公布=12月17日(auto) / 在榜=16:35~16:48(verified)" in p6)
+    check("V4-1 来源行",
+          "来源：发现=百度热搜；证据=澎湃(media_domain,selected)；候选1条" in p6)
+    check("V4-1 空字段不输出", "penalty=" not in p6 and "impact=" not in p6)
+    check("V4-1 高风险标注仍在", "高风险·候选源正文" in p6 and "可引用但须注明" in p6)
+
 
 def test_live():
     """真实 Bing 反查 + 正文抓取：验证海口火灾终于拿到动火/焊渣材料。"""
