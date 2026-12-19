@@ -434,10 +434,69 @@ def test_v4_qa():
     check("V4-5 目录命名", os.path.basename(p) == "2026-12-20-10-00", os.path.basename(p))
 
 
+def test_period_resolve():
+    """期数按日期唯一（修复：同日不同 HH-MM.html 重复递增期数）+ index 同日归档去重。"""
+    import tempfile
+    import pathlib
+    tmp = tempfile.mkdtemp()
+
+    # (1) 同日已有日报 → 复用该日期已落盘期数，不因文件名不同而 +1
+    d = pathlib.Path(tmp) / "html" / "2026-12-20"
+    d.mkdir(parents=True)
+    (d / "05-03.html").write_text("<div>第 181 期</div>", encoding="utf-8")
+    p1 = cd._resolve_period("2026-12-20", "第 180 期 第 181 期", tmp)
+    check("同日不同文件名复用期数", p1 == 181, str(p1))
+
+    # (1b) 同日多文件取最大（= 该日最后落盘编号），不回退到当日早期编号
+    (d / "09-00.html").write_text("<div>第 182 期</div>", encoding="utf-8")
+    p1b = cd._resolve_period("2026-12-20", "第 182 期", tmp)
+    check("同日多文件取最新期数", p1b == 182, str(p1b))
+
+    # (2) 次日无日报 → index 最大期数 +1
+    p2 = cd._resolve_period("2026-12-21", "第 181 期", tmp)
+    check("次日无日报则 +1", p2 == 182, str(p2))
+
+    # (3) 无当天目录时回退 index max+1
+    p3 = cd._resolve_period("2026-12-19", "第 180 期", tmp)
+    check("无目录时回退 index max+1", p3 == 181, str(p3))
+
+    # (4) index 同日归档去重：update_index 同日换文件只保留一条，不追加
+    mini_idx = os.path.join(tmp, "index.html")
+    open(mini_idx, "w", encoding="utf-8").write(
+        '<html><body>\n'
+        '<div class="edition">第 179 期　·　2026年12月19日　·　每日更新</div>\n'
+        '<a class="lead reveal" href="html/2026-12-19/15-17.html" target="_blank" rel="noopener">'
+        '<div class="lead-label">今日头条 · TODAY</div><div class="lead-title">旧</div>'
+        '<div class="lead-meta">x</div><span class="lead-cta">y</span></a>\n'
+        '<div class="sec-label">往期归档</div>\n'
+        '<div class="month-sep"><span>2026年12月</span></div><div class="list">\n'
+        '        <a class="item" href="html/2026-12-19/15-17.html" target="_blank" rel="noopener">\n'
+        '            <span class="item-date">2026.12.19</span>\n'
+        '            <span class="item-title">旧</span>\n'
+        '            <span class="item-arrow">→</span>\n'
+        '        </a>\n'
+        '</div>\n'
+        '<div class="f-copy">每天 5 分钟　·　最后更新 2026年12月19日　·　共 179 期</div>\n'
+        '</body></html>\n')
+    data_1220 = {"date": "2026-12-20", "hh_mm": "05-03"}
+    ai_1220 = {"headline": "今日A"}
+    cd.update_index(mini_idx, data_1220, ai_1220, 180, "html/2026-12-20/05-03.html")
+    content = open(mini_idx, encoding="utf-8").read()
+    n20 = content.count('item-date">2026.12.20<')
+    check("index 同日插入唯一", n20 == 1, f"n20={n20}")
+    # 同日重跑、换新文件 → 替换旧条目，不新增
+    cd.update_index(mini_idx, data_1220, ai_1220, 180, "html/2026-12-20/09-00.html")
+    content = open(mini_idx, encoding="utf-8").read()
+    n20 = content.count('item-date">2026.12.20<')
+    check("index 同日重跑替换不重复", n20 == 1, f"n20={n20}")
+    check("index 同日归档指向新文件", 'html/2026-12-20/09-00.html' in content)
+
+
 if __name__ == "__main__":
     test_local()
     test_degraded_render()
     test_v4_qa()
+    test_period_resolve()
     if "--live" in sys.argv:
         test_live()
     print("\n===== 回归测试结果 =====")

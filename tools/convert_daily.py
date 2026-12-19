@@ -2897,6 +2897,30 @@ def generate_yearly_summary(year: str, output_dir: str, api_key: str, model: str
 # 4. 更新首页 index.html
 # ══════════════════════════════════════════════════════════════
 
+def _resolve_period(date_str: str, index_content: str, output_dir: str) -> int:
+    """期数按日期唯一：同一天无论生成几个 HH-MM.html，都复用该日已落盘的期数；
+    当天还没有任何日报时才从 index 当前最大期数 +1。
+
+    修复：旧逻辑用「今日文件名是否已在 index」判重，同一天生成不同 HH-MM.html
+    会被当成新的一期重复递增（12-13/12-16/12-18 均已因此污染）。改为按期数归属日期。
+    同日多文件时取最大期数（= 该日最后落盘的编号），避免重跑时回退到当日早期编号。
+    """
+    from pathlib import Path
+    day_dir = Path(output_dir) / "html" / date_str
+    if day_dir.is_dir():
+        found = []
+        for f in sorted(day_dir.glob("*.html")):
+            t = f.read_text(encoding="utf-8", errors="ignore")
+            m = re.search(r"第\s*(\d+)\s*期", t)
+            if m:
+                found.append(int(m.group(1)))
+        if found:
+            return max(found)
+    nums = [int(x) for x in re.findall(r"第\s*(\d+)\s*期", index_content or "")]
+    cur = max(nums) if nums else 0
+    return cur + 1
+
+
 def update_index(index_path: str, data: dict, ai: dict, period: int, daily_rel: str) -> None:
     """更新首页：今日头条 + 归档列表 + 期数"""
     if not os.path.exists(index_path):
@@ -3708,17 +3732,12 @@ def main() -> int:
             print("[QA] 本期出「待人工确认版」：页面顶部横幅 + 高风险条目逐条标记；"
                   "质检报告 passed=False 已落盘，人工确认前不发布", file=sys.stderr)
 
-    # 期数探测：今日条目已存在则不递增（重跑幂等）
+    # 期数探测：按日期归属唯一（同日多文件复用，不按文件名判重）
     period = args.period
     if not period and os.path.exists(args.index):
         with open(args.index, encoding="utf-8") as f:
             idx_content = f.read()
-        daily_file = f"{data['hh_mm']}.html"
-        daily_rel_tmp = f"html/{data['date']}/{daily_file}"
-        m = re.search(r'第 (\d+) 期', idx_content)
-        cur = int(m.group(1)) if m else 0
-        exists = daily_rel_tmp in idx_content
-        period = cur if (exists and cur > 0) else cur + 1
+        period = _resolve_period(data["date"], idx_content, args.output_dir)
 
     # 前情追踪：从全部历史日报重建话题索引（HTML 即真相源，无需额外状态文件）
     topic_history = build_topic_index(args.output_dir)
