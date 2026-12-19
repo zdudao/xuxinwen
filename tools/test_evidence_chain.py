@@ -358,9 +358,85 @@ def test_degraded_render():
     check("QA: 候选源 summary=通过", qa3["summary"] == "通过")
 
 
+def test_v4_qa():
+    """V4-4 生成层检查：FACT 复述标题(硬，有材料时) / ACT 万能句(硬) / 记录项。
+    以及 V4-5 full_text 分文件落盘。"""
+    import tempfile
+    tmp = tempfile.mkdtemp()
+
+    def _data_with(title, kf=None, evidence_status=None):
+        it = {"title": title, "source": "百度热搜", "risk_flags": [],
+              "evidence_status": evidence_status or cd.EVIDENCE_VERIFIED}
+        if kf is not None:
+            it["key_facts"] = kf
+        return {"date": "2026-12-20", "hh_mm": "10-00", "rss_items": [],
+                "ai_blocks": [], "degraded": False, "total": 1, "filtered": 1,
+                "groups": [{"name": "监管", "count": 1, "items": [it]}]}
+
+    # (a) FACT 复述标题：有材料却仍复述标题 → 硬 fail
+    kf_full = {"cause": {"text": "焊工在屋顶电焊，高温焊渣引燃可燃物", "source_span": "x", "span_verified": True}}
+    d = _data_with("某地餐厅火灾调查报告", kf=kf_full)
+    ai_copy = {"stories": [{"fact": "某地餐厅火灾调查报告", "read": "影响", "act": "动作",
+                            "fact_basis": ["cause"]}],
+               "signals": [], "actions": [], "insights": [], "headline": "测试"}
+    q = cd.qa_report(d, ai_copy, [])
+    fr = [c for c in q["checks"] if c["name"] == "FACT 复述标题"]
+    check("V4-4 FACT 复述标题硬检查触发", bool(fr) and not fr[0]["ok"], str(fr))
+    check("V4-4 复述时 passed=False", q["passed"] is False)
+
+    # 无材料时复述标题 → 豁免（护栏①允许「仅标题线索」）
+    d0 = _data_with("某地餐厅火灾调查报告", kf={})
+    ai0 = {"stories": [{"fact": "某地餐厅火灾调查报告", "read": "影响", "act": "动作",
+                        "fact_basis": []}],
+           "signals": [], "actions": [], "insights": [], "headline": "测试"}
+    q0 = cd.qa_report(d0, ai0, [])
+    fr0 = [c for c in q0["checks"] if c["name"] == "FACT 复述标题"]
+    check("V4-4 无材料复述标题豁免", bool(fr0) and fr0[0]["ok"], str(fr0))
+
+    # (b) ACT 万能句：硬检查
+    ai_blk = {"stories": [{"fact": "某地餐厅火灾调查报告", "read": "影响",
+                           "act": "建议持续观察动向", "fact_basis": []}],
+              "signals": [], "actions": [], "insights": [], "headline": "测试"}
+    qb = cd.qa_report(d0, ai_blk, [])
+    ab = [c for c in qb["checks"] if c["name"] == "ACT 万能句"]
+    check("V4-4 ACT 万能句硬检查触发", bool(ab) and not ab[0]["ok"], str(ab))
+    check("V4-4 万能句命中记录落 evidence", bool(qb["evidence"].get("act_blacklist_hits")))
+
+    # (c) fact_basis 有效性（记录项）
+    ai_fb = {"stories": [{"fact": "焊工电焊引燃可燃物", "read": "影响", "act": "动作",
+                          "fact_basis": ["cause", "result"]}],
+             "signals": [], "actions": [], "insights": [], "headline": "测试"}
+    qf = cd.qa_report(d, ai_fb, [])
+    fbc = [c for c in qf["checks"] if c["name"] == "fact_basis 有效性"]
+    check("V4-4 fact_basis 记录项", bool(fbc) and "1/2" in fbc[0]["detail"], str(fbc))
+
+    # (d) 深度阅读理由 / next_watch 记录项
+    ai_more = {"stories": [{"fact": "焊工电焊引燃可燃物", "read": "影响", "act": "动作",
+                            "fact_basis": ["cause"]}],
+               "signals": [], "actions": [],
+               "depth_reading": [{"title": "x", "source": "y", "recommendation_reason": "值得读"}],
+               "insights": [{"title": "核心热点态势", "content": "事实\n影响\n信号",
+                             "trend_type": "合流", "next_watch": ["指标1"]}],
+               "headline": "测试"}
+    qm = cd.qa_report(d, ai_more, [])
+    nm = [c["name"] for c in qm["checks"]]
+    check("V4-4 深度阅读/next_watch 记录项存在",
+          "深度阅读理由完整性" in nm and "研判 next_watch 完整性" in nm)
+
+    # (e) V4-5 full_text 分文件落盘
+    d_ft = _data_with("某地餐厅火灾调查报告", kf=kf_full)
+    d_ft["groups"][0]["items"][0]["full_text"] = "焊工在屋顶电焊，高温焊渣引燃可燃物。"
+    d_ft["groups"][0]["items"][0]["item_id"] = "it-abc123def456"
+    p = cd._dump_full_texts(d_ft, tmp)
+    f = os.path.join(p, "it-abc123def456.txt")
+    check("V4-5 full_text 分文件落盘", os.path.exists(f) and "焊渣" in open(f, encoding="utf-8").read())
+    check("V4-5 目录命名", os.path.basename(p) == "2026-12-20-10-00", os.path.basename(p))
+
+
 if __name__ == "__main__":
     test_local()
     test_degraded_render()
+    test_v4_qa()
     if "--live" in sys.argv:
         test_live()
     print("\n===== 回归测试结果 =====")

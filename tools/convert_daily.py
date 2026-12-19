@@ -306,17 +306,24 @@ AI_SYSTEM_PROMPT = """你是「老许聊实体」的主笔老许，一位深耕�
   "stories": [
     {"fact": "核心事件，客观陈述发生了什么(50字内)", "read": "背景判断，怎么解读(70字内)", "act": "行动参考(70字内，可含**强调**)：必须给具体动作+具体对象+可核对的标准，"
      "如'把肉类进货台账和检疫证明补齐，核对批次与供货方资质'；"
-     "严禁'关注动向/持续观察/保持关注/留个心'这类万能句"}
-    × 每条新闻一条，顺序与输入一致
+     "严禁'关注动向/持续观察/保持关注/留个心'这类万能句",
+     "fact_basis": ["cause", "finding", "result"]}
+    × 每条新闻一条，顺序与输入一致；fact_basis 声明这条 fact 引用了输入「关键事实」里的哪些字段（只能写 cause/finding/penalty/result/rectification/impact，没有就空数组 []）
+  ],
+  "depth_reading": [
+    {"title": "与输入【深度阅读清单】里的标题一致", "source": "来源",
+     "recommendation_reason": "一句话推荐理由(40字内)：为什么值得读、适合哪类老板读"}
+    × 每条深度阅读一条，顺序与输入深度阅读清单一致；没有深度阅读时输出 []
   ],
   "insights": [
-    {"title": "核心热点态势", "content": "该板块正文(150~250字)。用换行符 \\n 分成 3 行：第1行=本期事实，第2行=影响谁/意味着什么，第3行=接下来盯什么信号。每行直接写内容，不要加'事实层面/影响层面/信号层面'这类标签前缀"},
-    {"title": "舆论风向争议", "content": "该板块正文(150~250字)。同样用 \\n 按 事实/影响谁/接下来看什么信号 分成 3 行，不写标签前缀"},
-    {"title": "异动与弱信号", "content": "该板块正文(150~250字)。同样用 \\n 按 事实/影响谁/接下来看什么信号 分成 3 行，不写标签前缀"},
-    {"title": "研判策略建议", "content": "该板块正文(150~250字)。同样用 \\n 按 事实/影响谁/接下来看什么信号 分成 3 行，不写标签前缀"},
-    {"title": "独立源点速览", "content": "该板块正文(150~250字)。同样用 \\n 按 事实/影响谁/接下来看什么信号 分成 3 行，不写标签前缀"}
+    {"title": "核心热点态势", "content": "该板块正文(150~250字)。用换行符 \\n 分成 3 行：第1行=本期事实，第2行=影响谁/意味着什么，第3行=接下来盯什么信号。每行直接写内容，不要加'事实层面/影响层面/信号层面'这类标签前缀", "trend_type": "合流", "next_watch": ["可核对的观察指标1", "指标2"]},
+    {"title": "舆论风向争议", "content": "该板块正文(150~250字)。同样用 \\n 按 事实/影响谁/接下来看什么信号 分成 3 行，不写标签前缀", "trend_type": "对比", "next_watch": ["观察指标1", "指标2"]},
+    {"title": "异动与弱信号", "content": "该板块正文(150~250字)。同样用 \\n 按 事实/影响谁/接下来看什么信号 分成 3 行，不写标签前缀", "trend_type": "单点推演", "next_watch": ["观察指标1", "指标2"]},
+    {"title": "研判策略建议", "content": "该板块正文(150~250字)。同样用 \\n 按 事实/影响谁/接下来看什么信号 分成 3 行，不写标签前缀", "trend_type": "合流", "next_watch": ["观察指标1", "指标2"]},
+    {"title": "独立源点速览", "content": "该板块正文(150~250字)。同样用 \\n 按 事实/影响谁/接下来看什么信号 分成 3 行，不写标签前缀", "trend_type": "单点推演", "next_watch": ["观察指标1", "指标2"]}
   ]
 }
+说明：trend_type 只能从「合流 / 对比 / 单点推演」中选一个；next_watch 为该板块「接下来盯什么信号」的 1~3 条可核对指标（短句数组）。
 
 要求：
 - 语言干练、口语化、有老许自己的判断力，不说正确的废话
@@ -352,7 +359,26 @@ __COMMON_SENSE_ANCHORS__
      先判断这条消息的受众是不是实体店老板，不是就不要给它配门店动作。
   ② 只针对大厂/资本/上市公司的消息，act 要落到老板能做的应对（如合规、选品、避开赛道），
      而不是"开店扩张"这类只有大厂做得了的事。
-- 不要编造新闻里没有的数字、编号与事实"""
+- 不要编造新闻里没有的数字、编号与事实
+- 【生成层护栏·V4】以下七条与上面同等约束力：
+  ① 【FACT 增量铁律】fact 必须包含标题之外的事实增量：优先取输入条目「关键事实」里的
+     cause/finding/penalty/result 字段原文（改写压缩，不改数字与主体）；若关键事实全部为空，
+     只可复述标题并明确写「仅标题线索」，不得自行补事实。不得只把标题换个说法。
+  ② 【READ 三层分离】read 必须区分三层：来源事实（用「据报道/调查认定」起头，标明出处）、
+     背景解释（行业/政策背景，不冒充本条事实）、作者研判（用「老许判断/意味着」起头）。
+     禁止把预测写成已发生事实。
+  ③ 【ACT 对象与阶段匹配】act 必须写明：适用对象（哪类门店/老板/供应商）+ 新闻所处阶段
+     （预警/已发生/后续执行）+ 可核对动作。新闻处于「投产/计划」阶段不得写成「已上市可进货」；
+     处于「立案/调查」阶段不得写成「已处罚」。
+  ④ 【同事件多栏目独立增量】同一事件在 stories 与 insights 中重复出现时，insights 不得复述
+     stories 的 fact/read；必须给跨新闻的趋势判断、条件推演或后续观察指标。
+  ⑤ 【研判跨新闻推演】insights 每块必须至少引用 2 条不同新闻做因果/对比/合流推演，
+     不得只复述单条 READ；「异动与弱信号」只放真正的早期信号，
+     不得放已挂牌督办/已立案的重大事件。
+  ⑥ 【深度阅读推荐理由】每条深度阅读必须给 recommendation_reason
+     （一句话：为什么值得读、适合哪类老板读），不得只给链接与标题；输出到 depth_reading 数组。
+  ⑦ 【栏目优先级一致】进入头条/行动建议的新闻，必须在信号速览中有对应条目或明确说明为何不纳入；
+     同一事件在头条/行动/信号/研判中的口径必须一致。"""
 # 注入稳定常识锚点（占位符替换，避免 f-string 与 JSON 示例里的大量 {} 冲突）
 AI_SYSTEM_PROMPT = AI_SYSTEM_PROMPT.replace("__COMMON_SENSE_ANCHORS__", _COMMON_SENSE_TEXT)
 
@@ -646,6 +672,28 @@ def _dump_evidence_ledger(data: dict, ai: dict, qa: dict, period: int,
         })
     path.write_text(json.dumps(ledger, ensure_ascii=False, indent=2), encoding="utf-8")
     return str(path)
+
+
+def _dump_full_texts(data: dict, output_dir: str) -> str:
+    """V4-5 把 full_text 按 item_id 分文件存，与证据链 JSON 分离。
+
+    evidence JSON 里已有 full_text_len，可据此定位/核对对应文件；
+    落盘目录 <output_dir>/.xuxinwen-state/evidence/full_text/YYYY-MM-DD-HH-MM/。
+    """
+    from pathlib import Path
+    base = Path(output_dir) / ".xuxinwen-state" / "evidence" / "full_text"
+    base.mkdir(parents=True, exist_ok=True)
+    d = base / f"{data['date']}-{data.get('hh_mm', '')}"
+    d.mkdir(exist_ok=True)
+    n = 0
+    for g in data.get("groups", []):
+        for it in g["items"]:
+            ft = it.get("full_text")
+            if ft:
+                iid = it.get("item_id") or "unknown"
+                (d / f"{iid}.txt").write_text(ft, encoding="utf-8")
+                n += 1
+    return str(d)
 
 
 def _fetch_article_brief(url: str, max_len: int = None) -> str:
@@ -1342,18 +1390,32 @@ def build_ai_prompt(data: dict) -> str:
                              "本条仅可作为线索，不得扩写标题外的事实与数字，不得给出具体经营指令")
                     n_risk_no_body += 1
             lines.append(line)
+            _sub_done = False
             # V4-1：结构化材料逐条展示（缩进子行，不改标题行既有格式，旧断言仍成立）
             _kf_txt = _prompt_key_facts_text(it)
             if _kf_txt:
                 lines.append(f"   ├ 关键事实：{_kf_txt}")
+                _sub_done = True
             _tm_txt = _prompt_times_text(it)
             if _tm_txt:
                 lines.append(f"   ├ 时间：{_tm_txt}")
+                _sub_done = True
             _src_txt = _prompt_sources_text(it)
             if _src_txt:
-                lines.append(f"   └ 来源：{_src_txt}")
+                lines.append(f"   {'├' if _sub_done else '└'} 来源：{_src_txt}")
             idx += 1
+    # V4-3：深度阅读清单（模型要为每条产出 recommendation_reason；depth_reading 字段只在这里有依据）
+    rss_items = data.get("rss_items") or []
+    if rss_items:
+        lines.append("\n【深度阅读清单】（请为每条在 depth_reading 数组输出 recommendation_reason，顺序一致）")
+        for j, r in enumerate(rss_items, 1):
+            lines.append(f"  D{j}. {r.get('title', '')} —— {r.get('source', '')}")
+        lines.append("   recommendation_reason 写法：一句话说清「为什么值得读、适合哪类老板读」，"
+                     "不得只复述标题；没有深度阅读时 depth_reading 输出 []。")
     lines.append("\n请按 system 要求输出 JSON。stories 数组必须与上面 1..N 顺序一一对应。")
+    lines.append("stories 每条必须带 fact_basis（声明 fact 引用了该条「关键事实」里的哪些字段，"
+                 "只能写 cause/finding/penalty/result/rectification/impact，没有就空数组 []）；"
+                 "insights 每块必须带 trend_type（合流/对比/单点推演）与 next_watch（1~3 条可核对观察指标）。")
     lines.append("insights 的 5 个板块只写本清单里真实存在的事件（用「」标注），"
                  "不得写清单外的跨平台登顶/发酵归因，口径须与 stories 一致；"
                  "文中编号必须逐字取自本清单，清单里没有的编号一律不写。")
@@ -1460,6 +1522,7 @@ DAILY_CSS = """
   .read-item .r-src{font-size:11px;letter-spacing:.18em;color:var(--accent);text-transform:uppercase;font-weight:600}
   .read-item .r-title{font-size:14.5px;color:var(--ink);line-height:1.6}
   .read-item:hover .r-title{color:var(--accent)}
+  .read-item .r-why{margin-top:5px;font-size:12.5px;line-height:1.6;color:var(--muted)}
 
   .insight-block{padding:24px 26px;margin-bottom:14px;background:#16130F;border:1px solid var(--hair);border-left:3px solid var(--accent);border-radius:4px}
   .insight-block h3{font-size:12px;font-weight:600;letter-spacing:.2em;color:var(--accent);text-transform:uppercase;margin-bottom:14px}
@@ -1468,6 +1531,8 @@ DAILY_CSS = """
   .insight-block p.insight-seg{position:relative;padding-left:52px;margin-top:11px}
   .insight-block p.insight-seg:first-of-type{margin-top:0}
   .insight-block .seg-dot{position:absolute;left:0;top:3px;padding:2px 6px;border:1px solid var(--accent);border-radius:3px;font-size:10px;font-weight:600;letter-spacing:.08em;color:var(--accent);font-family:var(--sans);white-space:nowrap}
+  .insight-block .next-watch{margin-top:12px;padding-top:10px;border-top:1px dashed var(--hair);font-size:12.5px;line-height:1.7;color:var(--muted)}
+  .insight-block .next-watch b{color:var(--accent);font-weight:600;letter-spacing:.06em}
 
   .footer{margin-top:72px;padding-top:34px;border-top:1px solid var(--hair);text-align:center}
   .footer .f-main{font-family:var(--serif);font-size:14px;color:var(--ink);letter-spacing:.08em}
@@ -1794,6 +1859,113 @@ def qa_report(data: dict, ai: dict, issues: list) -> dict:
                               f"时间状态 auto{evid['time_auto_extracted']}/verified{evid['time_verified']}"
                               f"/unknown{evid['time_unknown']}")})
 
+    # ── V4-4 生成层检查（FACT 复述标题 / ACT 万能句为硬检查，其余记录项）──
+    _ACT_BLACKLIST = ("关注动向", "持续观察", "保持关注", "留个心", "重视起来", "优化一下")
+
+    def _overlap(a: str, b: str) -> float:
+        """字符二元组重合度 = |A∩B| / min(|A|,|B|)，用于判 fact 是否复述标题。"""
+        ba, bb = _bigrams(a), _bigrams(b)
+        if not ba or not bb:
+            return 0.0
+        return len(ba & bb) / min(len(ba), len(bb))
+
+    flat = [it for g in data.get("groups", []) for it in g["items"]]
+    stories = ai.get("stories") or []
+    # (a) FACT 复述标题：硬检查。只有该条目有可用关键事实（材料到手）却仍复述标题才算失效；
+    #     无正文条目按护栏①允许只复述标题+「仅标题线索」，豁免不计。
+    fact_repeat = []
+    for i, s in enumerate(stories[:len(flat)]):
+        it = flat[i]
+        fact = (s.get("fact") or "").strip()
+        title = (it.get("title") or "").strip()
+        if not fact or not title:
+            continue
+        kf = it.get("key_facts") or {}
+        has_material = any(isinstance(kf.get(f), dict) and kf[f].get("text")
+                           for f in ("cause", "finding", "penalty", "result",
+                                     "rectification", "impact"))
+        if not has_material:
+            continue  # 无材料：复述标题是被允许的降级行为
+        if _overlap(fact, title) >= 0.8:
+            fact_repeat.append({"index": i, "title": title[:30],
+                                "fact": fact[:50], "overlap": round(_overlap(fact, title), 2)})
+    if fact_repeat:
+        checks.append({"name": "FACT 复述标题", "ok": False,
+                       "detail": f"{len(fact_repeat)} 条 fact 与标题高度重合(≥0.8)："
+                                 + "；".join(x["title"] for x in fact_repeat[:5])})
+        hard_fail = True
+    else:
+        checks.append({"name": "FACT 复述标题", "ok": True,
+                       "detail": "有材料条目均给出标题外增量"})
+
+    # (b) ACT 万能句：硬检查。
+    act_hits = []
+    for i, s in enumerate(stories):
+        txt = s.get("act", "") or ""
+        for w in _ACT_BLACKLIST:
+            if w in txt:
+                act_hits.append({"index": i, "word": w, "context": txt[:50]})
+    for i, a in enumerate(ai.get("actions", [])):
+        for k in ("action", "judgment"):
+            txt = a.get(k, "") or ""
+            for w in _ACT_BLACKLIST:
+                if w in txt:
+                    act_hits.append({"index": i, "word": w, "field": k, "context": txt[:50]})
+    if act_hits:
+        checks.append({"name": "ACT 万能句", "ok": False,
+                       "detail": f"{len(act_hits)} 处命中万能句黑名单："
+                                 + "；".join(f"{x.get('word')}" for x in act_hits[:6])})
+        hard_fail = True
+    else:
+        checks.append({"name": "ACT 万能句", "ok": True, "detail": "无万能句"})
+
+    # (c) 记录项：fact_basis 有效性（声明字段非空 + span_verified）
+    fb_valid = fb_total = 0
+    fb_bad = []
+    for i, s in enumerate(stories[:len(flat)]):
+        basis = s.get("fact_basis") or []
+        if not isinstance(basis, list):
+            continue
+        it = flat[i]
+        kf = it.get("key_facts") or {}
+        for f in basis:
+            if f not in ("cause", "finding", "penalty", "result", "rectification", "impact"):
+                continue
+            fb_total += 1
+            v = kf.get(f)
+            if isinstance(v, dict) and v.get("text"):
+                fb_valid += 1
+                if not v.get("span_verified"):
+                    fb_bad.append(f"stories[{i}].fact_basis.{f}=未回指")
+            else:
+                fb_bad.append(f"stories[{i}].fact_basis.{f}=空")
+    checks.append({"name": "fact_basis 有效性", "ok": True,
+                   "detail": f"{fb_valid}/{fb_total} 个声明字段非空"
+                             + (f"；异常：{'；'.join(fb_bad[:4])}" if fb_bad else "")})
+
+    # (d) 记录项：同事件跨栏目重复（stories fact 与 insights content 二元组重合度≥0.7 的条数）
+    dup_cnt = 0
+    insight_text = "\n".join((b.get("content") or "") for b in (ai.get("insights") or []))
+    for s in stories:
+        fact = (s.get("fact") or "").strip()
+        if fact and len(fact) >= 8 and _overlap(fact, insight_text) >= 0.7:
+            dup_cnt += 1
+    checks.append({"name": "同事件跨栏目重复", "ok": True,
+                   "detail": f"{dup_cnt} 条 fact 与研判块高度重合(≥0.7)"})
+
+    # (e) 记录项：深度阅读理由完整性
+    dr = ai.get("depth_reading") or []
+    dr_total = len(data.get("rss_items", []))
+    dr_reason = sum(1 for x in dr if (x.get("recommendation_reason") or "").strip())
+    checks.append({"name": "深度阅读理由完整性", "ok": True,
+                   "detail": f"深度阅读 {dr_reason}/{dr_total} 条有推荐理由"})
+
+    # (f) 记录项：研判 next_watch 完整性
+    ins = ai.get("insights") or []
+    nw_cnt = sum(1 for b in ins if (b.get("next_watch")))
+    checks.append({"name": "研判 next_watch 完整性", "ok": True,
+                   "detail": f"{nw_cnt}/{max(5, len(ins))} 块有 next_watch"})
+
     return {
         "passed": not hard_fail,
         "checks": checks,
@@ -1801,7 +1973,9 @@ def qa_report(data: dict, ai: dict, issues: list) -> dict:
         "evidence": {"high_risk_total": high_risk_total,
                      "high_risk_unverified": high_risk_unverified,
                      "high_risk_candidate": high_risk_candidate,
-                     "fields": evid},
+                     "fields": evid,
+                     "fact_repeat": fact_repeat,
+                     "act_blacklist_hits": act_hits},
         "summary": "通过" if not hard_fail else "待人工确认",
     }
 
@@ -1991,9 +2165,28 @@ def render_daily(data: dict, ai: dict, period: int, output_dir: str = ".",
     if data["rss_items"]:
         parts.append('  <section class="sec-head reveal" aria-label="深度阅读"><span class="en">Readings</span><h2>深度阅读</h2></section>\n')
         parts.append('  <div class="read reveal">\n')
+        # V4-3：AI 输出的深度阅读推荐理由（按标题归一匹配；旧 JSON 无 depth_reading 则全部不渲染）
+        dr_map = {}
+        for _dr in (ai.get("depth_reading") or []):
+            if not isinstance(_dr, dict):
+                continue
+            _t = _norm_title(_dr.get("title", ""))
+            _why = (_dr.get("recommendation_reason") or "").strip()
+            if _t and _why:
+                dr_map[_t] = _why
         for r in data["rss_items"]:
             evt_badge = f'<em class="r-evt">同事件 · {len(r["alts"]) + 1} 源</em>' if r.get("alts") else ""
-            parts.append(f"""    <a class="read-item" href="{esc(r['link'])}" target="_blank" rel="noopener"><span class="r-src">{esc(r['source'])}</span><span class="r-title">{esc(r['title'])}{evt_badge}</span></a>
+            _rt = _norm_title(r.get("title", ""))
+            _why = dr_map.get(_rt, "")
+            if not _why and _rt:
+                # 模型改写标题时退化为二元组包含匹配
+                _rbg = _bigrams(_rt)
+                for _k, _v in dr_map.items():
+                    if _rbg and _k and (len(_rbg & _bigrams(_k)) / max(1, min(len(_rbg), len(_bigrams(_k))))) >= 0.6:
+                        _why = _v
+                        break
+            why_html = f'<span class="r-why">推荐理由：{esc(_why)}</span>' if _why else ""
+            parts.append(f"""    <a class="read-item" href="{esc(r['link'])}" target="_blank" rel="noopener"><span class="r-src">{esc(r['source'])}</span><span class="r-title">{esc(r['title'])}{evt_badge}{why_html}</span></a>
 """)
         parts.append('  </div>\n')
 
@@ -2013,6 +2206,17 @@ def render_daily(data: dict, ai: dict, period: int, output_dir: str = ".",
     else:
         raw_insights = data.get("ai_blocks", [])
     insight_blocks, _ = sanitize_insight_blocks(data, raw_insights)
+    # V4-3：AI 的 trend_type / next_watch 挂在原始 insights 上（sanitize 按 title 建索引补回）
+    _meta_by_title = {}
+    for b in (ai.get("insights") or []):
+        if isinstance(b, dict) and b.get("title"):
+            _meta_by_title[b["title"]] = b
+    for b in insight_blocks:
+        src_b = _meta_by_title.get(b.get("title", ""), {})
+        if "next_watch" not in b and src_b.get("next_watch"):
+            b["next_watch"] = src_b["next_watch"]
+        if "trend_type" not in b and src_b.get("trend_type"):
+            b["trend_type"] = src_b["trend_type"]
     if insight_blocks:
         parts.append('  <section class="sec-head reveal" aria-label="老许研判"><span class="en">Insight</span><h2>老许研判</h2></section>\n')
         for b in insight_blocks:
@@ -2030,8 +2234,18 @@ def render_daily(data: dict, ai: dict, period: int, output_dir: str = ".",
                     paras.append(f'<p class="insight-seg"><span class="seg-dot">{label}</span>{esc(para)}</p>')
                 else:
                     paras.append(f"<p>{esc(para)}</p>")
+            # V4-3：next_watch 追加在正文末尾（无则降级不渲染）；trend_type 作标题旁小标（无则不渲染）
+            nw = b.get("next_watch")
+            if isinstance(nw, str):
+                nw = [nw]
+            nw = [str(x).strip() for x in (nw or []) if str(x).strip()]
+            if nw:
+                paras.append('<p class="next-watch"><b>后续观察</b>　'
+                             + "；".join(esc(x) for x in nw[:4]) + "</p>")
+            tt = (b.get("trend_type") or "").strip() if isinstance(b.get("trend_type"), str) else ""
+            tt_html = f'<em class="r-evt">{esc(tt)}</em>' if tt else ""
             parts.append(f"""  <div class="insight-block reveal">
-    <h3>{esc(b['title'])}</h3>
+    <h3>{esc(b['title'])}{tt_html}</h3>
 {chr(10).join(paras)}
   </div>
 """)
@@ -3528,6 +3742,12 @@ def main() -> int:
             print(f"[ok] 证据链落盘: {ev_path}")
         except Exception as e:
             print(f"[warn] 证据链落盘失败: {e}", file=sys.stderr)
+        # V4-5：full_text 按 item_id 分文件落盘（与证据链 JSON 分离，供事后回查原文）
+        try:
+            ft_path = _dump_full_texts(data, args.output_dir)
+            print(f"[ok] 全文落盘: {ft_path}")
+        except Exception as e:
+            print(f"[warn] 全文落盘失败: {e}", file=sys.stderr)
 
     # 月末自动生成月度总结：若今天是当月最后一天，则聚合全月生成月总结
     # 修复时序：必须在 update_index 之前生成，当天即可被 inject_summary_links 注入首页链接（原先晚一天）
