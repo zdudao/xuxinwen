@@ -359,7 +359,7 @@ def test_degraded_render():
 
 
 def test_v4_qa():
-    """V4-4 生成层检查：FACT 复述标题(硬，有材料时) / ACT 万能句(硬) / 记录项。
+    """V4-4 生成层检查：FACT 复述标题(记录项，阈值待校准) / ACT 万能句(硬) / 记录项。
     以及 V4-5 full_text 分文件落盘。"""
     import tempfile
     tmp = tempfile.mkdtemp()
@@ -373,7 +373,7 @@ def test_v4_qa():
                 "ai_blocks": [], "degraded": False, "total": 1, "filtered": 1,
                 "groups": [{"name": "监管", "count": 1, "items": [it]}]}
 
-    # (a) FACT 复述标题：有材料却仍复述标题 → 硬 fail
+    # (a) FACT 复述标题：已降为记录项 → ok 恒 True，但 detail 会记录复述条数；passed 不受影响
     kf_full = {"cause": {"text": "焊工在屋顶电焊，高温焊渣引燃可燃物", "source_span": "x", "span_verified": True}}
     d = _data_with("某地餐厅火灾调查报告", kf=kf_full)
     ai_copy = {"stories": [{"fact": "某地餐厅火灾调查报告", "read": "影响", "act": "动作",
@@ -381,8 +381,9 @@ def test_v4_qa():
                "signals": [], "actions": [], "insights": [], "headline": "测试"}
     q = cd.qa_report(d, ai_copy, [])
     fr = [c for c in q["checks"] if c["name"] == "FACT 复述标题"]
-    check("V4-4 FACT 复述标题硬检查触发", bool(fr) and not fr[0]["ok"], str(fr))
-    check("V4-4 复述时 passed=False", q["passed"] is False)
+    check("V4-4 FACT 复述标题降为记录项(ok=True)", bool(fr) and fr[0]["ok"] is True, str(fr))
+    check("V4-4 记录项 detail 含复述条数", "1 条 fact 与标题高度重合" in fr[0]["detail"], fr[0]["detail"])
+    check("V4-4 复述不阻断 passed", q["passed"] is True)
 
     # 无材料时复述标题 → 豁免（护栏①允许「仅标题线索」）
     d0 = _data_with("某地餐厅火灾调查报告", kf={})

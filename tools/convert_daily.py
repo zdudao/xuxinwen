@@ -1871,8 +1871,9 @@ def qa_report(data: dict, ai: dict, issues: list) -> dict:
 
     flat = [it for g in data.get("groups", []) for it in g["items"]]
     stories = ai.get("stories") or []
-    # (a) FACT 复述标题：硬检查。只有该条目有可用关键事实（材料到手）却仍复述标题才算失效；
-    #     无正文条目按护栏①允许只复述标题+「仅标题线索」，豁免不计。
+    # (a) FACT 复述标题：记录项（阈值 0.8 为初值，待真实数据校准后决定是否升硬检查）。
+    #     只有该条目有可用关键事实（材料到手）却仍复述标题才计入；无正文条目按护栏①
+    #     允许只复述标题+「仅标题线索」，豁免不计。不阻断通过（ok 恒 True）。
     fact_repeat = []
     for i, s in enumerate(stories[:len(flat)]):
         it = flat[i]
@@ -1889,14 +1890,10 @@ def qa_report(data: dict, ai: dict, issues: list) -> dict:
         if _overlap(fact, title) >= 0.8:
             fact_repeat.append({"index": i, "title": title[:30],
                                 "fact": fact[:50], "overlap": round(_overlap(fact, title), 2)})
-    if fact_repeat:
-        checks.append({"name": "FACT 复述标题", "ok": False,
-                       "detail": f"{len(fact_repeat)} 条 fact 与标题高度重合(≥0.8)："
-                                 + "；".join(x["title"] for x in fact_repeat[:5])})
-        hard_fail = True
-    else:
-        checks.append({"name": "FACT 复述标题", "ok": True,
-                       "detail": "有材料条目均给出标题外增量"})
+    checks.append({"name": "FACT 复述标题", "ok": True,
+                   "detail": (f"{len(fact_repeat)} 条 fact 与标题高度重合(≥0.8)："
+                              + "；".join(x["title"] for x in fact_repeat[:5]))
+                              if fact_repeat else "有材料条目均给出标题外增量"})
 
     # (b) ACT 万能句：硬检查。
     act_hits = []
