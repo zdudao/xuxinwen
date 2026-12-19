@@ -96,6 +96,17 @@ def _stable_item_id(date: str, group: str, title: str, link: str) -> str:
     return "it-" + hashlib.sha1(raw).hexdigest()[:12]
 
 
+def _t(value: str, source: str = "", status: str = "unknown") -> dict:
+    """V3-1 时间字段统一结构。status: verified / auto_extracted / unknown"""
+    return {"value": value or "", "source": source, "verification_status": status}
+
+
+def _stable_event_id(title: str) -> str:
+    """V3-4 事件级 ID：基于归一化标题。同事件合并后主条目与 alts 都指向它。"""
+    norm = re.sub(r"[^\u4e00-\u9fa5A-Za-z0-9]", "", title)
+    return "ev-" + hashlib.sha1(norm.encode("utf-8")).hexdigest()[:12]
+
+
 def _classify_risk(title: str) -> list:
     """返回命中的高风险类别列表（空=非高风险）。"""
     return [cat for cat, kws in _HIGH_RISK_RULES.items() if any(k in title for k in kws)]
@@ -161,6 +172,10 @@ def parse_trendradar(html_text: str) -> dict:
             _src = clean_text(src_m.group(1)) if src_m else ""
             _link = link_m.group(1).strip()
             _gname = clean_text(name_m.group(1))
+            # V3-1：TrendRadar 原始 HTML 的 time-info 就是在榜时段（如 16:35~16:48）
+            tm_m = re.search(r'class="time-info">([^<]+)</span>', ib)
+            trend_val = clean_text(tm_m.group(1)) if tm_m else ""
+            trend_t = _t(trend_val, "trendradar_html", "verified" if trend_val else "unknown")
             items.append({
                 "title": title,
                 "link": _link,
@@ -168,6 +183,7 @@ def parse_trendradar(html_text: str) -> dict:
                 "summary": summary,
                 # V1 证据链字段
                 "item_id": _stable_item_id(date_str, _gname, title, _link),
+                "event_id": _stable_event_id(title),   # V3-4 事件级 ID（初值）
                 "group_id": "g-" + hashlib.sha1(_gname.encode("utf-8")).hexdigest()[:8],
                 "discovery_source": _src,      # 发现来源（热搜入口）
                 "discovery_url": _link,        # 发现链接（搜索页/话题页）
@@ -177,9 +193,9 @@ def parse_trendradar(html_text: str) -> dict:
                 "evidence_candidates": [],
                 "risk_flags": _classify_risk(title),
                 "retrieved_at": hh_mm,
-                # 时间字段：原始 HTML 只给在榜时段，其余待证据解析/正文提取填充
-                "event_at": "", "published_at": "", "announced_at": "",
-                "discovery_time": "", "trend_time": "",
+                # V3-1：时间字段统一 dict；trend_time/discovery_time 同源（TrendRadar 在榜时段）
+                "event_at": _t(""), "published_at": _t(""), "announced_at": _t(""),
+                "trend_time": trend_t, "discovery_time": dict(trend_t),
             })
         if items:
             groups.append({
@@ -211,6 +227,7 @@ def parse_trendradar(html_text: str) -> dict:
                     "source": src,
                     "summary": rss_summary,
                     "item_id": _stable_item_id(date_str, "rss", rss_title, _rlink),
+                    "event_id": _stable_event_id(rss_title),
                     "group_id": "rss",
                     "discovery_source": src,
                     "discovery_url": _rlink,
@@ -220,8 +237,8 @@ def parse_trendradar(html_text: str) -> dict:
                     "evidence_candidates": [],
                     "risk_flags": _classify_risk(rss_title),
                     "retrieved_at": hh_mm,
-                    "event_at": "", "published_at": "", "announced_at": "",
-                    "discovery_time": "", "trend_time": "",
+                    "event_at": _t(""), "published_at": _t(""), "announced_at": _t(""),
+                    "discovery_time": _t(""), "trend_time": _t(""),
                 })
 
     # ── AI 分析块 ──
@@ -521,6 +538,116 @@ def _extract_body(html_text: str, max_len: int = None) -> str:
     return meta or body
 
 
+def _extract_times(full_text: str) -> dict:
+    """V3-1 从 full_text 规则提取事件/公布/发布时间。
+
+    全部标 auto_extracted：规则无法区分某日期究竟是事发日还是参照日，
+    找不到则保持 _t("")/unknown，绝不冒充 verified。
+    """
+    out = {"event_at": _t(""), "announced_at": _t(""), "published_at": _t("")}
+    if not full_text:
+        return out
+    sents = [s.strip() for s in re.split(r"(?<=[。！？!?；;])", full_text) if s.strip()]
+    date_re = re.compile(r"\d{4}年\d{1,2}月\d{1,2}日|\d{1,2}月\d{1,2}日")
+    # event_at：正文前 3 句里的第一个日期
+    for s in sents[:3]:
+        m = date_re.search(s)
+        if m:
+            out["event_at"] = _t(m.group(0), "full_text", "auto_extracted")
+            break
+    # 「发生于/事发于/于…发生」更精确，优先覆盖
+    for s in sents:
+        if "发生于" in s or "事发于" in s or re.search(r"于.{0,12}发生", s):
+            m = date_re.search(s)
+            if m:
+                out["event_at"] = _t(m.group(0), "full_text", "auto_extracted")
+                break
+    # announced_at：通报/公布/发布/披露句里的日期
+    for s in sents:
+        if any(k in s for k in ("通报", "公布", "发布", "披露")):
+            m = date_re.search(s)
+            if m:
+                out["announced_at"] = _t(m.group(0), "full_text", "auto_extracted")
+                break
+    # published_at：讯/报道/消息句里的日期
+    for s in sents:
+        if any(k in s for k in ("讯", "报道", "消息")):
+            m = date_re.search(s)
+            if m:
+                out["published_at"] = _t(m.group(0), "full_text", "auto_extracted")
+                break
+    return out
+
+
+def _build_evidence_sources(it: dict) -> list:
+    """V3-2 把 discovery + candidates + resolved 统一为结构化来源数组。"""
+    out = []
+    if it.get("discovery_source") or it.get("discovery_url"):
+        out.append({
+            "role": "discovery",
+            "source_name": it.get("discovery_source", ""),
+            "source_type": it.get("source_type", "topic"),
+            "url": it.get("discovery_url", ""),
+            "published_at": _t(""),
+            "verification_status": "discovery_only",
+        })
+    for c in it.get("evidence_candidates") or []:
+        out.append({
+            "role": "evidence",
+            "source_name": c.get("source_name", ""),
+            "source_type": c.get("source_type", ""),
+            "url": c.get("url", ""),
+            "published_at": _t(c.get("published_at", "")),
+            "verification_status": c.get("verification_status", ""),
+        })
+    if it.get("resolved_link"):
+        for s in out:
+            if s["url"] == it["resolved_link"]:
+                s["selected"] = True
+                break
+    return out
+
+
+def _dump_evidence_ledger(data: dict, ai: dict, qa: dict, period: int,
+                          output_dir: str) -> str:
+    """V3-3 落盘证据链中间产物，供不重跑 AI 时回溯。
+
+    只落长度与元数据，不落 full_text 全文和 prompt_input 全量（太大）；
+    全文留在运行时 data 里，需要还原时重新抓取或从 TrendRadar 原始 HTML 重建。
+    """
+    from pathlib import Path
+    state = Path(output_dir) / ".xuxinwen-state" / "evidence"
+    state.mkdir(parents=True, exist_ok=True)
+    path = state / f"{data['date']}-{data.get('hh_mm', '')}.json"
+    flat_items = [it for g in data.get("groups", []) for it in g["items"]]
+    ledger = {
+        "date": data["date"], "hh_mm": data.get("hh_mm", ""), "period": period,
+        "items": [],
+        "qa": {"passed": qa.get("passed"), "summary": qa.get("summary"),
+               "evidence": qa.get("evidence", {})},
+    }
+    for i, it in enumerate(flat_items, 1):
+        ledger["items"].append({
+            "item_id": it.get("item_id", ""),
+            "event_id": it.get("event_id", ""),
+            "group_id": it.get("group_id", ""),
+            "final_html_anchor": f"#s{i:02d}",
+            "title": it.get("title", ""),
+            "source_type": it.get("source_type", ""),
+            "evidence_status": it.get("evidence_status", ""),
+            "risk_flags": it.get("risk_flags", []),
+            "evidence_sources": it.get("evidence_sources", []),
+            "times": {f: it.get(f) for f in
+                      ("event_at", "published_at", "announced_at",
+                       "discovery_time", "trend_time", "retrieved_at")},
+            "key_facts": it.get("key_facts", {}),
+            "brief": it.get("brief", ""),
+            "full_text_len": len(it.get("full_text") or ""),
+        })
+    path.write_text(json.dumps(ledger, ensure_ascii=False, indent=2), encoding="utf-8")
+    return str(path)
+
+
 def _fetch_article_brief(url: str, max_len: int = None) -> str:
     """抓取文章页正文；任何异常/超时均返回空串（由调用方显式标记，不静默冒充）。"""
     if not url or not url.startswith("http"):
@@ -611,12 +738,19 @@ def _search_candidates(title: str, max_n: int = 6) -> list:
             stype, ver = "media", "media_domain"
         else:
             stype, ver = "topic", "unverified_domain"
+        # V3-1：候选发布时间从搜索摘要（news_dt / b_factrow）提取；解析不到保持空、不猜
+        dt_m = (re.search(r'class="news_dt"[^>]*>(.*?)</span>', b, re.S)
+                or re.search(r'class="b_factrow"[^>]*>(.*?)</', b, re.S))
+        pub_at = ""
+        if dt_m:
+            dm = re.search(r"\d{4}年\d{1,2}月\d{1,2}日|\d{1,2}月\d{1,2}日", dt_m.group(1))
+            pub_at = dm.group(0) if dm else ""
         cands.append({
             "source_name": name or dom,
             "source_type": stype,
             "url": link,
             "domain": dom,
-            "published_at": "",     # V2：从候选页/搜索摘要提取
+            "published_at": pub_at,
             "match_reason": "标题精确短语匹配",
             "verification_status": ver,  # 仅标记域名可信度，不代表正文已核实
         })
@@ -857,6 +991,16 @@ def enrich_briefs(data: dict, enable_fetch: bool = True) -> dict:
             it["key_facts"] = _extract_key_facts(full)
             it["brief"] = _brief_from_full(full, it.get("title", ""), it.get("key_facts"))
             it["resolved_link"] = used_url
+            # V3-1：从正文自动提取时间；全部标 auto_extracted，绝不冒充 verified
+            times = _extract_times(full)
+            it["event_at"] = times["event_at"]
+            it["announced_at"] = times["announced_at"]
+            it["published_at"] = times["published_at"]
+            # 候选源若已从搜索摘要拿到 published_at，优先于正文规则
+            cand_pub = next((c.get("published_at") for c in it.get("evidence_candidates", [])
+                             if c.get("published_at")), "")
+            if cand_pub:
+                it["published_at"] = _t(cand_pub, "candidate_search", "auto_extracted")
             stat["fetched"] += 1
             # 证据状态：官方域名正文=verified；话题类反查到的非官方候选=candidate_only
             # （候选制：话题即使抓到正文也不自动采信；媒体源真实文章页抓到正文即 verified）
@@ -869,6 +1013,23 @@ def enrich_briefs(data: dict, enable_fetch: bool = True) -> dict:
                 it["evidence_status"] = EVIDENCE_VERIFIED
             if it["evidence_status"] == EVIDENCE_VERIFIED:
                 stat["verified"] += 1
+    # V3-2：所有条目统一构建 evidence_sources（覆盖 no_candidate/fetch_failed 等 continue 分支）
+    for g in data.get("groups", []):
+        for it in g["items"]:
+            sources = _build_evidence_sources(it)
+            # alts 合并后，主条目的来源数组要包含被并入的来源
+            for alt in it.get("alts") or []:
+                sources.append({
+                    "role": "alt",
+                    "source_name": alt.get("source", ""),
+                    "source_type": alt.get("source_type", ""),
+                    "url": alt.get("link", ""),
+                    "published_at": _t(""),
+                    "verification_status": "discovery_only",
+                })
+            it["evidence_sources"] = sources
+    for it in data.get("rss_items", []):
+        it["evidence_sources"] = _build_evidence_sources(it)
     return stat
 
 
@@ -1509,7 +1670,11 @@ def qa_report(data: dict, ai: dict, issues: list) -> dict:
     evid = {"total": 0, "verified": 0, "candidate_only": 0, "no_candidate": 0,
             "fetch_failed": 0, "body_empty": 0, "title_only": 0,
             "with_full_text": 0, "time_complete": 0, "source_types": {},
-            "key_facts_total": 0, "key_facts_verified": 0}
+            "key_facts_total": 0, "key_facts_verified": 0,
+            # V3-4 记录项
+            "event_id_coverage": 0, "with_evidence_sources": 0,
+            "with_candidates": 0, "with_selected": 0, "source_roles": {},
+            "time_auto_extracted": 0, "time_verified": 0, "time_unknown": 0}
     for g in data.get("groups", []):
         for it in g["items"]:
             evid["total"] += 1
@@ -1519,8 +1684,27 @@ def qa_report(data: dict, ai: dict, issues: list) -> dict:
             evid["source_types"][stype] = evid["source_types"].get(stype, 0) + 1
             if it.get("full_text"):
                 evid["with_full_text"] += 1
-            if all([it.get("event_at"), it.get("published_at"), it.get("announced_at")]):
+            # V3-4：时间字段已改为 dict，按 .value 判断完整性
+            if all((it.get(f) or {}).get("value") for f in
+                   ("event_at", "published_at", "announced_at")):
                 evid["time_complete"] += 1
+            if (it.get("event_id") or "").startswith("ev-"):
+                evid["event_id_coverage"] += 1
+            sources = it.get("evidence_sources") or []
+            if sources:
+                evid["with_evidence_sources"] += 1
+                for s in sources:
+                    role = s.get("role", "")
+                    evid["source_roles"][role] = evid["source_roles"].get(role, 0) + 1
+            if it.get("evidence_candidates"):
+                evid["with_candidates"] += 1
+            if any(s.get("selected") for s in sources):
+                evid["with_selected"] += 1
+            for f in ("event_at", "published_at", "announced_at",
+                      "discovery_time", "trend_time"):
+                status = (it.get(f) or {}).get("verification_status", "unknown")
+                evid["time_" + (status if status in ("auto_extracted", "verified")
+                                else "unknown")] += 1
     # V2-4：key_facts 回指抽查（记录项，不阻断出报）
     kf_total, kf_verified = 0, 0
     for g in data.get("groups", []):
@@ -1541,7 +1725,12 @@ def qa_report(data: dict, ai: dict, issues: list) -> dict:
                               f"无候选{evid['no_candidate']} / 抓取失败{evid['fetch_failed']} / "
                               f"正文空{evid['body_empty']} / 仅标题{evid['title_only']}；"
                               f"含全文片段{evid['with_full_text']}；时间字段齐全{evid['time_complete']}；"
-                              f"key_facts {kf_verified}/{kf_total} 可回指")})
+                              f"key_facts {kf_verified}/{kf_total} 可回指；"
+                              f"event_id {evid['event_id_coverage']}/{evid['total']}；"
+                              f"来源数组 {evid['with_evidence_sources']}/{evid['total']}"
+                              f"（候选{evid['with_candidates']}，已选{evid['with_selected']}）；"
+                              f"时间状态 auto{evid['time_auto_extracted']}/verified{evid['time_verified']}"
+                              f"/unknown{evid['time_unknown']}")})
 
     return {
         "passed": not hard_fail,
@@ -2942,9 +3131,11 @@ def cluster_same_event(data: dict) -> int:
                               -len(_norm_title(entries[i]["it"].get("title", "")))))
         primary = entries[c[0]]["it"]
         primary.setdefault("alts", [])
+        primary["event_id"] = _stable_event_id(primary.get("title", ""))
         for i in c[1:]:
             other = entries[i]["it"]
             primary["alts"].append({
+                "event_id": primary["event_id"],  # 并入条目统一指向主事件
                 "item_id": other.get("item_id", ""),
                 "title": other.get("title", ""),
                 "link": other.get("link", ""),
@@ -3267,6 +3458,14 @@ def main() -> int:
     with open(daily_path, "w", encoding="utf-8") as f:
         f.write(daily_html)
     print(f"[ok] 日报已生成: {daily_path}")
+
+    # V3-3：证据链中间产物落盘（final_html_anchor 在渲染顺序里已确定）
+    if ai:
+        try:
+            ev_path = _dump_evidence_ledger(data, ai, qa, period, args.output_dir)
+            print(f"[ok] 证据链落盘: {ev_path}")
+        except Exception as e:
+            print(f"[warn] 证据链落盘失败: {e}", file=sys.stderr)
 
     # 月末自动生成月度总结：若今天是当月最后一天，则聚合全月生成月总结
     # 修复时序：必须在 update_index 之前生成，当天即可被 inject_summary_links 注入首页链接（原先晚一天）

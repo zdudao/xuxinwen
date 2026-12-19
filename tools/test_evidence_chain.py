@@ -54,7 +54,7 @@ def test_local():
         return
 
     # V1-1 稳定 ID 与字段打底
-    required = ["item_id", "group_id", "discovery_source", "discovery_url",
+    required = ["item_id", "event_id", "group_id", "discovery_source", "discovery_url",
                 "original_link", "source_type", "evidence_status",
                 "evidence_candidates", "risk_flags", "retrieved_at",
                 "event_at", "published_at", "announced_at", "discovery_time", "trend_time"]
@@ -177,6 +177,42 @@ def test_local():
     kfp = cd._extract_key_facts(pf)
     check("V2-2 无处罚字段→None", kfp["penalty"] is None, str(kfp.get("penalty")))
 
+    # ── V3：时间结构化 + evidence_sources + 中间产物落盘 + event_id ──
+    syn3 = ("<html><body><p>2026年9月3日，海口市一餐厅突发火灾。</p>"
+            "<p>经调查认定，焊渣引燃可燃物。</p>"
+            "<p>12月17日，官方通报了事故调查报告。</p></body></html>")
+    f3 = cd._extract_body(syn3, max_len=cd._FULL_TEXT_MAX)
+    t3 = cd._extract_times(f3)
+    check("V3-1 event_at 提取", t3["event_at"]["value"]
+          and "9月3日" in t3["event_at"]["value"], str(t3["event_at"]))
+    check("V3-1 announced_at 提取", t3["announced_at"]["value"]
+          and "17日" in t3["announced_at"]["value"], str(t3["announced_at"]))
+    check("V3-1 auto_extracted 标注",
+          t3["event_at"]["verification_status"] == "auto_extracted")
+    check("V3-1 找不到→unknown", cd._extract_times("无日期文本")["event_at"]["value"] == "")
+
+    d5 = {"date": "2026-12-20", "hh_mm": "10-00", "groups": [{"name": "监管", "items": [{
+        "title": "测试", "discovery_source": "百度热搜", "discovery_url": "https://baidu.com/s?wd=x",
+        "source_type": "topic", "evidence_candidates": [{
+            "source_name": "澎湃", "source_type": "media", "url": "https://thepaper.cn/1",
+            "verification_status": "media_domain"}],
+        "resolved_link": "https://thepaper.cn/1"}]}]}
+    es = cd._build_evidence_sources(d5["groups"][0]["items"][0])
+    check("V3-2 含 discovery 源", any(s["role"] == "discovery" for s in es))
+    check("V3-2 含 evidence 源",
+          any(s["role"] == "evidence" and s["source_type"] == "media" for s in es))
+    check("V3-2 resolved 标 selected", any(s.get("selected") for s in es))
+
+    import tempfile
+    tmp2 = tempfile.mkdtemp()
+    lp = cd._dump_evidence_ledger(
+        d5, {"stories": []}, {"passed": True, "summary": "通过", "evidence": {}}, 180, tmp2)
+    check("V3-3 落盘文件存在", os.path.exists(lp))
+    check("V3-3 含 item_id/anchor", "final_html_anchor" in open(lp, encoding="utf-8").read())
+
+    check("V3-4 event_id 格式",
+          h["event_id"].startswith("ev-") and len(h["event_id"]) == 15, h["event_id"])
+
 
 def test_live():
     """真实 Bing 反查 + 正文抓取：验证海口火灾终于拿到动火/焊渣材料。"""
@@ -211,6 +247,16 @@ def test_live():
     cand_titles = [x["title"] for x in qa["evidence"]["high_risk_candidate"]]
     check("live: QA 候选源列表含海口火灾",
           any("海口" in t for t in cand_titles), str(cand_titles))
+    evt_t = h.get("event_at") or {}
+    ann_t = h.get("announced_at") or {}
+    check("live: event_at=9月3日(auto_extracted)",
+          "9月3日" in evt_t.get("value", "")
+          and evt_t.get("verification_status") == "auto_extracted", str(evt_t))
+    check("live: announced_at=12月17日", "17日" in ann_t.get("value", ""), str(ann_t))
+    check("live: evidence_sources 已构建", bool(h.get("evidence_sources")),
+          str(len(h.get("evidence_sources") or [])))
+    check("live: trend_time 来自原始 HTML",
+          bool((h.get("trend_time") or {}).get("value")), str(h.get("trend_time")))
 
 
 def test_degraded_render():
