@@ -363,13 +363,15 @@ __COMMON_SENSE_ANCHORS__
 - 【生成层护栏·V4】以下七条与上面同等约束力：
   ① 【FACT 增量铁律】fact 必须包含标题之外的事实增量：优先取输入条目「关键事实」里的
      cause/finding/penalty/result 字段原文（改写压缩，不改数字与主体）；若关键事实全部为空，
-     只可复述标题并明确写「仅标题线索」，不得自行补事实。不得只把标题换个说法。
+     只可复述标题并明确写「仅标题信息，细节待核实」（不得写「无正文/仅标题线索」等系统术语），
+     不得自行补事实。不得只把标题换个说法。
   ② 【READ 三层分离】read 必须区分三层：来源事实（用「据报道/调查认定」起头，标明出处）、
      背景解释（行业/政策背景，不冒充本条事实）、作者研判（用「老许判断/意味着」起头）。
      禁止把预测写成已发生事实。
   ③ 【ACT 对象与阶段匹配】act 必须写明：适用对象（哪类门店/老板/供应商）+ 新闻所处阶段
      （预警/已发生/后续执行）+ 可核对动作。新闻处于「投产/计划」阶段不得写成「已上市可进货」；
-     处于「立案/调查」阶段不得写成「已处罚」。
+     处于「立案/调查」阶段不得写成「已处罚」；阶段不明时，ACT 只写核实动作
+     （如「向品牌方/供货商核实上市时间与本地供货情况」），不写进货决策。
   ④ 【同事件多栏目独立增量】同一事件在 stories 与 insights 中重复出现时，insights 不得复述
      stories 的 fact/read；必须给跨新闻的趋势判断、条件推演或后续观察指标。
   ⑤ 【研判跨新闻推演】insights 每块必须至少引用 2 条不同新闻做因果/对比/合流推演，
@@ -1304,6 +1306,31 @@ def _detail_label(it: dict) -> str:
     return "线索（无正文）"
 
 
+# ── 读者页术语净化：模型偶尔把 prompt 侧的材料等级术语抄进 fact/read/act，
+#    「仅标题线索/无正文」这类系统语言不能出现在读者可见文本里 ──
+_OPS_PHRASES = (
+    ("仅标题线索·无正文", "仅标题信息，细节待核实"),
+    ("仅标题线索，无正文", "仅标题信息，细节待核实"),
+    ("仅标题线索、无正文", "仅标题信息，细节待核实"),
+    ("仅标题线索", "仅标题信息，细节待核实"),
+    ("线索（无正文）", "仅标题信息，细节待核实"),
+    ("无正文", "细节待核实"),          # 兜底：长词组已先替换，剩下的裸词
+)
+
+
+def _reader_text(s: str) -> str:
+    """把内部运营术语转成读者能懂的表述（渲染层兜底，源头护栏①已同步改口径）。"""
+    out = str(s or "")
+    for k, v in _OPS_PHRASES:
+        out = out.replace(k, v)
+    return out
+
+
+def _href_of(it: dict) -> str:
+    """条目链接优先级：resolved_link（反查到的真实报道）> link（发现链接/搜索页）。"""
+    return (it.get("resolved_link") or "").strip() or (it.get("link") or "").strip()
+
+
 # ── V4-1：把 V2/V3 已采集的结构化字段喂给模型（只改输入格式，不动 AI_SYSTEM_PROMPT）──
 _KF_PROMPT_ORDER = ("cause", "finding", "penalty", "result", "rectification", "impact")
 _KF_PROMPT_MAX = 100        # 每个关键事实字段截断长度（控 token）
@@ -2085,9 +2112,9 @@ def render_daily(data: dict, ai: dict, period: int, output_dir: str = ".",
             parts.append(f"""  <div class="action-card reveal">
     <div class="ac-num">{esc(a.get('num', ''))}</div>
     <div class="ac-title">{esc(a.get('title', ''))}</div>
-    <div class="ac-seg"><span class="seg-lbl">现象</span><p>{md_bold(esc(a.get('phenomenon', '')))}</p></div>
-    <div class="ac-seg"><span class="seg-lbl">判断</span><p>{md_bold(esc(a.get('judgment', '')))}</p></div>
-    <div class="ac-seg"><span class="seg-lbl">动作</span><p>{md_bold(esc(a.get('action', '')))}</p></div>
+    <div class="ac-seg"><span class="seg-lbl">现象</span><p>{md_bold(esc(_reader_text(a.get('phenomenon', ''))))}</p></div>
+    <div class="ac-seg"><span class="seg-lbl">判断</span><p>{md_bold(esc(_reader_text(a.get('judgment', ''))))}</p></div>
+    <div class="ac-seg"><span class="seg-lbl">动作</span><p>{md_bold(esc(_reader_text(a.get('action', ''))))}</p></div>
   </div>
 """)
 
@@ -2110,13 +2137,13 @@ def render_daily(data: dict, ai: dict, period: int, output_dir: str = ".",
         idx += 1
         src_html = esc(it.get("source", ""))
         if it.get("link"):
-            link_html = f'<a class="s-title" href="{esc(it["link"])}" target="_blank" rel="noopener">{esc(it["title"])}</a>'
+            link_html = f'<a class="s-title" href="{esc(_href_of(it))}" target="_blank" rel="noopener">{esc(it["title"])}</a>'
         else:
             link_html = f'<span class="s-title">{esc(it["title"])}</span>'
         if seg:
-            fact = seg.get("fact", "")
-            read = seg.get("read", "")
-            act = seg.get("act", "")
+            fact = _reader_text(seg.get("fact", ""))
+            read = _reader_text(seg.get("read", ""))
+            act = _reader_text(seg.get("act", ""))
             fields = f"""    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">{md_bold(esc(fact))}</p></div>
     <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">{md_bold(esc(read))}</p></div>
     <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">{md_bold(esc(act))}</p></div>
@@ -2153,7 +2180,7 @@ def render_daily(data: dict, ai: dict, period: int, output_dir: str = ".",
       <div>
         {link_html}
         {risk_html}
-        <div class="s-src">{src_html}{f'<span class="sep">·</span><a href="{esc(it["link"])}" target="_blank" rel="noopener">原链</a>' if it.get("link") else ''}</div>
+        <div class="s-src">{src_html}{f'<span class="sep">·</span><a href="{esc(_href_of(it))}" target="_blank" rel="noopener">原链</a>' if _href_of(it) else ''}</div>
         {evt_html}
       </div>
     </div>

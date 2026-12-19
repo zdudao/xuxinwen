@@ -492,11 +492,42 @@ def test_period_resolve():
     check("index 同日归档指向新文件", 'html/2026-12-20/09-00.html' in content)
 
 
+def test_reader_layer():
+    """读者页术语净化 + 原链优先 resolved_link + find_prev_daily 路径行为。"""
+    # (a) _reader_text：系统术语转读者表述
+    check("净化: 仅标题线索+无正文",
+          cd._reader_text("某店开业，仅标题线索，无正文。") == "某店开业，仅标题信息，细节待核实。",
+          cd._reader_text("某店开业，仅标题线索，无正文。"))
+    check("净化: 裸「无正文」兜底",
+          "无正文" not in cd._reader_text("细节：无正文") and "细节待核实" in cd._reader_text("细节：无正文"))
+    check("净化: 正常文本不动",
+          cd._reader_text("调查认定焊渣引燃") == "调查认定焊渣引燃")
+    # (b) _href_of：resolved_link 优先，无则退 link
+    check("原链优先 resolved_link",
+          cd._href_of({"resolved_link": "https://thepaper.cn/x", "link": "https://baidu.com/s?wd=x"})
+          == "https://thepaper.cn/x")
+    check("无 resolved_link 退 link",
+          cd._href_of({"link": "https://baidu.com/s?wd=x"}) == "https://baidu.com/s?wd=x")
+    check("两者皆无返回空", cd._href_of({}) == "")
+    # (c) find_prev_daily：output_dir 里有历史才返回（生产=仓库根；隔离跑目录为空属正常）
+    import tempfile, pathlib
+    tmp = tempfile.mkdtemp()
+    prev = pathlib.Path(tmp) / "html" / "2026-12-20"
+    prev.mkdir(parents=True)
+    (prev / "05-03.html").write_text("<div>第 180 期</div>", encoding="utf-8")
+    check("find_prev_daily 找到上一期",
+          cd.find_prev_daily("2026-12-21", tmp) == "../2026-12-20/05-03.html",
+          cd.find_prev_daily("2026-12-21", tmp))
+    check("find_prev_daily 无历史返回空",
+          cd.find_prev_daily("2026-12-21", tempfile.mkdtemp()) == "")
+
+
 if __name__ == "__main__":
     test_local()
     test_degraded_render()
     test_v4_qa()
     test_period_resolve()
+    test_reader_layer()
     if "--live" in sys.argv:
         test_live()
     print("\n===== 回归测试结果 =====")
