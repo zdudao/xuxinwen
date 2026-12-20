@@ -1,8 +1,8 @@
 {
   "degraded": false,
-  "date": "2026-12-19",
-  "hh_mm": "15-17",
-  "model": "deepseek-flash",
-  "generated_at": "2026-12-20T06:20:18.551399+08:00",
+  "date": "2026-12-20",
+  "hh_mm": "15-26",
+  "model": "deepseek-chat",
+  "generated_at": "2026-12-20T15:27:23.827155+08:00",
   "note": "AI 三段式生成失败或 --skip-ai 时为真；发布前应检查此标记"
 }
