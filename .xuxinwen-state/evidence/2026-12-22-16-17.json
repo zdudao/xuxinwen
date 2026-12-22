@@ -1,0 +1,784 @@
+{
+  "date": "2026-12-22",
+  "hh_mm": "16-17",
+  "period": 182,
+  "items": [
+    {
+      "item_id": "it-ed3cd355e360",
+      "event_id": "ev-3fb427725bd0",
+      "group_id": "g-cdc0bde1",
+      "final_html_anchor": "#s01",
+      "title": "字节跳动 23.32 亿元上海徐汇再拿地，规划建筑面积超 10 万平方米",
+      "source_type": "media",
+      "evidence_status": "verified",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "IT之家",
+          "source_type": "media",
+          "url": "https://www.ithome.com/1/045/723.htm",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only",
+          "selected": true
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:16",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:16",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-17"
+      },
+      "key_facts": {
+        "cause": null,
+        "finding": null,
+        "penalty": null,
+        "rectification": null,
+        "result": null,
+        "impact": null,
+        "dates": []
+      },
+      "brief": "IT之家 12 月 22 日消息，上海市土地交易事务中心显示，汇智观云（上海）科技有限公司 12 月 21 日以 23.32 亿元的价格，获得上海市徐汇区 WS5 单元 188S-R-1、188S-R-3 地块。抖音集团（香港）有限公司持有北京字跳网络技术有限公司 100% 股权，而汇智观云（上海）科技有限公司为北京字跳网络技术有限公司全资子公司。字节跳动近年加快了在上海的布局：2026 年 11 月，位于杨浦滨江的抖音集团上海滨江中心启动，首批约 3500 名员工入驻；",
+      "full_text_len": 647
+    },
+    {
+      "item_id": "it-6f75a4887b77",
+      "event_id": "ev-eef860aec4a1",
+      "group_id": "g-48368cf4",
+      "final_html_anchor": "#s02",
+      "title": "耐克终止与杜兰特合作",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "抖音",
+          "source_type": "topic",
+          "url": "https://www.douyin.com/hot/2825313",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "突发重磅！耐克即刻终止与杜兰特合作，直接导火索曝光，红线不可触碰",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=46ccdbc2837c7ba7582822fb5fb0c563df9d120b538fbce799ed12884f1ca27bJmltdHM9MTc5Nzg5NzYwMA&ptn=3&ver=2&hsh=4&fclid=026b7af5-2730-6508-20a9-62c2261564f2&u=a1aHR0cHM6Ly93d3cuc29odS5jb20vYS8xMTE4MDMxNjE5XzEyMjAwNjgyMA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "突发重磅！耐克与杜兰特终止合作 且即刻生效 - 搜狐",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=e4efe46b873f3a4e8c781ba6a089ebd65d9868cf8bf303a6b4e8ece4fcfb2bb5JmltdHM9MTc5Nzg5NzYwMA&ptn=3&ver=2&hsh=4&fclid=026b7af5-2730-6508-20a9-62c2261564f2&u=a1aHR0cHM6Ly93d3cuc29odS5jb20vYS8xMTE4MDMxNTMzXzQ1ODcyMg&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "19年合作一朝终结！耐克为何与杜兰特闪电解约？|凯文-杜兰特|nba|凯文·杜兰特…",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=c5b97b9006e2f64391954701ad5ef43a4dedb04ec1f7c7c1f79b0bf993f6ba18JmltdHM9MTc5Nzg5NzYwMA&ptn=3&ver=2&hsh=4&fclid=026b7af5-2730-6508-20a9-62c2261564f2&u=a1aHR0cHM6Ly9rLnNpbmEuY29tLmNuL2FydGljbGVfNzg3OTk5NTkxMV8xZDVhZjMyMDcwNjgwM2I0NnIuaHRtbA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "耐克即刻解约杜兰特！19年终身合同作废，导火索竟是投资 rival 联赛|凯文-杜兰特|凯文·杜兰特…",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=8b276c21687243d4b5a33a4c4df0b7aa675176e02c534513d3635b45960f4099JmltdHM9MTc5Nzg5NzYwMA&ptn=3&ver=2&hsh=4&fclid=026b7af5-2730-6508-20a9-62c2261564f2&u=a1aHR0cHM6Ly9rLnNpbmEuY29tLmNuL2FydGljbGVfNzg3OTk5NTkxMV8xZDVhZjMyMDcwNjgwM2I0NnAuaHRtbA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "耐克终止与杜兰特合作，19年生涯合约告终_篮球新闻_懂球帝",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=80670eda1f5ac2ee2af5b8bc206325b8040a09a880b2e0c6d305ff0675d09febJmltdHM9MTc5Nzg5NzYwMA&ptn=3&ver=2&hsh=4&fclid=026b7af5-2730-6508-20a9-62c2261564f2&u=a1aHR0cHM6Ly9tLmRvbmdxaXVkaS5jb20veGlud2VuLzQ5MDY1MA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "耐克终止与杜兰特合作 - 抖音热榜 - 抖音",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=1d2f61c9624b66c12a80323b8fd818cdcd7556630a0981b8ae73aa719d89b66fJmltdHM9MTc5Nzg5NzYwMA&ptn=3&ver=2&hsh=4&fclid=026b7af5-2730-6508-20a9-62c2261564f2&u=a1aHR0cHM6Ly93d3cuZG91eWluLmNvbS9ob3QvMjgyNTMxMw&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:16",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:16",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-17"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：耐克终止与杜兰特合作｜来源：抖音（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-8c73791a7d5d",
+      "event_id": "ev-40f6a93f1d32",
+      "group_id": "g-bd81d422",
+      "final_html_anchor": "#s03",
+      "title": "邓炫疯疯、吴半饱等多位百万粉丝级吃播遭禁言，账号内吃播内容已清空，美食内容的流量逻辑要变了吗？",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "知乎",
+          "source_type": "topic",
+          "url": "https://www.zhihu.com/question/2118310835131111358",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "突发！多名百万粉丝网红被禁言，相关视频被清空_腾讯新闻",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=ca82db20b7d06cafdd2a6dc5d8aad9be45664615b236c4d303cf2689dc4fbab1JmltdHM9MTc5Nzg5NzYwMA&ptn=3&ver=2&hsh=4&fclid=01ee0e30-f8eb-686d-3002-1607f9db69ee&u=a1aHR0cHM6Ly9uZXdzLnFxLmNvbS9yYWluL2EvMjAyNjEyMjFBMEFRWEowMA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "多名百万粉丝吃播网红突遭禁言！“吴半饱”“邓炫疯疯”等账号内容被清 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=49a5fb3f5149ce05db31f2c6a2d067ca7fade92a2bb845bac6f18dfd1a23a8d5JmltdHM9MTc5Nzg5NzYwMA&ptn=3&ver=2&hsh=4&fclid=01ee0e30-f8eb-686d-3002-1607f9db69ee&u=a1aHR0cHM6Ly93d3cuc29odS5jb20vYS8xMTE3NzExODc3XzEyMjA5NDM4OA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "多名百万粉丝级的吃播网红遭禁言，账号内吃播内容已清空，账号包括“吴半饱”“邓炫疯疯…",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=51e407028458ba4b1fc0e3a1ef5708793c1c865c5d6a7018a9d83119ef870c18JmltdHM9MTc5Nzg5NzYwMA&ptn=3&ver=2&hsh=4&fclid=01ee0e30-f8eb-686d-3002-1607f9db69ee&u=a1aHR0cHM6Ly93d3cudGhlcGFwZXIuY24vbmV3c0RldGFpbF9mb3J3YXJkXzM0NzUyMDMz&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "邓炫疯疯、吴半饱等多位百万粉丝级吃播遭禁言，账号内吃播内容已清空，美食内容的流量逻辑要变了吗…",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=4054e933626829fbb5f214e313949383150f3c351c57a3ce92631a6803f58606JmltdHM9MTc5Nzg5NzYwMA&ptn=3&ver=2&hsh=4&fclid=01ee0e30-f8eb-686d-3002-1607f9db69ee&u=a1aHR0cHM6Ly93d3cuemhpaHUuY29tL3F1ZXN0aW9uLzIxMTgzMTA4MzUxMzExMTEzNTg&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "多名百万级粉丝吃播网红，遭禁言_大风号_凤凰网",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=55b5d0049a3b23da9bed9f157860d05949b4109fd1eb0ac8e7b3e19608095571JmltdHM9MTc5Nzg5NzYwMA&ptn=3&ver=2&hsh=4&fclid=01ee0e30-f8eb-686d-3002-1607f9db69ee&u=a1aHR0cHM6Ly9mZW5nLmlmZW5nLmNvbS9jLzh6MktzMFdNUXJt&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "多名百万粉丝级吃播网红，遭禁言|短视频_网易订阅",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=79ae82b8591a700512ca3a00294c229ef852f80a1559a24dd8e52f26181c281eJmltdHM9MTc5Nzg5NzYwMA&ptn=3&ver=2&hsh=4&fclid=01ee0e30-f8eb-686d-3002-1607f9db69ee&u=a1aHR0cHM6Ly93d3cuMTYzLmNvbS9keS9hcnRpY2xlL0xFTTc1N0EyMDUxNERHOTguaHRtbA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:16",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:16",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-17"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：邓炫疯疯、吴半饱等多位百万粉丝级吃播遭禁言，账号内吃播内容已清空，美食内容的流量逻辑要变了吗？｜来源：知乎（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-c3361b9d89d0",
+      "event_id": "ev-38e946d31053",
+      "group_id": "g-4a7f0aa0",
+      "final_html_anchor": "#s04",
+      "title": "冬至饺子店排队超11000桌",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "今日头条",
+          "source_type": "topic",
+          "url": "https://www.toutiao.com/trending/7721950145588216347/",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "北京一网红饺子店冬至排队超1.8万桌，有食客早起排号称“门口人挤人”|北京市|饺子馆…",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=d562be19d2c9dd52c72dab90f621d7da866cbbbeacc01f97f818af669a4e2a77JmltdHM9MTc5Nzg5NzYwMA&ptn=3&ver=2&hsh=4&fclid=27b4cd50-b707-622c-14a4-d567b68f634c&u=a1aHR0cHM6Ly9uZXdzLnNpbmEuY24vc2gvMjAyNi0xMi0yMi9kZXRhaWwtaW5rZXl0cnkxODU1NDg2LmQuaHRtbD92dD00&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "冬至金谷园排号超1万桌，店家称一天只能接待几百桌_新浪财经",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=bc078e6d7c4a6427a7657420db178c8912cace24dde0a91016db89760548fe95JmltdHM9MTc5Nzg5NzYwMA&ptn=3&ver=2&hsh=4&fclid=27b4cd50-b707-622c-14a4-d567b68f634c&u=a1aHR0cHM6Ly9jai5zaW5hLmNvbS5jbi9hcnRpY2xlcy92aWV3LzE2NDYwNTE4NTAvNjIxY2MyMGEwNDAwMW9xcHg&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "饺子店冬至排队超一万桌 接待能力有限请酌情取号",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=c029dd752a3a3244297ad49e517c14e41320ced134a015f1850f9150e47c35d8JmltdHM9MTc5Nzg5NzYwMA&ptn=3&ver=2&hsh=4&fclid=27b4cd50-b707-622c-14a4-d567b68f634c&u=a1aHR0cHM6Ly9uZXdzLmNoaW5hLmNvbS9zb2NpYWxnZC8xMDAwMDE2OS8yMDI2MTIyMi81MDA3MjY3My5odG1s&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "北京一饺子店冬至排队超一万桌！_大众新闻_大众新媒体大平台",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=008aed1fed56a4d3657adea18bf61e6bd274957e138dfe4127ba2d92603767b3JmltdHM9MTc5Nzg5NzYwMA&ptn=3&ver=2&hsh=4&fclid=27b4cd50-b707-622c-14a4-d567b68f634c&u=a1aHR0cHM6Ly9kenJiLmR6bmcuY29tL3ZpZGVvcy8wL05FV1MzOTA3ODIzQklLT1VWTElUQU9PVA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "北京一饺子店冬至排队超一万桌！ - 抖音",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=b14abac7e806730131b3199ada4013fbd0174db0c11f4f38e5629fc71c65c248JmltdHM9MTc5Nzg5NzYwMA&ptn=3&ver=2&hsh=4&fclid=27b4cd50-b707-622c-14a4-d567b68f634c&u=a1aHR0cHM6Ly93d3cuZG91eWluLmNvbS92aWRlby83NzIxOTc4NDY1Mjc2MjQ0OTkx&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "饺子店冬至排队超一万桌 “冬至吃饺子”成集体仪式，网友：“排到了约 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=09018374451412ec6db1958bbd1ca5258899f3c2b8012c915498c38d6ae285e4JmltdHM9MTc5Nzg5NzYwMA&ptn=3&ver=2&hsh=4&fclid=27b4cd50-b707-622c-14a4-d567b68f634c&u=a1aHR0cDovL20uc3poay5jb20vbmV3c18zMTgwODQ3MDIwNzAxNzcxNy5odG1s&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "alt",
+          "source_name": "百度热搜",
+          "source_type": "topic",
+          "url": "https://www.baidu.com/s?wd=%E9%A5%BA%E5%AD%90%E5%BA%97%E5%86%AC%E8%87%B3%E6%8E%92%E9%98%9F%E8%B6%85%E4%B8%80%E4%B8%87%E6%A1%8C",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:16",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:16",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-17"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：冬至饺子店排队超11000桌｜来源：今日头条（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-8d73ebf3e04b",
+      "event_id": "ev-b2f5b98283d8",
+      "group_id": "g-4a7f0aa0",
+      "final_html_anchor": "#s05",
+      "title": "火锅店女员工朝男顾客下跪",
+      "source_type": "topic",
+      "evidence_status": "no_candidate",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "微博",
+          "source_type": "topic",
+          "url": "https://s.weibo.com/weibo?q=%23%E7%81%AB%E9%94%85%E5%BA%97%E5%A5%B3%E5%91%98%E5%B7%A5%E6%9C%9D%E7%94%B7%E9%A1%BE%E5%AE%A2%E4%B8%8B%E8%B7%AA%23",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:16",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:16",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-17"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：火锅店女员工朝男顾客下跪｜来源：微博（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-82f743826c6d",
+      "event_id": "ev-15e002cf1625",
+      "group_id": "g-1aa9726f",
+      "final_html_anchor": "#s06",
+      "title": "花5000元刷恶意差评就能逼一家店关门，黑灰产链条如何掐断",
+      "source_type": "media",
+      "evidence_status": "verified",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "澎湃新闻",
+          "source_type": "media",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34756469",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only",
+          "selected": true
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:16",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:16",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-17"
+      },
+      "key_facts": {
+        "cause": {
+          "text": "在造谣引流引发大规模网络舆情时，甚至可能适用寻衅滋事罪。",
+          "source_span": "在造谣引流引发大规模网络舆情时，甚至可能适用寻衅滋事罪。",
+          "span_verified": true
+        },
+        "finding": {
+          "text": "吴沈括指出，司法认定存在两处显著难点： 一是犯罪主体认定——共犯通常要求行为人之间存在意思联络，可羊毛群模式下，派单者和接单者只是单向的任务分配，共同犯罪的意思联络并不明显，举证难度很大；",
+          "source_span": "吴沈括指出，司法认定存在两处显著难点： 一是犯罪主体认定——共犯通常要求行为人之间存在意思联络，可羊毛群模式下，派单者和接单者只是单向的任务分配，共同犯罪的意思联络并不明显，举证难度很大；",
+          "span_verified": true
+        },
+        "penalty": {
+          "text": "现行法律框架下，平台在诉讼中可以被法院责令提供发布者信息。",
+          "source_span": "现行法律框架下，平台在诉讼中可以被法院责令提供发布者信息。",
+          "span_verified": true
+        },
+        "rectification": {
+          "text": "一条差评只需要几块钱，花5000块钱批量刷差评，就能让一家投入60万的新店，在短短四个月内，从日入过万走到关门停业。",
+          "source_span": "一条差评只需要几块钱，花5000块钱批量刷差评，就能让一家投入60万的新店，在短短四个月内，从日入过万走到关门停业。",
+          "span_verified": true
+        },
+        "result": {
+          "text": "二是损失量化——恶意差评造成的损失是间接的、累积的，订单流失、评分下降导致的流量降权、潜在客户被劝退，都很难精准归因到某一条差评上，证明起来同样困难。",
+          "source_span": "二是损失量化——恶意差评造成的损失是间接的、累积的，订单流失、评分下降导致的流量降权、潜在客户被劝退，都很难精准归因到某一条差评上，证明起来同样困难。",
+          "span_verified": true
+        },
+        "impact": {
+          "text": "中国互联网协会研究中心副主任、北京师范大学法学院教授吴沈括介绍，类似行为可能涉及多个罪名：最直接的是损害商业信誉、商品声誉罪，构成要件是捏造并散布虚伪事实；",
+          "source_span": "中国互联网协会研究中心副主任、北京师范大学法学院教授吴沈括介绍，类似行为可能涉及多个罪名：最直接的是损害商业信誉、商品声誉罪，构成要件是捏造并散布虚伪事实；",
+          "span_verified": true
+        },
+        "dates": []
+      },
+      "brief": "在造谣引流引发大规模网络舆情时，甚至可能适用寻衅滋事罪。吴沈括指出，司法认定存在两处显著难点： 一是犯罪主体认定——共犯通常要求行为人之间存在意思联络，可羊毛群模式下，派单者和接单者只是单向的任务分配，共同犯罪的意思联络并不明显，举证难度很大；现行法律框架下，平台在诉讼中可以被法院责令提供发布者信息。二是损失量化——恶意差评造成的损失是间接的、累积的，订单流失、评分下降导致的流量降权、潜在客户被劝退，都很难精准归因到某一条差评上，证明起来同样困难。",
+      "full_text_len": 2181
+    },
+    {
+      "item_id": "it-9726d15a63c3",
+      "event_id": "ev-80cce5549b0b",
+      "group_id": "g-1aa9726f",
+      "final_html_anchor": "#s07",
+      "title": "外卖“三国杀”，美团份额又悄悄回来了？",
+      "source_type": "media",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "华尔街见闻",
+          "source_type": "media",
+          "url": "https://wallstreetcn.com/articles/3788597",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:16",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:16",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-17"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：外卖“三国杀”，美团份额又悄悄回来了？｜来源：华尔街见闻（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-efd2030a913f",
+      "event_id": "ev-1188ee153325",
+      "group_id": "g-5ef132a5",
+      "final_html_anchor": "#s08",
+      "title": "言短意长｜又见农贸集市搬进政府大院，“复制”中有三点应把握",
+      "source_type": "media",
+      "evidence_status": "verified",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "澎湃新闻",
+          "source_type": "media",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34754142",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only",
+          "selected": true
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:16",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:16",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-17"
+      },
+      "key_facts": {
+        "cause": {
+          "text": "在高田镇之前，黑龙江省齐齐哈尔市依安县新发乡11月已经将乡村大集迁入政府大院，并在全网引发刷屏式传播。",
+          "source_span": "在高田镇之前，黑龙江省齐齐哈尔市依安县新发乡11月已经将乡村大集迁入政府大院，并在全网引发刷屏式传播。",
+          "span_verified": true
+        },
+        "finding": null,
+        "penalty": null,
+        "rectification": null,
+        "result": {
+          "text": "微信公众号资溪组工微讯 图 高田镇人民政府方面称，此前，高田镇集市设在316国道沿线，人车混行极易造成交通拥堵，存在较大安全隐患。",
+          "source_span": "微信公众号资溪组工微讯 图 高田镇人民政府方面称，此前，高田镇集市设在316国道沿线，人车混行极易造成交通拥堵，存在较大安全隐患。",
+          "span_verified": true
+        },
+        "impact": {
+          "text": "院子有多大、消防通道是否畅通、周边住户会不会受影响？",
+          "source_span": "院子有多大、消防通道是否畅通、周边住户会不会受影响？",
+          "span_verified": true
+        },
+        "dates": [
+          {
+            "text": "12月2日",
+            "source_span": "12月2日",
+            "span_verified": true
+          }
+        ]
+      },
+      "brief": "在高田镇之前，黑龙江省齐齐哈尔市依安县新发乡11月已经将乡村大集迁入政府大院，并在全网引发刷屏式传播。微信公众号资溪组工微讯 图 高田镇人民政府方面称，此前，高田镇集市设在316国道沿线，人车混行极易造成交通拥堵，存在较大安全隐患。",
+      "full_text_len": 1304
+    }
+  ],
+  "qa": {
+    "passed": false,
+    "summary": "待人工确认",
+    "evidence": {
+      "high_risk_total": 0,
+      "high_risk_unverified": [],
+      "high_risk_candidate": [],
+      "fields": {
+        "total": 8,
+        "verified": 3,
+        "candidate_only": 0,
+        "no_candidate": 1,
+        "fetch_failed": 4,
+        "body_empty": 0,
+        "title_only": 0,
+        "with_full_text": 3,
+        "time_complete": 0,
+        "source_types": {
+          "media": 4,
+          "topic": 4
+        },
+        "key_facts_total": 9,
+        "key_facts_verified": 9,
+        "event_id_coverage": 8,
+        "with_evidence_sources": 8,
+        "with_candidates": 3,
+        "with_selected": 3,
+        "source_roles": {
+          "discovery": 8,
+          "evidence": 18,
+          "alt": 1
+        },
+        "time_auto_extracted": 0,
+        "time_verified": 16,
+        "time_unknown": 24
+      },
+      "fact_repeat": [],
+      "act_blacklist_hits": []
+    }
+  }
+}
