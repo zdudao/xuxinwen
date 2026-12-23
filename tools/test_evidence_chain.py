@@ -656,12 +656,12 @@ def test_d10_number_provenance():
 
     # (e2) act/action 豁免作者设定的动作阈值/时间窗，但不豁免无出处金额
     e2 = copy.deepcopy(base)
-    e2["stories"][0]["act"] = "租售比超过20%的门店核对近30天流水，延长10至15分钟出餐"
+    e2["stories"][0]["act"] = "租售比超过20%或流水不足3倍月租的门店核对近30天流水，延长10到15分钟出餐"
     e2["actions"] = [{"phenomenon": "甲店投资120万元", "judgment": "需关注3条变化",
                       "action": "近12个月逐项比对，损失超88万元的报警"}]
     iss = cd.check_number_provenance(d, e2)
     check("D10 act/action 放行动作阈值与时间窗", not any(
-        i["token"] in ("20%", "30天", "10", "12个") for i in iss))
+        i["token"] in ("20%", "3倍", "30天", "10", "12个") for i in iss))
     check("D10 act/action 无出处金额仍被抓", any(
         i["field"] == "actions[0].action" and i["token"] == "88万元" for i in iss))
 
@@ -675,6 +675,80 @@ def test_d10_number_provenance():
                                      i["token"] == "S2026M0156V" for i in iss))
 
 
+def test_d11_candidate_relevance():
+    """D11：候选证据主题相关性校验，剔除 Bing 跑题页面、不误伤换说法报道。"""
+    bad1 = ("保定277平房120万就卖",
+            "教育部关于印发《普通高等学校本科教育教学审核评估实施方案（2021—2025年）》的通知")
+    bad2 = ("到底是谁设计这种停车位啊",
+            "网易邮箱大师登陆公司邮箱显示服务器验证失败? - 知乎")
+    good1 = ("追觅部分产品在京东近半价清仓",
+             "注资纾困后，京东火速上线追觅全产品包销放价专区_腾讯新闻")
+    good2 = ("外资集体出手上海“扫楼”？更多外资“正积极寻找机会”",
+             "外资集体出手上海扫楼 更多外资正积极寻找机会")
+    check("D11 剔除房屋话题→教育部错配", not cd._candidate_relevance(*bad1)["relevant"])
+    check("D11 剔除停车位→网易邮箱错配", not cd._candidate_relevance(*bad2)["relevant"])
+    check("D11 保留追觅/京东换说法报道", cd._candidate_relevance(*good1)["relevant"])
+    check("D11 保留同题报道", cd._candidate_relevance(*good2)["relevant"])
+
+    # 用桩 HTML 验证 _search_candidates 实际过滤与统计
+    class _Resp:
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def read(self, _n=None):
+            return (b'<li class="b_algo"><h2><a href="https://www.moe.gov.cn/1">'
+                    + bad1[1].encode("utf-8")
+                    + b'</a></h2></li>'
+                    + b'<li class="b_algo"><h2><a href="https://news.qq.com/2">'
+                    + "保定277平房120万就卖，引发本地热议".encode("utf-8")
+                    + b'</a></h2></li>')
+    orig = cd.urllib.request.urlopen
+    cd.urllib.request.urlopen = lambda *a, **kw: _Resp()
+    try:
+        st = {}
+        cands = cd._search_candidates(bad1[0], stat=st)
+        check("D11 搜索候选只留相关项", len(cands) == 1 and "保定" in cands[0]["source_name"])
+        check("D11 统计剔除跑题数", st.get("mismatch") == 1)
+        check("D11 候选留痕相关性理由", cands[0].get("relevance_reason") == "字面重合")
+    finally:
+        cd.urllib.request.urlopen = orig
+
+
+def test_d12_insight_blocks():
+    """D12：五块研判固定栏目，护栏清空或 AI 漏块时补显式占位、不编造事实。"""
+    import re
+    import tempfile
+    d = {"date": "2026-12-23", "hh_mm": "10-00", "degraded": False, "total": 1,
+         "groups": [{"name": "g", "count": 1, "items": [{
+             "title": "甲店开业调查", "link": "https://thepaper.cn/1", "source": "澎湃",
+             "evidence_status": cd.EVIDENCE_VERIFIED, "risk_flags": [],
+             "full_text": "甲店开业调查，客流较上周增长。"}]}],
+         "rss_items": []}
+    full = [{"title": t, "content": "甲店开业调查，客流增长，影响周边门店，接下来看续租率。",
+             "trend_type": "单点推演", "next_watch": ["续租率"]}
+            for t in cd._INSIGHT_TITLES]
+    ai = {"headline": "甲店开业", "signals": [], "actions": [], "stories": [],
+          "insights": full}
+    out = cd.render_daily(d, ai, 183, tempfile.mkdtemp(), {})
+    check("D12 五块齐全时渲染 5 块", len(re.findall(r'<div class="insight-block', out)) == 5)
+    check("D12 五块齐全无占位", "本期该维度缺乏足够的正文材料支撑" not in out)
+    check("D12 无占位记录", d.get("insight_placeholder_titles") == [])
+
+    # AI 漏块且无上游 ai_blocks → 补 3 块显式占位
+    ai2 = dict(ai, insights=full[:2])
+    d2 = copy.deepcopy(d)
+    out2 = cd.render_daily(d2, ai2, 183, tempfile.mkdtemp(), {})
+    check("D12 漏块仍渲染 5 块", len(re.findall(r'<div class="insight-block', out2)) == 5)
+    check("D12 补显式占位文案", out2.count("本期该维度缺乏足够的正文材料支撑") == 3)
+    check("D12 占位标题留痕", d2.get("insight_placeholder_titles") == list(cd._INSIGHT_TITLES[2:]))
+    titles = re.findall(r'<div class="insight-block[^>]*>\s*<h3>([^<]+)', out2)
+    check("D12 栏目顺序固定", titles == list(cd._INSIGHT_TITLES))
+
+    q = cd.qa_report(d, ai2, [])
+    c = next((x for x in q["checks"] if x["name"] == "研判五块完整性"), {})
+    check("D12 QA 记录缺块与补占位",
+          c.get("ok") is False and "渲染补占位" in c.get("detail", ""))
+
+
 if __name__ == "__main__":
     test_local()
     test_degraded_render()
@@ -683,6 +757,8 @@ if __name__ == "__main__":
     test_reader_layer()
     test_evidence_trust_and_order()
     test_d10_number_provenance()
+    test_d11_candidate_relevance()
+    test_d12_insight_blocks()
     if "--live" in sys.argv:
         test_live()
     print("\n===== 回归测试结果 =====")

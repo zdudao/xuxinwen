@@ -712,6 +712,7 @@ def _dump_evidence_ledger(data: dict, ai: dict, qa: dict, period: int,
         "items": [],
         "qa": {"passed": qa.get("passed"), "summary": qa.get("summary"),
                "evidence": qa.get("evidence", {})},
+        "insight_placeholder_titles": data.get("insight_placeholder_titles", []),
     }
     for i, it in enumerate(flat_items, 1):
         ledger["items"].append({
@@ -814,10 +815,64 @@ def _is_doc_url(url: str) -> bool:
     return path.endswith(_DOC_EXTS)
 
 
-def _search_candidates(title: str, max_n: int = 6) -> list:
+# D11：候选证据主题相关性校验（Bing 精确短语仍可能返回完全跑题的页面）
+_CAND_STOP_TERMS = {
+    "公司", "有限", "发布", "通知", "关于", "印发", "方案", "实施", "新闻", "报道",
+    "转载", "最新", "消息", "回应", "表示", "什么", "怎么", "为何", "到底", "是谁",
+    "这种", "一个", "部分", "产品", "相关", "平台", "官网", "首页", "问题", "失败",
+    "显示", "解决", "办法", "教程", "服务器", "邮箱", "大师", "中心", "工作", "管理",
+    "服务", "中国", "全国", "市场", "企业", "行业", "年度", "今日", "昨天", "已经",
+    "正在", "可以", "需要", "不会", "没有", "之后", "之前", "以及", "通过", "进行",
+    "成为", "方面", "情况", "数据", "报告", "登陆", "登录", "设置", "知乎", "经验",
+}
+_CAND_MIN_TERM = 2
+_CAND_MAX_TERM = 6
+
+
+def _cand_common_terms(a: str, b: str) -> list:
+    """两标题共有的 2~6 字连续汉字/字母数字串（排除停用词与纯数字）。"""
+    na, nb = _norm_title(a), _norm_title(b)
+    if not na or not nb:
+        return []
+    found = set()
+    for n in range(_CAND_MIN_TERM, _CAND_MAX_TERM + 1):
+        sa = {na[i:i + n] for i in range(len(na) - n + 1)}
+        sb = {nb[i:i + n] for i in range(len(nb) - n + 1)}
+        for t in sa & sb:
+            if t not in _CAND_STOP_TERMS and not t.isdigit():
+                found.add(t)
+    # 去掉被更长公共串包含的短串，保留最高辨识度的实体
+    out = [t for t in found if not any(t != u and t in u for u in found)]
+    return sorted(out, key=lambda x: -len(x))
+
+
+def _candidate_relevance(title: str, cand_title: str) -> dict:
+    """判断搜索候选标题与新闻标题是否指向同一主题，返回 {relevant, score, reason}。
+
+    三条可解释路径（任一命中即判相关）：
+      1. 字面高度重合：二元组 Jaccard ≥ 0.25 且共享 ≥ 4 个二元组；
+      2. 双实体锚点：共享 ≥ 2 个非停用实体词（如「京东」「追觅」换说法报道）；
+      3. 单强锚点 + 字面重合：共享 ≥ 1 个 ≥3 字专名且共享 ≥ 2 个二元组。
+    """
+    na, nb = _norm_title(title), _norm_title(cand_title)
+    ba, bb = _bigrams(na), _bigrams(nb)
+    shared = len(ba & bb)
+    jac = shared / len(ba | bb) if (ba | bb) else 0.0
+    terms = _cand_common_terms(title, cand_title)
+    r1 = shared >= 4 and jac >= 0.25
+    r2 = len(terms) >= 2
+    r3 = bool(terms) and max(len(t) for t in terms) >= 3 and shared >= 2
+    relevant = r1 or r2 or r3
+    reason = ("字面重合" if r1 else "双实体锚点" if r2 else "强锚点+字面"
+              if r3 else "主题不相关")
+    return {"relevant": relevant, "score": round(min(1.0, jac + 0.15 * min(len(terms), 5)), 3),
+            "reason": reason, "terms": terms[:5]}
+
+
+def _search_candidates(title: str, max_n: int = 6, stat: dict = None) -> list:
     """Bing 精确短语搜索（标题原文加引号），返回候选证据列表。
-    候选按来源类型排序：official > media > topic，不自动采信首条。
-    任何异常返回空列表（由调用方标记 no_candidate）。"""
+    D11：先用 _candidate_relevance 剔除主题跑题的候选，再按来源类型排序
+    official > media > topic，不自动采信首条；任何异常返回空列表（no_candidate）。"""
     if not title:
         return []
     q = f'"{title}"'  # 精确短语：实测比 site: 有效得多
@@ -840,6 +895,11 @@ def _search_candidates(title: str, max_n: int = 6) -> list:
         name = re.sub(r"<[^>]+>", "", m.group(2))
         name = html_mod.unescape(name).strip()
         dom = _domain_of(link)
+        rel = _candidate_relevance(title, name)
+        if not rel["relevant"]:
+            if stat is not None:
+                stat["mismatch"] = stat.get("mismatch", 0) + 1
+            continue
         # 来源类型判定：完整主机名白名单优先（避免三段域名永不命中）
         if _domain_in(link, _OFFICIAL_DOMAINS):
             stype, ver = "official", "official_domain"
@@ -861,6 +921,8 @@ def _search_candidates(title: str, max_n: int = 6) -> list:
             "domain": dom,
             "published_at": pub_at,
             "match_reason": "标题精确短语匹配",
+            "relevance_score": rel["score"],
+            "relevance_reason": rel["reason"],
             "verification_status": ver,  # 仅标记域名可信度，不代表正文已核实
         })
     # official > media > topic
@@ -875,7 +937,8 @@ def resolve_topic_evidence(data: dict, enable_search: bool = True) -> dict:
     - 普通话题：只产候选 candidate_only
     - 失败：no_candidate
     返回统计 {topics, with_candidates, verified, high_risk}。"""
-    stat = {"topics": 0, "with_candidates": 0, "official_candidate": 0, "high_risk": 0}
+    stat = {"topics": 0, "with_candidates": 0, "official_candidate": 0,
+            "high_risk": 0, "mismatch": 0}
     for g in data.get("groups", []):
         for it in g["items"]:
             if it.get("source_type") != "topic":
@@ -887,7 +950,7 @@ def resolve_topic_evidence(data: dict, enable_search: bool = True) -> dict:
             if not enable_search:
                 it["evidence_status"] = EVIDENCE_NO_CANDIDATE
                 continue
-            cands = _search_candidates(it.get("title", ""))
+            cands = _search_candidates(it.get("title", ""), stat=stat)
             it["evidence_candidates"] = cands
             if not cands:
                 it["evidence_status"] = EVIDENCE_NO_CANDIDATE
@@ -1756,10 +1819,10 @@ def _action_standard_tokens(text: str) -> set:
     不应按「新闻出处」判错；金额/数量/主体事实数字仍须逐字有出处。
     """
     out = set()
-    win = r"(?<![0-9])\d+(?:\.\d+)?\s*(?:%|％|天|周|个月|个?月|小时|分钟)"
+    win = r"(?<![0-9])\d+(?:\.\d+)?\s*(?:%|％|倍|天|周|个月|个?月|小时|分钟)"
     for m in re.finditer(win, text or ""):
         out |= _extract_num_tokens(m.group(0))
-    for m in re.finditer(r"(?<![0-9])(\d+)\s*至\s*\d+\s*(?:分钟|天|周|个月|小时)", text or ""):
+    for m in re.finditer(r"(?<![0-9])(\d+)\s*(?:至|到)\s*\d+\s*(?:分钟|天|周|个月|小时)", text or ""):
         out.add(m.group(1))
     return out
 
@@ -2108,6 +2171,14 @@ def qa_report(data: dict, ai: dict, issues: list) -> dict:
     checks.append({"name": "研判 next_watch 完整性", "ok": True,
                    "detail": f"{nw_cnt}/{max(5, len(ins))} 块有 next_watch"})
 
+    # (g) D12：研判五块完整性（渲染层补占位兜底，此处如实记录 AI 实际产出）
+    got_titles = [b.get("title") for b in ins
+                  if b.get("title") in _INSIGHT_TITLES and (b.get("content") or "").strip()]
+    missing_titles = [t for t in _INSIGHT_TITLES if t not in got_titles]
+    checks.append({"name": "研判五块完整性", "ok": not missing_titles,
+                   "detail": ("5/5 块齐全" if not missing_titles else
+                              f"AI 仅产出 {len(got_titles)}/5；渲染补占位：{'、'.join(missing_titles)}")})
+
     return {
         "passed": not hard_fail,
         "checks": checks,
@@ -2359,6 +2430,24 @@ def render_daily(data: dict, ai: dict, period: int, output_dir: str = ".",
             b["next_watch"] = src_b["next_watch"]
         if "trend_type" not in b and src_b.get("trend_type"):
             b["trend_type"] = src_b["trend_type"]
+    # D12：五块研判为固定栏目，护栏整块删除或 AI 漏块时补显式占位，
+    # 不静默消失、不编造事实；并按 _INSIGHT_TITLES 固定栏目顺序输出。
+    have_titles = {b.get("title") for b in insight_blocks}
+    placeholder_titles = []
+    for t in _INSIGHT_TITLES:
+        if t not in have_titles:
+            placeholder_titles.append(t)
+            insight_blocks.append({
+                "title": t,
+                "content": "本期该维度缺乏足够的正文材料支撑，暂不作判断；以官方通报与后续核实为准。",
+                "trend_type": "单点推演",
+                "next_watch": [],
+                "placeholder": True,
+            })
+    insight_blocks.sort(
+        key=lambda b: _INSIGHT_TITLES.index(b["title"])
+        if b.get("title") in _INSIGHT_TITLES else 99)
+    data["insight_placeholder_titles"] = placeholder_titles
     if insight_blocks:
         parts.append('  <section class="sec-head reveal" aria-label="老许研判"><span class="en">Insight</span><h2>老许研判</h2></section>\n')
         for b in insight_blocks:
@@ -3774,7 +3863,8 @@ def main() -> int:
     if not args.skip_ai:
         ev_stat = resolve_topic_evidence(data, enable_search=not args.no_fetch)
         print(f"[ok] 话题证据解析: 话题{ev_stat['topics']}条, 候选{ev_stat['with_candidates']}条, "
-              f"高风险{ev_stat['high_risk']}条, 官方候选{ev_stat['official_candidate']}条")
+              f"高风险{ev_stat['high_risk']}条, 官方候选{ev_stat['official_candidate']}条, "
+              f"剔除跑题{ev_stat['mismatch']}条")
 
     # 正文补给（V1-3）：话题先补原链再抓正文；抓不到显式标记，不用线索冒充正文
     if not args.skip_ai:
