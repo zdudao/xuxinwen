@@ -522,12 +522,91 @@ def test_reader_layer():
           cd.find_prev_daily("2026-12-21", tempfile.mkdtemp()) == "")
 
 
+def test_evidence_trust_and_order():
+    """P0 来源可信度 + 留痕 + 研判术语净化 + 采集脚本边界回归。"""
+    # (a) 域名与三段白名单
+    check("主域: com.cn 二级后缀取三段",
+          cd._domain_of("https://www.people.com.cn/n1/1.html") == "people.com.cn",
+          cd._domain_of("https://www.people.com.cn/n1/1.html"))
+    check("白名单: people.com.cn 命中官方",
+          cd._domain_in("https://www.people.com.cn/n1/1.html", cd._OFFICIAL_DOMAINS))
+    check("白名单: news.qq.com 命中媒体",
+          cd._domain_in("https://news.qq.com/rain/a/1", cd._MEDIA_DOMAINS))
+    check("白名单: samr.gov.cn 命中官方",
+          cd._domain_in("https://www.samr.gov.cn/zw/1.html", cd._OFFICIAL_DOMAINS))
+    check("白名单: 防子串误伤 evilpeople.com.cn",
+          not cd._domain_in("https://evilpeople.com.cn/a", cd._OFFICIAL_DOMAINS))
+    check("未知域名不再默认 media",
+          cd._source_type("", "https://unknown-news.example.org/a") == "unverified",
+          cd._source_type("", "https://unknown-news.example.org/a"))
+
+    # (b) 抓到正文 ≠ 来源可信
+    orig = cd._fetch_article_brief
+    body = "这是一段测试正文，讲的是某企业宣布调整门店价格策略并且连续七天开展客流统计。" * 4
+    cd._fetch_article_brief = lambda url, max_len=None: body
+    try:
+        d_unk = {"date": "2026-12-23", "groups": [{"name": "t", "count": 1, "items": [{
+            "title": "某品牌调整价格", "link": "https://unknown-news.example.org/a/1",
+            "source": "某未知站点", "source_type": "unverified",
+            "discovery_source": "某未知站点", "discovery_url": "https://unknown-news.example.org/a/1",
+            "evidence_status": cd.EVIDENCE_TITLE_ONLY, "risk_flags": [],
+            "summary": "", "brief": "", "full_text": ""}]}]}
+        cd.enrich_briefs(d_unk, enable_fetch=True)
+        it_u = d_unk["groups"][0]["items"][0]
+        check("未知域名正文= candidate_only(不升 verified)",
+              it_u["evidence_status"] == cd.EVIDENCE_CANDIDATE, it_u["evidence_status"])
+        check("未知域名 body_fetched=True / source_verified=False",
+              it_u.get("body_fetched") is True and it_u.get("source_verified") is False)
+        check("未知域名证据数组含 role=evidence 且 selected",
+              any(s.get("role") == "evidence" and s.get("selected")
+                  for s in it_u.get("evidence_sources", [])))
+
+        d_off = {"date": "2026-12-23", "groups": [{"name": "t", "count": 1, "items": [{
+            "title": "某监管发布通告", "link": "https://www.people.com.cn/n1/1.html",
+            "source": "人民网", "source_type": "official",
+            "discovery_source": "人民网", "discovery_url": "https://www.people.com.cn/n1/1.html",
+            "evidence_status": cd.EVIDENCE_TITLE_ONLY, "risk_flags": [],
+            "summary": "", "brief": "", "full_text": ""}]}]}
+        cd.enrich_briefs(d_off, enable_fetch=True)
+        it_o = d_off["groups"][0]["items"][0]
+        check("三段官方域名正文= verified",
+              it_o["evidence_status"] == cd.EVIDENCE_VERIFIED, it_o["evidence_status"])
+        check("三段官方域名 source_verified=True", it_o.get("source_verified") is True)
+        check("直接抓取媒体文章新增 role=evidence",
+              any(s.get("role") == "evidence" and s.get("selected")
+                  for s in it_o.get("evidence_sources", [])))
+    finally:
+        cd._fetch_article_brief = orig
+
+    # (c) insights 渲染过 _reader_text
+    import tempfile
+    d_r = {"date": "2026-12-23", "hh_mm": "10-00", "degraded": False, "total": 1,
+           "groups": [{"name": "t", "count": 1, "items": [{
+               "title": "某店开业调查", "link": "https://thepaper.cn/1",
+               "source": "澎湃", "evidence_status": cd.EVIDENCE_VERIFIED,
+               "risk_flags": [], "full_text": "某店开业调查。"}]}],
+           "rss_items": []}
+    ai_r = {"headline": "某店开业", "signals": [], "actions": [], "stories": [],
+            "insights": [{"title": "核心热点态势", "content": "某店开业，只有标题线索，细节待核实。",
+                          "trend_type": "单点推演", "next_watch": ["开业客流"]}]}
+    out = cd.render_daily(d_r, ai_r, 183, tempfile.mkdtemp(), {})
+    check("研判渲染不再输出内部术语",
+          "只有标题线索" not in out and "仅标题信息，细节待核实" in out)
+
+    # (d) 采集脚本边界
+    sp = open(os.path.join(os.path.dirname(cd.__file__), "vertical_spider.py"),
+              encoding="utf-8").read()
+    check("vertical_spider 缺依赖非零退出", "sys.exit(1)" in sp)
+    check("vertical_spider CDATA 防 ]]> 断裂", "]]]]><![CDATA[>" in sp)
+
+
 if __name__ == "__main__":
     test_local()
     test_degraded_render()
     test_v4_qa()
     test_period_resolve()
     test_reader_layer()
+    test_evidence_trust_and_order()
     if "--live" in sys.argv:
         test_live()
     print("\n===== 回归测试结果 =====")

@@ -38,7 +38,7 @@ import urllib.parse
 # ─────────────────────────────────────────────────────────────
 import hashlib
 
-# 高风险类别关键词：命中即打 risk_flags，触发发布闸门
+# 高风险类别关键词：命中即打 risk_flags，触发高风险证据闸门（非发布阻断）
 _HIGH_RISK_RULES = {
     "食品安全": ("食安", "食品", "猪肉", "肉类", "餐饮", "食物中毒", "添加剂", "过期", "变质"),
     "消防安全": ("火灾", "消防", "起火", "动火", "爆炸", "燃", "疏散", "逃生"),
@@ -112,27 +112,57 @@ def _classify_risk(title: str) -> list:
     return [cat for cat, kws in _HIGH_RISK_RULES.items() if any(k in title for k in kws)]
 
 
+def _host_of(url_or_host: str) -> str:
+    """提取纯主机名（去协议、路径、端口、www.），供白名单精确匹配。"""
+    s = (url_or_host or "").strip().lower()
+    m = re.match(r"https?://([^/]+)", s)
+    host = m.group(1) if m else s
+    host = host.split("/")[0].split("?")[0].split(":")[0]
+    if host.startswith("www."):
+        host = host[4:]
+    return host
+
+
+def _domain_in(url_or_host: str, whitelist: tuple) -> bool:
+    """白名单匹配：主机名等于白名单项或为其子域。
+
+    修原先「_domain_of 取最后两段 + 子串 in」导致的确定性失效：
+    people.com.cn / news.qq.com / sina.com.cn 等三段白名单项永远匹配不上。
+    """
+    host = _host_of(url_or_host)
+    if not host:
+        return False
+    return any(host == d or host.endswith("." + d) for d in whitelist)
+
+
 def _domain_of(url: str) -> str:
-    """从 URL 提取主域名（去掉 www.）。"""
-    m = re.match(r"https?://([^/]+)", url or "")
-    if not m:
+    """从 URL 提取可展示主域（处理 com.cn 等二级公共后缀）。
+
+    白名单可信度判定一律走 _domain_in，不要只用本函数返回值做子串判断。
+    """
+    host = _host_of(url)
+    if not host:
         return ""
-    host = m.group(1).lower()
     parts = host.split(".")
-    # 取最后两段作为主域（co.com.cn 等少数情况不完美，够用）
+    if (len(parts) >= 3 and parts[-2] in ("com", "net", "org", "gov", "edu", "ac")
+            and parts[-1] == "cn"):
+        return ".".join(parts[-3:])
     return ".".join(parts[-2:]) if len(parts) >= 2 else host
 
 
 def _source_type(source: str, url: str) -> str:
-    """来源类型：official / media / topic。话题源名命中优先，其次域名白名单。"""
+    """来源类型：official / media / topic / unverified。
+
+    话题源名命中优先，其次按完整主机名匹配白名单；
+    **未知域名不再默认 media**，避免把未核实来源当权威媒体。
+    """
     if any(t in source for t in ("微博", "百度", "贴吧", "知乎", "头条", "抖音", "小红书")):
         return "topic"
-    dom = _domain_of(url)
-    if any(d in dom for d in _OFFICIAL_DOMAINS):
+    if _domain_in(url, _OFFICIAL_DOMAINS):
         return "official"
-    if any(d in dom for d in _MEDIA_DOMAINS):
+    if _domain_in(url, _MEDIA_DOMAINS):
         return "media"
-    return "media"  # 未知域名按媒体处理（至少不是话题）
+    return "unverified"
 
 
 def parse_trendradar(html_text: str) -> dict:
@@ -630,11 +660,38 @@ def _build_evidence_sources(it: dict) -> list:
             "published_at": _t(c.get("published_at", "")),
             "verification_status": c.get("verification_status", ""),
         })
-    if it.get("resolved_link"):
-        for s in out:
-            if s["url"] == it["resolved_link"]:
-                s["selected"] = True
-                break
+    resolved = it.get("resolved_link")
+    if resolved:
+        hit = next((s for s in out if s["url"] == resolved), None)
+        if hit:
+            hit["selected"] = True
+        # 实际抓到正文时，始终单列一条 role=evidence 记录，与「哪里发现」的
+        # discovery / 候选记录区分开；否则 RSS/直链文章的 verified 状态在来源数组里
+        # 找不到对应证据，事后无法还原实际抓取 URL 与可信度。
+        if it.get("body_fetched"):
+            if _domain_in(resolved, _OFFICIAL_DOMAINS):
+                stype, ver = "official", "official_domain"
+            elif _domain_in(resolved, _MEDIA_DOMAINS):
+                stype, ver = "media", "media_domain"
+            else:
+                stype, ver = "unverified", "unverified_domain"
+            ev = {
+                "role": "evidence",
+                "source_name": it.get("resolved_source") or it.get("source", ""),
+                "source_type": stype,
+                "url": resolved,
+                "published_at": _t(""),
+                "verification_status": ver,
+                "body_fetched": True,
+                "source_verified": bool(it.get("source_verified")),
+                "selected": True,
+            }
+            existing_ev = next((s for s in out
+                                if s.get("role") == "evidence" and s["url"] == resolved), None)
+            if existing_ev:
+                existing_ev.update(ev)
+            else:
+                out.append(ev)
     return out
 
 
@@ -783,10 +840,10 @@ def _search_candidates(title: str, max_n: int = 6) -> list:
         name = re.sub(r"<[^>]+>", "", m.group(2))
         name = html_mod.unescape(name).strip()
         dom = _domain_of(link)
-        # 来源类型判定：域名白名单优先
-        if any(d in dom for d in _OFFICIAL_DOMAINS):
+        # 来源类型判定：完整主机名白名单优先（避免三段域名永不命中）
+        if _domain_in(link, _OFFICIAL_DOMAINS):
             stype, ver = "official", "official_domain"
-        elif any(d in dom for d in _MEDIA_DOMAINS):
+        elif _domain_in(link, _MEDIA_DOMAINS):
             stype, ver = "media", "media_domain"
         else:
             stype, ver = "topic", "unverified_domain"
@@ -970,7 +1027,8 @@ def enrich_briefs(data: dict, enable_fetch: bool = True) -> dict:
     - brief：从 full_text 关键段提取（≤_BRIEF_MAX），喂 AI
     - 话题无原链 → no_candidate；有链抓取失败 → fetch_failed；
       抓到但正文为空 → body_empty；三者都不写「正文」标签
-    - 官方域名抓到正文 → verified；候选/媒体高风险 → candidate_only
+    - 抓到正文记 body_fetched；只有完整主机名命中官方/媒体白名单才记
+      source_verified=True 并升为 verified，未知域名仍为 candidate_only
     幂等：已有 full_text/brief 的条目不重复抓取。
     """
     stat = {"articles": 0, "fetched": 0, "topics": 0,
@@ -1043,6 +1101,11 @@ def enrich_briefs(data: dict, enable_fetch: bool = True) -> dict:
             it["key_facts"] = _extract_key_facts(full)
             it["brief"] = _brief_from_full(full, it.get("title", ""), it.get("key_facts"))
             it["resolved_link"] = used_url
+            # 记录实际抓取来源名，供 _build_evidence_sources 补 role=evidence 留痕
+            _hit = next((c for c in (it.get("evidence_candidates") or [])
+                         if c.get("url") == used_url), {})
+            it["resolved_source"] = _hit.get("source_name") or it.get("source", "")
+            it["body_fetched"] = True
             # V3-1：从正文自动提取时间；全部标 auto_extracted，绝不冒充 verified
             times = _extract_times(full)
             it["event_at"] = times["event_at"]
@@ -1054,15 +1117,17 @@ def enrich_briefs(data: dict, enable_fetch: bool = True) -> dict:
             if cand_pub:
                 it["published_at"] = _t(cand_pub, "candidate_search", "auto_extracted")
             stat["fetched"] += 1
-            # 证据状态：官方域名正文=verified；话题类反查到的非官方候选=candidate_only
-            # （候选制：话题即使抓到正文也不自动采信；媒体源真实文章页抓到正文即 verified）
-            dom = _domain_of(used_url)
-            if any(d in dom for d in _OFFICIAL_DOMAINS):
-                it["evidence_status"] = EVIDENCE_VERIFIED
-            elif is_topic:
-                it["evidence_status"] = EVIDENCE_CANDIDATE
-            else:
-                it["evidence_status"] = EVIDENCE_VERIFIED
+            # 证据状态：把「抓到正文」与「来源可信」拆开
+            #   body_fetched   = 已抓到 ≥40 字正文
+            #   source_verified = 完整主机名命中官方白名单，或非话题媒体白名单
+            # 只有 source_verified 才升级为 verified；未知域名即便抓到正文也只算
+            # candidate_only（高风险闸门见 _risk_gate_level：有正文为 candidate 逐条标，
+            # 不会因此把整期拖成待确认版）。
+            _is_official = _domain_in(used_url, _OFFICIAL_DOMAINS)
+            _is_media = (not is_topic) and _domain_in(used_url, _MEDIA_DOMAINS)
+            it["source_verified"] = bool(_is_official or _is_media)
+            it["evidence_status"] = (EVIDENCE_VERIFIED if it["source_verified"]
+                                     else EVIDENCE_CANDIDATE)
             if it["evidence_status"] == EVIDENCE_VERIFIED:
                 stat["verified"] += 1
     # V3-2：所有条目统一构建 evidence_sources（覆盖 no_candidate/fetch_failed 等 continue 分支）
@@ -1309,6 +1374,8 @@ def _detail_label(it: dict) -> str:
 # ── 读者页术语净化：模型偶尔把 prompt 侧的材料等级术语抄进 fact/read/act，
 #    「仅标题线索/无正文」这类系统语言不能出现在读者可见文本里 ──
 _OPS_PHRASES = (
+    ("只有标题线索，无正文", "仅标题信息，细节待核实"),
+    ("只有标题线索", "仅标题信息，细节待核实"),
     ("仅标题线索·无正文", "仅标题信息，细节待核实"),
     ("仅标题线索，无正文", "仅标题信息，细节待核实"),
     ("仅标题线索、无正文", "仅标题信息，细节待核实"),
@@ -2253,6 +2320,7 @@ def render_daily(data: dict, ai: dict, period: int, output_dir: str = ".",
             multi = len(lines) > 1
             for idx, para in enumerate(lines):
                 para = para.replace("\ufffd", "")  # 兜底清洗乱码（QA 已拦截，这里再保险）
+                para = _reader_text(para)          # 术语净化覆盖研判，消除「只有标题线索」残留
                 if not para:
                     continue
                 if multi:
@@ -3674,6 +3742,11 @@ def main() -> int:
         ai = call_ai(args.ai_key, args.ai_model, prompt)
         if ai:
             print(f"[ok] AI 生成完成: 信号{len(ai.get('signals', []))} 行动{len(ai.get('actions', []))} 故事{len(ai.get('stories', []))}")
+            # 研判先清洗、再扩写（render_daily 内还会再清洗一次兜底）：
+            # 避免对「事实句锚点零命中」的无效句浪费扩写，也避免扩写句在渲染前被删光。
+            if ai.get("insights"):
+                cleaned, _ = sanitize_insight_blocks(data, ai["insights"])
+                ai["insights"] = cleaned
             # 研判块二次扩写：不达字下限的块单独再调一次（可用 --no-expand 关闭）
             if not args.no_expand and ai.get("insights"):
                 es = expand_short_insights(data, ai, args.ai_key, args.ai_model)
@@ -3744,8 +3817,9 @@ def main() -> int:
             print(f"[QA] 高风险候选源正文(运营抽查): {hc['title'][:40]} "
                   f"({' / '.join(hc['risk_flags'])}, full_text={hc.get('full_text_len', 0)}字)",
                   file=sys.stderr)
-        # V1-5 降级版（非物理拦截）：闸门不过 → 页面顶部横幅 + 逐条风险标记，
-        # QA passed=False 已落盘，人工确认前不发布。
+        # V1-5 非物理拦截：QA 失败只落盘 + 打 stderr，不阻断渲染/更新首页/RSS/推送。
+        # 页面顶部 review-note 横幅仅由 hard 级高风险触发（render_daily 不读 review_required）。
+        # 数字出处校验为「输入全局语料匹配」（非逐条新闻回查），存在误报，故暂不接发布阻断。
         data["review_required"] = not qa["passed"]
         if not qa["passed"]:
             if num_issues:
@@ -3756,8 +3830,8 @@ def main() -> int:
                 print(f"[QA] 高风险未核实: {hr['title'][:40]} "
                       f"({' / '.join(hr['risk_flags'])}, {hr['evidence_status']})",
                       file=sys.stderr)
-            print("[QA] 本期出「待人工确认版」：页面顶部横幅 + 高风险条目逐条标记；"
-                  "质检报告 passed=False 已落盘，人工确认前不发布", file=sys.stderr)
+            print("[QA] 质检未通过（passed=False，已落盘供人工抽查）；"
+                  "当前不阻断出报，仅 hard 级高风险会在页面显示待确认横幅", file=sys.stderr)
 
     # 期数探测：按日期归属唯一（同日多文件复用，不按文件名判重）
     period = args.period

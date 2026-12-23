@@ -36,7 +36,7 @@ try:
     import requests
 except ImportError:
     print("[spider] 缺少 requests，请先安装", file=sys.stderr)
-    sys.exit(0)
+    sys.exit(1)
 
 UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -287,9 +287,11 @@ def build_rss(name: str, site_url: str, items: list) -> str:
         f"<lastBuildDate>{format_datetime(now)}</lastBuildDate>",
     ]
     for title, link, dt in items:
+        # 拆分 CDATA 结束标记，防止标题含 ]]> 破坏 XML 结构
+        cdata_title = (title or "").replace("]]>", "]]]]><![CDATA[>")
         parts.append(
             "<item>"
-            f"<title><![CDATA[{title}]]></title>"
+            f"<title><![CDATA[{cdata_title}]]></title>"
             f"<link>{escape(link)}</link>"
             f"<guid isPermaLink=\"true\">{escape(link)}</guid>"
             f"<pubDate>{format_datetime(dt)}</pubDate>"
