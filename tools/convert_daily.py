@@ -1906,16 +1906,67 @@ def check_number_provenance(data: dict, ai: dict) -> list:
 
 
 def qa_report(data: dict, ai: dict, issues: list) -> dict:
-    """发布前自动检查清单。返回 {passed, checks, summary}。
-    任一硬检查不过 → passed=False → 标记"待人工确认"（报告落 .xuxinwen-state/qa/）。"""
+    """发布前自动检查清单（D1 两级判定）。
+
+    返回 {passed, checks, hard_failures, soft_warnings, manual_review,
+          publish_gate, evidence, summary}：
+      - hard_failures：硬故障（数字无出处 / 必需字段为空 / 条数不一致 /
+        乱码或结构损坏 / ACT 万能句 / 降级版输出）——发布阻断的唯一依据；
+      - soft_warnings：材料不足（高风险线索缺正文 / 时间字段缺失 /
+        候选来源未验证 / 研判补占位）——页面提示并记录，不阻断；
+      - manual_review：人工复核（背景年份 / 候选源正文 / FACT 复述标题）——运营抽查，不阻断。
+    passed 为向后兼容字段（= not hard_failures）；不得以 passed 或单项 checks[].ok
+    直接决定是否阻断，唯一依据为 hard_failures。
+    """
     checks = []
-    hard_fail = False
+    hard_failures = []
+    soft_warnings = []
+    manual_review = []
+
+    def _record(kind: str, code: str, name: str, detail: str) -> None:
+        item = {"code": code, "name": name, "detail": detail, "kind": kind}
+        {"hard": hard_failures, "soft": soft_warnings, "manual": manual_review}[kind].append(item)
+
+    # 0) 结构损坏（数据层；渲染后的 HTML 层由 check_html_structure 追加）
+    _not_struct = []
+    if not isinstance(data, dict) or not isinstance(data.get("groups"), list):
+        _not_struct.append("data.groups 非列表")
+    if not isinstance(ai, dict):
+        _not_struct.append("ai 非字典")
+    else:
+        for k in ("stories", "actions", "signals", "insights"):
+            if k in ai and not isinstance(ai[k], list):
+                _not_struct.append(f"ai.{k} 非列表")
+    if _not_struct:
+        _struct_detail = "；".join(_not_struct)
+        checks.append({"name": "结构完整性", "ok": False, "detail": _struct_detail})
+        _record("hard", "structure_damage", "结构完整性", _struct_detail)
+        return {
+            "passed": False, "checks": checks, "issues": issues,
+            "hard_failures": hard_failures, "soft_warnings": soft_warnings,
+            "manual_review": manual_review,
+            "publish_gate": {"block": True, "basis": "hard_failures",
+                             "hard_count": len(hard_failures), "soft_count": 0,
+                             "manual_count": 0, "note": "数据结构损坏，无法继续检查"},
+            "evidence": {}, "summary": "待人工确认",
+        }
+    else:
+        checks.append({"name": "结构完整性", "ok": True, "detail": "数据结构正常"})
+
+    # 0b) 降级版输出：AI 三段式失败，不得当成品发布
+    if isinstance(data, dict) and data.get("degraded"):
+        checks.append({"name": "降级版检查", "ok": False, "detail": "本期为降级版输出（degraded=True）"})
+        _record("hard", "degraded_output", "降级版检查", "AI 三段式生成失败，降级版不得发布")
+    else:
+        checks.append({"name": "降级版检查", "ok": True, "detail": "非降级版"})
 
     # 1) 数字出处
     if issues:
         checks.append({"name": "数字出处校验", "ok": False,
                        "detail": f"{len(issues)} 处数字在输入中无出处"})
-        hard_fail = True
+        _record("hard", "number_provenance", "数字出处校验",
+                f"{len(issues)} 处数字/编号无出处：" + "；".join(
+                    f"{x.get('field')}={x.get('token')}" for x in issues[:8]))
     else:
         checks.append({"name": "数字出处校验", "ok": True, "detail": "全部有出处"})
 
@@ -1935,7 +1986,8 @@ def qa_report(data: dict, ai: dict, issues: list) -> dict:
     if empty_fields:
         checks.append({"name": "空字段检查", "ok": False,
                        "detail": f"{len(empty_fields)} 个空字段: {', '.join(empty_fields[:8])}"})
-        hard_fail = True
+        _record("hard", "empty_fields", "空字段检查",
+                f"{len(empty_fields)} 个必需字段为空: {', '.join(empty_fields[:8])}")
     else:
         checks.append({"name": "空字段检查", "ok": True, "detail": "无空字段"})
 
@@ -1945,7 +1997,8 @@ def qa_report(data: dict, ai: dict, issues: list) -> dict:
     if bad_char_count:
         checks.append({"name": "乱码字符检查", "ok": False,
                        "detail": f"{bad_char_count} 处乱码替换字符 U+FFFD"})
-        hard_fail = True
+        _record("hard", "garbled_text", "乱码字符检查",
+                f"{bad_char_count} 处乱码替换字符 U+FFFD")
     else:
         checks.append({"name": "乱码字符检查", "ok": True, "detail": "无乱码字符"})
 
@@ -1956,7 +2009,8 @@ def qa_report(data: dict, ai: dict, issues: list) -> dict:
     checks.append({"name": "条数一致性", "ok": ok_count,
                    "detail": f"新闻 {n_news} 条 / stories {n_stories} 条"})
     if not ok_count:
-        hard_fail = True
+        _record("hard", "count_mismatch", "条数一致性",
+                f"新闻 {n_news} 条 / stories {n_stories} 条不一致")
 
     # 4) 同事件边界对提示（聚类已处理，此项仅记录本期 alts 供人工复核）
     n_evt = sum(1 for g in data.get("groups", []) for it in g["items"] if it.get("alts"))
@@ -1991,15 +2045,19 @@ def qa_report(data: dict, ai: dict, issues: list) -> dict:
             else:
                 high_risk_unverified.append(rec)
     if high_risk_unverified:
-        checks.append({"name": "高风险证据闸门", "ok": False,
-                       "detail": f"{len(high_risk_unverified)}/{high_risk_total} 条高风险无正文材料："
-                                 + "；".join(x["title"][:24] for x in high_risk_unverified[:5])})
-        hard_fail = True
+        _hr_detail = (f"{len(high_risk_unverified)}/{high_risk_total} 条高风险无正文材料："
+                      + "；".join(x["title"][:24] for x in high_risk_unverified[:5]))
+        checks.append({"name": "高风险证据闸门", "ok": False, "detail": _hr_detail})
+        # D1：材料不足 ≠ 硬故障；页面已有 review-note 提示，QA 留痕但不阻断发布
+        _record("soft", "high_risk_no_body", "高风险证据闸门", _hr_detail)
     else:
         detail = f"高风险 {high_risk_total} 条均有可信正文或已排除"
         if high_risk_candidate:
             detail += f"；其中 {len(high_risk_candidate)} 条为候选源正文（逐条标注、运营抽查）"
         checks.append({"name": "高风险证据闸门", "ok": True, "detail": detail})
+    for hc in high_risk_candidate:
+        _record("manual", "high_risk_candidate", "高风险候选源正文",
+                f"{hc['title'][:40]}（{' / '.join(hc['risk_flags'])}，运营抽查）")
 
     # 6) 证据链字段完整性（记录项，不阻断出报）：来源类型/证据状态/时间字段
     evid = {"total": 0, "verified": 0, "candidate_only": 0, "no_candidate": 0,
@@ -2066,6 +2124,17 @@ def qa_report(data: dict, ai: dict, issues: list) -> dict:
                               f"（候选{evid['with_candidates']}，已选{evid['with_selected']}）；"
                               f"时间状态 auto{evid['time_auto_extracted']}/verified{evid['time_verified']}"
                               f"/unknown{evid['time_unknown']}")})
+    # D1 材料不足分类：时间字段缺失（标记未知）、候选来源未验证（保留核实状态）
+    if evid["time_unknown"]:
+        _record("soft", "time_missing", "时间字段缺失",
+                f"{evid['time_unknown']} 个时间字段标记为未知，不阻断发布")
+    unverified_sources = sum(
+        1 for g in data.get("groups", []) for it in g["items"]
+        if any(s.get("verification_status") == "unverified_domain"
+               for s in (it.get("evidence_sources") or [])))
+    if unverified_sources:
+        _record("soft", "candidate_unverified", "候选来源未验证",
+                f"{unverified_sources} 条含未验证域名候选，保留核实状态，不阻断发布")
 
     # ── V4-4 生成层检查（FACT 复述标题 / ACT 万能句为硬检查，其余记录项）──
     _ACT_BLACKLIST = ("关注动向", "持续观察", "保持关注", "留个心", "重视起来", "优化一下")
@@ -2117,10 +2186,10 @@ def qa_report(data: dict, ai: dict, issues: list) -> dict:
                 if w in txt:
                     act_hits.append({"index": i, "word": w, "field": k, "context": txt[:50]})
     if act_hits:
-        checks.append({"name": "ACT 万能句", "ok": False,
-                       "detail": f"{len(act_hits)} 处命中万能句黑名单："
-                                 + "；".join(f"{x.get('word')}" for x in act_hits[:6])})
-        hard_fail = True
+        _act_detail = (f"{len(act_hits)} 处命中万能句黑名单："
+                       + "；".join(f"{x.get('word')}" for x in act_hits[:6]))
+        checks.append({"name": "ACT 万能句", "ok": False, "detail": _act_detail})
+        _record("hard", "act_blacklist", "ACT 万能句", _act_detail)
     else:
         checks.append({"name": "ACT 万能句", "ok": True, "detail": "无万能句"})
 
@@ -2179,18 +2248,75 @@ def qa_report(data: dict, ai: dict, issues: list) -> dict:
                    "detail": ("5/5 块齐全" if not missing_titles else
                               f"AI 仅产出 {len(got_titles)}/5；渲染补占位：{'、'.join(missing_titles)}")})
 
+    # D1 人工复核分类：背景年份待确认 / FACT 复述标题
+    _corpus = "\n".join(
+        [it.get(k, "") for g in data.get("groups", []) for it in g["items"]
+         for k in ("title", "summary", "brief")]
+        + [it.get(k, "") for it in data.get("rss_items", [])
+           for k in ("title", "summary")])
+    _ai_blob = json.dumps(ai, ensure_ascii=False)
+    _bg_years = []
+    for m in re.finditer(r"自\s*((?:19|20)\d{2})\s*年(?:以来|至今)?", _ai_blob):
+        if m.group(1) not in _corpus and m.group(1) not in _bg_years:
+            _bg_years.append(m.group(1))
+    if _bg_years:
+        _record("manual", "background_year", "背景年份待确认",
+                "AI 使用输入语料未出现的背景年份：" + "、".join(_bg_years) + "（进入运营抽查）")
+    if fact_repeat:
+        _record("manual", "fact_repeat", "FACT 复述标题",
+                f"{len(fact_repeat)} 条有材料但 fact 与标题高度重合（进入运营抽查）")
+    if missing_titles:
+        _record("soft", "insight_placeholder", "研判补占位",
+                "渲染层为 " + "、".join(missing_titles) + " 补显式占位")
+
     return {
-        "passed": not hard_fail,
+        "passed": not hard_failures,
         "checks": checks,
         "issues": issues,
+        "hard_failures": hard_failures,
+        "soft_warnings": soft_warnings,
+        "manual_review": manual_review,
+        "publish_gate": {
+            "block": bool(hard_failures),
+            "basis": "hard_failures",
+            "hard_count": len(hard_failures),
+            "soft_count": len(soft_warnings),
+            "manual_count": len(manual_review),
+            "note": "仅 hard_failures 决定是否阻断；passed=False 或单项 checks[].ok=False "
+                    "可能仅表示材料不足，不得直接作为阻断依据",
+        },
         "evidence": {"high_risk_total": high_risk_total,
                      "high_risk_unverified": high_risk_unverified,
                      "high_risk_candidate": high_risk_candidate,
                      "fields": evid,
                      "fact_repeat": fact_repeat,
                      "act_blacklist_hits": act_hits},
-        "summary": "通过" if not hard_fail else "待人工确认",
+        "summary": ("待人工确认" if hard_failures else
+                    "通过（含材料不足提示）" if soft_warnings else "通过"),
     }
+
+
+def check_html_structure(html: str) -> list:
+    """渲染后 HTML 层硬故障检查：乱码与结构损坏。返回 hard_failures 条目列表。"""
+    out = []
+
+    def _add(code: str, detail: str):
+        out.append({"code": code, "name": "HTML 结构检查", "detail": detail, "kind": "hard"})
+
+    if not html or not isinstance(html, str):
+        _add("structure_damage", "渲染结果为空或非字符串")
+        return out
+    if "\ufffd" in html:
+        _add("garbled_text", f"渲染 HTML 含 {html.count(chr(0xFFFD))} 处乱码替换字符 U+FFFD")
+    low = html.lower()
+    missing = [tag for tag in ("<!doctype html>", "<html", "</html>", "<head>",
+                               "</head>", "<body", "</body>")
+               if tag not in low]
+    if missing:
+        _add("structure_damage", "HTML 缺少关键结构标记：" + "、".join(missing))
+    if 'class="masthead"' not in low:
+        _add("structure_damage", "HTML 缺少日报报头板块标记")
+    return out
 
 
 def render_daily(data: dict, ai: dict, period: int, output_dir: str = ".",
@@ -3944,11 +4070,17 @@ def main() -> int:
             qa_file.write_text(json.dumps({
                 "date": data["date"], "hh_mm": data["hh_mm"],
                 "result": qa["summary"], "checks": qa["checks"],
+                "hard_failures": qa["hard_failures"],
+                "soft_warnings": qa["soft_warnings"],
+                "manual_review": qa["manual_review"],
+                "publish_gate": qa["publish_gate"],
                 "number_issues": num_issues[:50],
                 "evidence": qa.get("evidence", {}),
                 "evidence_ledger": ev_ledger,
             }, ensure_ascii=False, indent=2), encoding="utf-8")
-            print(f"[ok] 质检报告: {qa_file} ({qa['summary']})")
+            print(f"[ok] 质检报告: {qa_file} ({qa['summary']}; "
+                  f"hard={len(qa['hard_failures'])} soft={len(qa['soft_warnings'])} "
+                  f"manual={len(qa['manual_review'])})")
         except Exception as e:
             print(f"[warn] 质检报告写入失败: {e}", file=sys.stderr)
         # 候选源已有正文的高风险：不触发整期降级，但 QA 已记录，运营可抽查
@@ -3956,22 +4088,24 @@ def main() -> int:
             print(f"[QA] 高风险候选源正文(运营抽查): {hc['title'][:40]} "
                   f"({' / '.join(hc['risk_flags'])}, full_text={hc.get('full_text_len', 0)}字)",
                   file=sys.stderr)
-        # V1-5 非物理拦截：QA 失败只落盘 + 打 stderr，不阻断渲染/更新首页/RSS/推送。
+        # D1 分级记录：hard_failures 是未来分级阻断的唯一依据；当前 workflow 未启用闸门，
+        # 故此处只落盘 + 打 stderr，不阻断渲染/首页/RSS/推送。
         # 页面顶部 review-note 横幅仅由 hard 级高风险触发（render_daily 不读 review_required）。
-        # D10 后数字出处已按字段绑定语料逐条回查；发布阻断闸门仍需独立评估（见 D1）。
-        data["review_required"] = not qa["passed"]
-        if not qa["passed"]:
-            if num_issues:
-                for iss in num_issues[:10]:
-                    print(f"[QA] 数字无出处({iss.get('scope', '全局')}): "
-                          f"{iss['field']} = {iss['token']} （{iss['context'][:40]}）",
-                          file=sys.stderr)
-            for hr in qa.get("evidence", {}).get("high_risk_unverified", [])[:10]:
-                print(f"[QA] 高风险未核实: {hr['title'][:40]} "
-                      f"({' / '.join(hr['risk_flags'])}, {hr['evidence_status']})",
-                      file=sys.stderr)
-            print("[QA] 质检未通过（passed=False，已落盘供人工抽查）；"
-                  "当前不阻断出报，仅 hard 级高风险会在页面显示待确认横幅", file=sys.stderr)
+        data["review_required"] = bool(qa["hard_failures"])
+        for iss in num_issues[:10]:
+            print(f"[QA] 数字无出处({iss.get('scope', '全局')}): "
+                  f"{iss['field']} = {iss['token']} （{iss['context'][:40]}）",
+                  file=sys.stderr)
+        for hr in qa.get("evidence", {}).get("high_risk_unverified", [])[:10]:
+            print(f"[QA] 高风险未核实(材料不足，不阻断): {hr['title'][:40]} "
+                  f"({' / '.join(hr['risk_flags'])}, {hr['evidence_status']})",
+                  file=sys.stderr)
+        if qa["hard_failures"]:
+            print(f"[QA] 检测到 {len(qa['hard_failures'])} 项硬故障（分级闸门启用后将阻断发布）；"
+                  "当前 workflow 未启用闸门，仅落盘供人工抽查", file=sys.stderr)
+        elif qa["soft_warnings"] or qa["manual_review"]:
+            print(f"[QA] 无硬故障；材料不足 {len(qa['soft_warnings'])} 项、"
+                  f"运营抽查 {len(qa['manual_review'])} 项，均已留痕", file=sys.stderr)
 
     # 期数探测：按日期归属唯一（同日多文件复用，不按文件名判重）
     period = args.period
@@ -3993,6 +4127,29 @@ def main() -> int:
     with open(daily_path, "w", encoding="utf-8") as f:
         f.write(daily_html)
     print(f"[ok] 日报已生成: {daily_path}")
+
+    # D1：渲染后的 HTML 层硬故障（乱码/结构损坏）追加进 QA 报告
+    if ai and qa:
+        html_hard = check_html_structure(daily_html)
+        if html_hard:
+            qa["hard_failures"].extend(html_hard)
+            qa["publish_gate"]["block"] = True
+            qa["publish_gate"]["hard_count"] = len(qa["hard_failures"])
+            qa["summary"] = "待人工确认"
+            print(f"[QA] HTML 结构硬故障 {len(html_hard)} 项："
+                  + "；".join(x["detail"] for x in html_hard), file=sys.stderr)
+        try:
+            qa_path = STATE_DIR / "qa" / f"{data['date']}-{data['hh_mm']}.json"
+            if qa_path.is_file():
+                qa_obj = json.loads(qa_path.read_text(encoding="utf-8"))
+                qa_obj["hard_failures"] = qa["hard_failures"]
+                qa_obj["publish_gate"] = qa["publish_gate"]
+                qa_obj["result"] = qa["summary"]
+                qa_obj["html_structure_checked"] = True
+                qa_path.write_text(json.dumps(qa_obj, ensure_ascii=False, indent=2),
+                                   encoding="utf-8")
+        except Exception as e:
+            print(f"[warn] QA 报告 HTML 结构回写失败: {e}", file=sys.stderr)
 
     # V3-3：证据链中间产物落盘（final_html_anchor 在渲染顺序里已确定）
     if ai:

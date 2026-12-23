@@ -345,17 +345,19 @@ def test_degraded_render():
                 "signals": [], "actions": [], "insights": [], "headline": "测试头条"}
 
     qa = cd.qa_report(d, _ai_one(risk["title"]), [])
-    check("QA: 硬未核实 passed=False", qa["passed"] is False)
+    check("QA(D1): 硬未核实归材料不足不阻断",
+          qa["passed"] is True and qa["publish_gate"]["block"] is False
+          and any(x["code"] == "high_risk_no_body" for x in qa["soft_warnings"]))
     check("QA: 硬未核实进 high_risk_unverified",
           len(qa["evidence"]["high_risk_unverified"]) == 1
           and len(qa["evidence"]["high_risk_candidate"]) == 0)
-    check("QA: summary=待人工确认", qa["summary"] == "待人工确认")
+    check("QA(D1): 材料不足 summary 如实提示", qa["summary"] == "通过（含材料不足提示）")
     qa3 = cd.qa_report(d3, _ai_one(cand["title"]), [])
     check("QA: 候选源不触发整期失败", qa3["passed"] is True)
     check("QA: 候选源进 high_risk_candidate",
           len(qa3["evidence"]["high_risk_candidate"]) == 1
           and len(qa3["evidence"]["high_risk_unverified"]) == 0)
-    check("QA: 候选源 summary=通过", qa3["summary"] == "通过")
+    check("QA(D1): 候选源 summary 不误报硬故障", qa3["summary"].startswith("通过"))
 
 
 def test_v4_qa():
@@ -749,6 +751,118 @@ def test_d12_insight_blocks():
           c.get("ok") is False and "渲染补占位" in c.get("detail", ""))
 
 
+def test_d1_gate_classification():
+    """D1 分级发布闸门：硬故障 / 材料不足 / 人工复核分类与 publish_gate 独立性。"""
+    def _mk(item=None, ai=None, issues=None, degraded=False):
+        it = {"title": "甲店开业，投资120万元", "link": "https://thepaper.cn/1",
+              "source": "澎湃新闻", "risk_flags": [],
+              "evidence_status": cd.EVIDENCE_VERIFIED}
+        for f in ("event_at", "published_at", "announced_at",
+                  "discovery_time", "trend_time"):
+            it[f] = {"value": "2026-12-23", "verification_status": "verified"}
+        if item:
+            it.update(item)
+        d = {"date": "2026-12-23", "hh_mm": "16-07", "rss_items": [],
+             "groups": [{"name": "市场", "count": 1, "items": [it]}],
+             "degraded": degraded}
+        a = {"headline": "测试头条",
+             "stories": [{"title": it["title"], "fact": "事实", "read": "影响",
+                          "act": "动作"}],
+             "signals": [], "actions": [],
+             "insights": [{"title": t, "content": "研判内容"}
+                          for t in cd._INSIGHT_TITLES]}
+        if ai:
+            a.update(ai)
+        return d, a, (issues or [])
+
+    def _codes(bucket):
+        return {x["code"] for x in bucket}
+
+    # (a) 合规基线：三类均为空，不阻断
+    d, a, iss = _mk()
+    q = cd.qa_report(d, a, iss)
+    check("D1 基线无硬故障", q["hard_failures"] == [] and q["publish_gate"]["block"] is False)
+    check("D1 基线无材料不足/人工复核", q["soft_warnings"] == [] and q["manual_review"] == [])
+    check("D1 基线 summary=通过", q["summary"] == "通过")
+    check("D1 publish_gate 以 hard_failures 为依据", q["publish_gate"]["basis"] == "hard_failures")
+
+    # (b) 五类硬故障：数字无出处 / 空字段 / 条数不一致 / 乱码 / 降级版 + 结构损坏 + ACT 万能句
+    hard_cases = [
+        ("number_provenance", _mk(issues=[{"field": "stories[0].fact", "token": "999万",
+                                           "context": "测试"}])),
+        ("empty_fields", _mk(ai={"stories": [{"title": "甲店", "fact": "事实",
+                                              "read": "影响", "act": ""}]})),
+        ("count_mismatch", _mk(ai={"stories": []})),
+        ("garbled_text", _mk(ai={"headline": "测试\ufffd头条"})),
+        ("degraded_output", _mk(degraded=True)),
+        ("act_blacklist", _mk(ai={"stories": [{"title": "甲店", "fact": "事实",
+                                               "read": "影响", "act": "保持关注"}]})),
+    ]
+    for code, args in hard_cases:
+        qh = cd.qa_report(*args)
+        check("D1 硬故障 " + code + " 阻断",
+              code in _codes(qh["hard_failures"]) and qh["publish_gate"]["block"] is True
+              and qh["passed"] is False and qh["summary"] == "待人工确认")
+
+    # 结构损坏应安全早退（不抛异常）
+    d_bad = dict(d)
+    d_bad["groups"] = "not-a-list"
+    qb = cd.qa_report(d_bad, a, [])
+    check("D1 结构损坏早退并阻断", "structure_damage" in _codes(qb["hard_failures"])
+          and qb["publish_gate"]["block"] is True)
+
+    # (c) 材料不足三类：高风险缺正文 / 时间字段缺失 / 候选来源未验证
+    hr = {"risk_flags": ["消防安全"], "evidence_status": cd.EVIDENCE_NO_CANDIDATE}
+    q_hr = cd.qa_report(*_mk(item=hr))
+    check("D1 高风险缺正文→材料不足不阻断",
+          "high_risk_no_body" in _codes(q_hr["soft_warnings"])
+          and q_hr["hard_failures"] == [] and q_hr["publish_gate"]["block"] is False
+          and q_hr["passed"] is True
+          and any(c["name"] == "高风险证据闸门" and not c["ok"] for c in q_hr["checks"]))
+    q_tm = cd.qa_report(*_mk(item={"event_at": {"value": "", "verification_status": "unknown"}}))
+    check("D1 时间字段缺失→材料不足不阻断",
+          "time_missing" in _codes(q_tm["soft_warnings"])
+          and q_tm["publish_gate"]["block"] is False)
+    q_uv = cd.qa_report(*_mk(item={"evidence_sources": [
+        {"role": "evidence", "verification_status": "unverified_domain",
+         "url": "https://example.com/1"}]}))
+    check("D1 候选来源未验证→材料不足不阻断",
+          "candidate_unverified" in _codes(q_uv["soft_warnings"])
+          and q_uv["publish_gate"]["block"] is False)
+
+    # (d) 人工复核：背景年份 / 候选源正文
+    q_by = cd.qa_report(*_mk(ai={"insights": [
+        {"title": "趋势", "content": "麦当劳股权自2017年以来多次调整"}]}))
+    check("D1 背景年份→人工复核不阻断",
+          "background_year" in _codes(q_by["manual_review"])
+          and q_by["publish_gate"]["block"] is False)
+    hc = {"risk_flags": ["食品安全"], "evidence_status": cd.EVIDENCE_CANDIDATE,
+          "resolved_link": "https://thepaper.cn/2", "full_text": "正文材料" * 100}
+    q_hc = cd.qa_report(*_mk(item=hc))
+    check("D1 候选源正文→人工复核不阻断",
+          "high_risk_candidate" in _codes(q_hc["manual_review"])
+          and q_hc["publish_gate"]["block"] is False)
+
+    # (e) 两条核心原则：数字 QA 通过≠可发布；passed=False 可能仅材料不足
+    q_e1 = cd.qa_report(*_mk(ai={"stories": [{"title": "甲店", "fact": "事实",
+                                              "read": "影响", "act": ""}]}))
+    check("D1 数字QA通过但有空字段仍阻断", q_e1["publish_gate"]["block"] is True)
+    check("D1 单项checks[].ok=False 不等于阻断",
+          any(not c["ok"] for c in q_hr["checks"]) and q_hr["publish_gate"]["block"] is False)
+
+    # (f) 渲染后 HTML 层检查
+    good_html = ('<!DOCTYPE html><html><head><title>x</title></head><body>'
+                 '<header class="masthead">实体头条</header></body></html>')
+    check("D1 正常 HTML 无硬故障", cd.check_html_structure(good_html) == [])
+    check("D1 HTML 缺关键结构→硬故障",
+          "structure_damage" in _codes(cd.check_html_structure("<html><body>x</body></html>")))
+    check("D1 HTML 缺报头→硬故障",
+          "structure_damage" in _codes(cd.check_html_structure(
+              "<!DOCTYPE html><html><head></head><body>空</body></html>")))
+    check("D1 HTML 乱码→硬故障",
+          "garbled_text" in _codes(cd.check_html_structure(good_html.replace("实体头条", "实体\ufffd头条"))))
+
+
 if __name__ == "__main__":
     test_local()
     test_degraded_render()
@@ -759,6 +873,7 @@ if __name__ == "__main__":
     test_d10_number_provenance()
     test_d11_candidate_relevance()
     test_d12_insight_blocks()
+    test_d1_gate_classification()
     if "--live" in sys.argv:
         test_live()
     print("\n===== 回归测试结果 =====")
