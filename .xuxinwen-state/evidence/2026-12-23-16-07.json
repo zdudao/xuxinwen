@@ -1,0 +1,695 @@
+{
+  "date": "2026-12-23",
+  "hh_mm": "16-07",
+  "period": 183,
+  "items": [
+    {
+      "item_id": "it-1ddf2f7e70ba",
+      "event_id": "ev-a6960a3547fa",
+      "group_id": "g-7348a69b",
+      "final_html_anchor": "#s01",
+      "title": "外资集体出手上海“扫楼”？更多外资“正积极寻找机会”",
+      "source_type": "media",
+      "evidence_status": "verified",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "澎湃新闻",
+          "source_type": "media",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34759084",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only",
+          "selected": true
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "12月17日",
+          "source": "full_text",
+          "verification_status": "auto_extracted"
+        },
+        "discovery_time": {
+          "value": "16:06",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:06",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-07"
+      },
+      "key_facts": {
+        "cause": null,
+        "finding": null,
+        "penalty": null,
+        "rectification": null,
+        "result": null,
+        "impact": {
+          "text": "”顾立宇提到，这一条直接影响买家对持有周期和估值的假设，不少交易实际上卡在这里，需要制度及实操层面给出更明确的预期。",
+          "source_span": "”顾立宇提到，这一条直接影响买家对持有周期和估值的假设，不少交易实际上卡在这里，需要制度及实操层面给出更明确的预期。",
+          "span_verified": true
+        },
+        "dates": [
+          {
+            "text": "12月17日",
+            "source_span": "12月17日",
+            "span_verified": true
+          },
+          {
+            "text": "11月26日",
+            "source_span": "11月26日",
+            "span_verified": true
+          }
+        ]
+      },
+      "brief": "今年第四季度，外资机构在上海大宗物业市场的动向受到关注。与此同时，据澎湃新闻（www.thepaper.cn）了解到，还有一部分外资对于中国的资产表示了兴趣，有望在未来两年内“出手”。”孙翎进一步表示，“他们的观望信心正在增强。”孙翎指出，“乐观地说，2029年可能进入平稳或逐步复苏的阶段。投资市场方面，CBRE的数据显示，2026年三季度上海物业投资市场共录得29笔交易，交易总额约135.6亿元，环比增长0.6%、同比增长13.5%，其中投资型交易金额占比60%。”孙翎说。",
+      "full_text_len": 2887
+    },
+    {
+      "item_id": "it-6a9a5134e120",
+      "event_id": "ev-adfc400301da",
+      "group_id": "g-7348a69b",
+      "final_html_anchor": "#s02",
+      "title": "保定277平房120万就卖",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "微博",
+          "source_type": "topic",
+          "url": "https://s.weibo.com/weibo?q=%E4%BF%9D%E5%AE%9A277%E5%B9%B3%E6%88%BF120%E4%B8%87%E5%B0%B1%E5%8D%96",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "教育部关于印发《普通高等学校本科教育教学审核评估实施方案（2021…",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=9c4a48b53d57f3dfb374db259f3adbfa47b352da98fc38e1f82e41b645db9fcaJmltdHM9MTc5Nzk4NDAwMA&ptn=3&ver=2&hsh=4&fclid=29bee813-2b78-67c5-3e23-f02b2a966660&u=a1aHR0cHM6Ly93d3cuZ292LmNuL3poZW5nY2UvemhlbmdjZWt1LzIwMjEtMDIvMDcvY29udGVudF81NTg1NTg0Lmh0bQ&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "普通高等学校本科教育教学审核评估 - sccm.edu.cn",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=82c9ccd0cb81c68f02febdfc8b833ac81e7621a7cec818eb76ea47b3ba209f29JmltdHM9MTc5Nzk4NDAwMA&ptn=3&ver=2&hsh=4&fclid=29bee813-2b78-67c5-3e23-f02b2a966660&u=a1aHR0cHM6Ly93d3cuc2NjbS5lZHUuY24vdXBsb2FkLzIwMjQwNy8wMi8yMDI0MDcwMjE1MTI1NTc4NDUucGRm&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "本科教育教学审核评估网",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=7e448e6b4390ec86e2fcb8bb74fde5165e849759109b5b94dfe3220ff6110cafJmltdHM9MTc5Nzk4NDAwMA&ptn=3&ver=2&hsh=4&fclid=29bee813-2b78-67c5-3e23-f02b2a966660&u=a1aHR0cHM6Ly9zaHBnLmpudS5lZHUuY24v&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "教育部关于印发《普通高等学校本科教育教学审核评估实施方案（2021…",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=d1638a4e082a607ed96c6f8d9088973e0ce97acd5fd61adb9ac52b171576eb7bJmltdHM9MTc5Nzk4NDAwMA&ptn=3&ver=2&hsh=4&fclid=29bee813-2b78-67c5-3e23-f02b2a966660&u=a1aHR0cHM6Ly93d3cubW9lLmdvdi5jbi9zcmNzaXRlL0ExMS9zNzA1Ny8yMDIxMDIvdDIwMjEwMjA1XzUxMjcwOS5odG1s&ntb=1",
+          "published_at": {
+            "value": "2021年1月21日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "教育部关于印发《普通高等学校本科教育教学审核评估实施方案（202…",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=61588f3c199bac5d74359f705b9b84210645c34261d5f1a20c590f48dd5b3044JmltdHM9MTc5Nzk4NDAwMA&ptn=3&ver=2&hsh=4&fclid=29bee813-2b78-67c5-3e23-f02b2a966660&u=a1aHR0cHM6Ly93d3cuY2FmdWMuZWR1LmNuL2JremxwZy9pbmZvLzEwMjMvMTAxNi5odG0&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "本科教学审核评估",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=5d73264df61378ec9a0e5112cc99628a5c2817cf50f5d4e1bdf3355ec2770406JmltdHM9MTc5Nzk4NDAwMA&ptn=3&ver=2&hsh=4&fclid=29bee813-2b78-67c5-3e23-f02b2a966660&u=a1aHR0cHM6Ly9waW5nZ3UuZGx1dC5lZHUuY24v&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:06",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:06",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-07"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：保定277平房120万就卖｜来源：微博（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-9f936bf06e2f",
+      "event_id": "ev-bf3e91558d02",
+      "group_id": "g-7348a69b",
+      "final_html_anchor": "#s03",
+      "title": "到底是谁设计这种停车位啊",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "微博",
+          "source_type": "topic",
+          "url": "https://s.weibo.com/weibo?q=%E5%88%B0%E5%BA%95%E6%98%AF%E8%B0%81%E8%AE%BE%E8%AE%A1%E8%BF%99%E7%A7%8D%E5%81%9C%E8%BD%A6%E4%BD%8D%E5%95%8A",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "网易邮箱大师登陆公司邮箱显示服务器验证失败? - 知乎",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=b4929338fd9692fe02da2cd9ac5937a4d9bcbc29a059605e9cdfacd34bdc7bf4JmltdHM9MTc5Nzk4NDAwMA&ptn=3&ver=2&hsh=4&fclid=05ba47ca-9f6a-6740-0cfc-5ff29eb766be&u=a1aHR0cHM6Ly93d3cuemhpaHUuY29tL3F1ZXN0aW9uLzUwMjgzMjc1&ntb=1",
+          "published_at": {
+            "value": "2016年9月2日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "网易邮箱大师如何设置字体大小 - 百度经验",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=4c51a261497cf8731b06d414a07f81fac83dcb55ce268507208f7133b367deb7JmltdHM9MTc5Nzk4NDAwMA&ptn=3&ver=2&hsh=4&fclid=05ba47ca-9f6a-6740-0cfc-5ff29eb766be&u=a1aHR0cHM6Ly9qaW5neWFuLmJhaWR1LmNvbS9hcnRpY2xlL2EzYTNmODExMTA5YWY0OGRhMmViOGFmYS5odG1s&ntb=1",
+          "published_at": {
+            "value": "2018年12月26日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "之前的手机号不用了，怎么改网易邮箱的绑定手机号？ - 知乎",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=5996438a553be9cba4ba8f48f6ee025f6ef583a2840bdb0d61169db3d3a93a23JmltdHM9MTc5Nzk4NDAwMA&ptn=3&ver=2&hsh=4&fclid=05ba47ca-9f6a-6740-0cfc-5ff29eb766be&u=a1aHR0cHM6Ly93d3cuemhpaHUuY29tL3F1ZXN0aW9uLzQwNjMwNzkxOA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "网易邮箱垃圾邮件在哪里？163邮箱垃圾邮件找回-百度经验",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=524c695bfacce414e85b9445e8bb414c9ef908c22276b4e5da1bac6fdf2308f3JmltdHM9MTc5Nzk4NDAwMA&ptn=3&ver=2&hsh=4&fclid=05ba47ca-9f6a-6740-0cfc-5ff29eb766be&u=a1aHR0cHM6Ly9qaW5neWFuLmJhaWR1LmNvbS9hcnRpY2xlLzU3NGM1MjE5MTNiZDg0NmM4YzlkYzE2ZS5odG1s&ntb=1",
+          "published_at": {
+            "value": "2015年9月1日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "网易邮箱里被彻底删除的邮件能恢复吗？怎么操作？ - 知乎",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=70f8f01a391eacf62049ea84666bf3008dca7d7b165ea0a2aef4ca28af7bfcc3JmltdHM9MTc5Nzk4NDAwMA&ptn=3&ver=2&hsh=4&fclid=05ba47ca-9f6a-6740-0cfc-5ff29eb766be&u=a1aHR0cHM6Ly93d3cuemhpaHUuY29tL3F1ZXN0aW9uLzYwMjMxMjU3Mw&ntb=1",
+          "published_at": {
+            "value": "2023年5月22日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "知乎 - 有问题，就会有答案",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=1a9cabec6a5deda255d6165b8961e46572cc105a30787e27c1ee0badb7ab999fJmltdHM9MTc5Nzk4NDAwMA&ptn=3&ver=2&hsh=4&fclid=05ba47ca-9f6a-6740-0cfc-5ff29eb766be&u=a1aHR0cHM6Ly93d3cuemhpaHUuY29tL3F1ZXN0aW9uLzQxMjYzODQ3Mg&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:06",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:06",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-07"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：到底是谁设计这种停车位啊｜来源：微博（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-3efb283db598",
+      "event_id": "ev-5813b04d8eb5",
+      "group_id": "g-cf690cff",
+      "final_html_anchor": "#s04",
+      "title": "追觅部分产品在京东近半价清仓",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "今日头条",
+          "source_type": "topic",
+          "url": "https://www.toutiao.com/trending/7722000828932079654/",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "注资纾困后，京东火速上线追觅全产品包销放价专区_腾讯新闻",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=041da130cc3c0354bacae1f1ff8bdedf7b8021359abe33b8f1e7f66bf2d030b8JmltdHM9MTc5Nzk4NDAwMA&ptn=3&ver=2&hsh=4&fclid=3e01cf7d-9d57-61f8-1700-d7459c08604b&u=a1aHR0cHM6Ly9uZXdzLnFxLmNvbS9yYWluL2EvMjAyNjEyMjNBMDcyN0IwMA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "宣布注资后！京东上线追觅年终清仓专区：部分洗地机、吸尘器补贴到 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=d925190c3c3c24f0ae3e6dd9b2c545ad397386f87db212010011985f10b5e8c1JmltdHM9MTc5Nzk4NDAwMA&ptn=3&ver=2&hsh=4&fclid=3e01cf7d-9d57-61f8-1700-d7459c08604b&u=a1aHR0cHM6Ly9maW5hbmNlLnNpbmEuY29tLmNuL3RlY2gvcm9sbC8yMDI2LTEyLTIzL2RvYy1pbmtlenZjbjA3OTY3OTkuc2h0bWw&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "曝京东已付资折价回收追觅国内库存，追觅洗地机价格跌至799元",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=cd17c513b6ba2aba7548eaf5609d2971820cb4f21e49935dc0d27b81256935b8JmltdHM9MTc5Nzk4NDAwMA&ptn=3&ver=2&hsh=4&fclid=3e01cf7d-9d57-61f8-1700-d7459c08604b&u=a1aHR0cHM6Ly9uZXdzLnFxLmNvbS9yYWluL2EvMjAyNjEyMjJBMERQU0cwMA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "京东注资当晚 追觅千款库存半价清仓 - 同花顺财经",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=a9fb29060dad4cdd4cb0095df6f67916f373d96b47a1fd4e59ac56199ec51c04JmltdHM9MTc5Nzk4NDAwMA&ptn=3&ver=2&hsh=4&fclid=3e01cf7d-9d57-61f8-1700-d7459c08604b&u=a1aHR0cHM6Ly9uZXdzLjEwanFrYS5jb20uY24vMjAyNjEyMjMvYzY4MzE2Mjk5NS5zaHRtbA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "京东宣布注资追觅，部分产品已在京东近半价“清仓” - 今日头条",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=3285ee7acf24a7b33dc20c8daaf9d4989df763aed6eee372f9fefd160ed1d745JmltdHM9MTc5Nzk4NDAwMA&ptn=3&ver=2&hsh=4&fclid=3e01cf7d-9d57-61f8-1700-d7459c08604b&u=a1aHR0cHM6Ly93d3cudG91dGlhby5jb20vYXJ0aWNsZS83NzIyMTQxMTIxNjk0Njk1OTkwLw&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "京东宣布注资追觅，部分产品已在京东近半价“清仓” | 界面新闻",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=e8bb83411538960aadb6c03b0fbff1e1f9a050eee9a00936c9f2694fdf50833aJmltdHM9MTc5Nzk4NDAwMA&ptn=3&ver=2&hsh=4&fclid=3e01cf7d-9d57-61f8-1700-d7459c08604b&u=a1aHR0cHM6Ly9tLmppZW1pYW4uY29tL2FydGljbGUvMTU0Nzc1MTJfbWljcm9jb250ZW50Lmh0bWw&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:06",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:06",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-07"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：追觅部分产品在京东近半价清仓｜来源：今日头条（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-6e460d30f703",
+      "event_id": "ev-0161492d0fe0",
+      "group_id": "g-6becfdb0",
+      "final_html_anchor": "#s05",
+      "title": "当你老了，一家银发商店能接住多少需求？",
+      "source_type": "media",
+      "evidence_status": "verified",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "澎湃新闻",
+          "source_type": "media",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34758596",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only",
+          "selected": true
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:06",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:06",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-07"
+      },
+      "key_facts": {
+        "cause": null,
+        "finding": null,
+        "penalty": null,
+        "rectification": {
+          "text": "通常情况下，店内商品每隔3个月轮换更新，市场反馈不佳的及时下架，老人呼声高、需求大的产品动态上新。",
+          "source_span": "通常情况下，店内商品每隔3个月轮换更新，市场反馈不佳的及时下架，老人呼声高、需求大的产品动态上新。",
+          "span_verified": true
+        },
+        "result": null,
+        "impact": null,
+        "dates": [
+          {
+            "text": "2025年12月23日",
+            "source_span": "2025年12月23日",
+            "span_verified": true
+          },
+          {
+            "text": "2026年12月14日",
+            "source_span": "2026年12月14日",
+            "span_verified": true
+          }
+        ]
+      },
+      "brief": "通常情况下，店内商品每隔3个月轮换更新，市场反馈不佳的及时下架，老人呼声高、需求大的产品动态上新。",
+      "full_text_len": 3883
+    },
+    {
+      "item_id": "it-86c406dda471",
+      "event_id": "ev-c5851bccd9f7",
+      "group_id": "g-6becfdb0",
+      "final_html_anchor": "#s06",
+      "title": "新款保时捷十几万拿下",
+      "source_type": "topic",
+      "evidence_status": "no_candidate",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "微博",
+          "source_type": "topic",
+          "url": "https://s.weibo.com/weibo?q=%23%E6%96%B0%E6%AC%BE%E4%BF%9D%E6%97%B6%E6%8D%B7%E5%8D%81%E5%87%A0%E4%B8%87%E6%8B%BF%E4%B8%8B%23",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:06",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:06",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-07"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：新款保时捷十几万拿下｜来源：微博（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-05445b9c71ef",
+      "event_id": "ev-e069a994bbde",
+      "group_id": "g-bb460a2f",
+      "final_html_anchor": "#s07",
+      "title": "京东出手救援追觅：注资、折价回收库存，俞浩：深刻反思自己！",
+      "source_type": "media",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "华尔街见闻",
+          "source_type": "media",
+          "url": "https://wallstreetcn.com/articles/3788674",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:06",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:06",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-07"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：京东出手救援追觅：注资、折价回收库存，俞浩：深刻反思自己！｜来源：华尔街见闻（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    }
+  ],
+  "qa": {
+    "passed": false,
+    "summary": "待人工确认",
+    "evidence": {
+      "high_risk_total": 0,
+      "high_risk_unverified": [],
+      "high_risk_candidate": [],
+      "fields": {
+        "total": 7,
+        "verified": 2,
+        "candidate_only": 0,
+        "no_candidate": 1,
+        "fetch_failed": 4,
+        "body_empty": 0,
+        "title_only": 0,
+        "with_full_text": 2,
+        "time_complete": 0,
+        "source_types": {
+          "media": 3,
+          "topic": 4
+        },
+        "key_facts_total": 2,
+        "key_facts_verified": 2,
+        "event_id_coverage": 7,
+        "with_evidence_sources": 7,
+        "with_candidates": 3,
+        "with_selected": 2,
+        "source_roles": {
+          "discovery": 7,
+          "evidence": 18
+        },
+        "time_auto_extracted": 1,
+        "time_verified": 14,
+        "time_unknown": 20
+      },
+      "fact_repeat": [],
+      "act_blacklist_hits": []
+    }
+  }
+}
