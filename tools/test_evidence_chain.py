@@ -600,6 +600,81 @@ def test_evidence_trust_and_order():
     check("vertical_spider CDATA 防 ]]> 断裂", "]]]]><![CDATA[>" in sp)
 
 
+def test_d10_number_provenance():
+    """D10：数字出处按字段绑定语料逐条回查，杜绝跨条误匹配与事实字段白名单放行。"""
+    d = {"date": "2026-12-23", "hh_mm": "10-00",
+         "groups": [{"name": "g", "count": 2, "items": [
+             {"title": "甲店开业，投资120万元", "summary": "占地800平方米",
+              "brief": "", "key_facts": {}, "alts": []},
+             {"title": "乙店关停，涉及350名员工", "summary": "补偿款2000万元",
+              "brief": "", "key_facts": {}, "alts": []},
+         ]}],
+         "rss_items": []}
+    base = {"headline": "", "signals": [], "actions": [], "insights": [],
+            "stories": [{"fact": "甲店投资120万元", "read": "占地800平方米", "act": "核对3条台账"},
+                        {"fact": "乙店涉及350名员工", "read": "补偿款2000万元",
+                         "act": "核对资质"}]}
+    # 基线：本条数字 + 判断字段结构性个位数，全部有出处
+    check("D10 本条数字与结构个位数通过", cd.check_number_provenance(d, base) == [])
+
+    # (a) 跨条误用：stories[0].fact 引用第 2 条的数字 → 必须报「本条」
+    a = copy.deepcopy(base)
+    a["stories"][0]["fact"] = "甲店涉及350名员工"
+    iss = cd.check_number_provenance(d, a)
+    check("D10 fact 跨条数字被抓", any(i["field"] == "stories[0].fact" and
+                                      i["token"] == "350" and i["scope"] == "本条" for i in iss))
+
+    # (b) 事实字段零白名单：fact 里「3条」即使输入没有也必须报
+    b = copy.deepcopy(base)
+    b["stories"][0]["fact"] = "甲店推出3条新规"
+    iss = cd.check_number_provenance(d, b)
+    check("D10 fact 不放行结构性个位", any(i["field"] == "stories[0].fact" and
+                                          i["token"] == "3条" for i in iss))
+
+    # (c) 判断字段仅豁免结构性个位数，真实金额/比例仍须有出处
+    c = copy.deepcopy(base)
+    c["stories"][0]["read"] = "预计影响88万元"
+    iss = cd.check_number_provenance(d, c)
+    check("D10 read 无出处金额被抓", any(i["field"] == "stories[0].read" and
+                                        i["token"] == "88万元" for i in iss))
+
+    # (d) 跨条综合字段（signals.desc / insights.content）仍用全局语料
+    e = copy.deepcopy(base)
+    e["signals"] = [{"desc": "乙店350名员工受影响"}]
+    e["insights"] = [{"content": "甲店120万元与乙店2000万元形成对比"}]
+    check("D10 全局字段合法引用跨条数字", cd.check_number_provenance(d, e) == [])
+
+    # (e) phenomenon 属事实字段，零白名单
+    f = copy.deepcopy(base)
+    f["actions"] = [{"phenomenon": "门店推出3条措施", "judgment": "需核对3条台账",
+                     "action": "核对营业执照"}]
+    iss = cd.check_number_provenance(d, f)
+    check("D10 phenomenon 不放行结构性个位", any(i["field"] == "actions[0].phenomenon" and
+                                                i["token"] == "3条" for i in iss))
+    check("D10 action 判断字段放行结构性个位",
+          not any(i["field"] == "actions[0].action" for i in iss))
+
+    # (e2) act/action 豁免作者设定的动作阈值/时间窗，但不豁免无出处金额
+    e2 = copy.deepcopy(base)
+    e2["stories"][0]["act"] = "租售比超过20%的门店核对近30天流水，延长10至15分钟出餐"
+    e2["actions"] = [{"phenomenon": "甲店投资120万元", "judgment": "需关注3条变化",
+                      "action": "近12个月逐项比对，损失超88万元的报警"}]
+    iss = cd.check_number_provenance(d, e2)
+    check("D10 act/action 放行动作阈值与时间窗", not any(
+        i["token"] in ("20%", "30天", "10", "12个") for i in iss))
+    check("D10 act/action 无出处金额仍被抓", any(
+        i["field"] == "actions[0].action" and i["token"] == "88万元" for i in iss))
+
+    # (f) 编号逐条回查
+    d2 = copy.deepcopy(d)
+    d2["groups"][0]["items"][1]["title"] = "乙店召回 S2026M0156V 型号"
+    g = copy.deepcopy(base)
+    g["stories"][0]["fact"] = "甲店涉及 S2026M0156V"
+    iss = cd.check_number_provenance(d2, g)
+    check("D10 fact 跨条编号被抓", any(i.get("kind") == "编号无出处" and
+                                     i["token"] == "S2026M0156V" for i in iss))
+
+
 if __name__ == "__main__":
     test_local()
     test_degraded_render()
@@ -607,6 +682,7 @@ if __name__ == "__main__":
     test_period_resolve()
     test_reader_layer()
     test_evidence_trust_and_order()
+    test_d10_number_provenance()
     if "--live" in sys.argv:
         test_live()
     print("\n===== 回归测试结果 =====")

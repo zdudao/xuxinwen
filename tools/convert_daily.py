@@ -1739,57 +1739,106 @@ def _extract_code_tokens(text: str) -> set:
     return out
 
 
-def check_number_provenance(data: dict, ai: dict) -> list:
-    """校验 AI 输出里的数字是否都能在输入新闻中找到出处。
+# D10：结构性个位数白名单（仅判断/动作字段豁免，事实字段零豁免）
+# 不纳入「成/倍/元/万元/%」等真实数值单位，避免把估算数字放行。
+_STRUCT_NUM_TOKENS = {str(n) for n in range(1, 10)} | {
+    f"{n}{u}" for n in range(1, 10)
+    for u in ("条", "个", "家", "项", "类", "档", "步", "点", "次", "层",
+              "块", "轮", "期", "句", "段", "方面", "种", "批", "组")
+}
 
-    返回问题列表 [{field, token, context}]；空列表表示全部有出处。
-    对 fact/phenomenon 这类事实字段严格校验；read/act 等判断字段同样检查但
-    允许模型用"3条建议"这类结构性数字（白名单：1~10 的纯个位数）。
+
+def _action_standard_tokens(text: str) -> set:
+    """act/action 中由作者设定的可核对动作标准（阈值/时间窗），非新闻事实数字。
+
+    ACT 铁律要求给出「具体动作+具体对象+可核对的标准」（如租售比超 20%、
+    近 30 天差评、延长 10 至 15 分钟），此类数字是经营者执行阈值而非新闻事实，
+    不应按「新闻出处」判错；金额/数量/主体事实数字仍须逐字有出处。
     """
-    # 输入语料 = 所有标题 + 摘要
-    corpus = []
-    for g in data.get("groups", []):
-        for it in g["items"]:
-            corpus.append(it.get("title", ""))
-            corpus.append(it.get("summary", ""))
-            corpus.append(it.get("brief", ""))
+    out = set()
+    win = r"(?<![0-9])\d+(?:\.\d+)?\s*(?:%|％|天|周|个月|个?月|小时|分钟)"
+    for m in re.finditer(win, text or ""):
+        out |= _extract_num_tokens(m.group(0))
+    for m in re.finditer(r"(?<![0-9])(\d+)\s*至\s*\d+\s*(?:分钟|天|周|个月|小时)", text or ""):
+        out.add(m.group(1))
+    return out
+
+
+def _item_local_corpus(it: dict) -> str:
+    """单条新闻实际喂给模型的全部文字材料，与 build_ai_prompt 保持一致。"""
+    parts = [it.get("title", ""), it.get("summary", ""), it.get("brief", "")]
+    for fn in (_prompt_key_facts_text, _prompt_times_text, _prompt_sources_text):
+        try:
+            parts.append(fn(it))
+        except Exception:
+            pass
+    for alt in (it.get("alts") or []):
+        if isinstance(alt, dict):
+            parts.append(alt.get("title", ""))
+    return "\n".join(str(p) for p in parts if p)
+
+
+def check_number_provenance(data: dict, ai: dict) -> list:
+    """D10：按字段绑定语料逐条回查 AI 输出里的数字与编号出处。
+
+    stories[i] 与 data.groups 扁平条目 1..N 顺序一一对应（build_ai_prompt 约定，
+    qa_report 校验条数一致），故：
+      - stories[i].fact / read / act → 仅本条语料，杜绝「A 条的数字写到 B 条」；
+      - actions[*].phenomenon        → 全局语料，严格（零白名单）；
+      - actions[*].judgment / action
+        signals[*].desc, insights[*].content → 跨条综合字段，用全局语料；
+    事实字段（fact / phenomenon）不放行任何白名单；判断字段仅豁免
+    「1~9 + 结构量词」的结构性表述（如「3条」「2个信号」）；act / action 另豁免
+    作者设定的可核对动作标准（百分比阈值、天数/月数/分钟时间窗），但金额与主体数量
+    等事实数字仍须逐字有出处。
+    返回 [{field, token, context, scope}]；空列表表示全部有出处。
+    """
+    flat = [it for g in data.get("groups", []) for it in g.get("items", [])]
+    local_texts = [_item_local_corpus(it) for it in flat]
+    local_allowed = [_extract_num_tokens(t) for t in local_texts]
+    local_codes = [_extract_code_tokens(t) for t in local_texts]
+    global_text = "\n".join(local_texts)
     for it in data.get("rss_items", []):
-        corpus.append(it.get("title", ""))
-        corpus.append(it.get("summary", ""))
-    allowed = set()
-    allowed_codes = set()
-    for c in corpus:
-        allowed |= _extract_num_tokens(c)
-        allowed_codes |= _extract_code_tokens(c)
-    # 允许纯个位数 0-9（结构性表述如"3条""1家"兜底，避免误报）
-    for n in range(10):
-        allowed.add(str(n))
+        global_text += "\n" + str(it.get("title", "")) + "\n" + str(it.get("summary", ""))
+    allowed = _extract_num_tokens(global_text)
+    allowed_codes = _extract_code_tokens(global_text)
 
     issues = []
-    fields = []
+    fields = []  # (field, text, nums, codes, strict, scope, is_action)
     for i, s in enumerate(ai.get("stories", [])):
+        loc = local_allowed[i] if i < len(local_allowed) else set()
+        lcode = local_codes[i] if i < len(local_codes) else set()
         for k in ("fact", "read", "act"):
-            fields.append((f"stories[{i}].{k}", s.get(k, "")))
+            fields.append((f"stories[{i}].{k}", s.get(k, ""), loc, lcode,
+                           k == "fact", "本条", k == "act"))
     for i, a in enumerate(ai.get("actions", [])):
         for k in ("phenomenon", "judgment", "action"):
-            fields.append((f"actions[{i}].{k}", a.get(k, "")))
+            fields.append((f"actions[{i}].{k}", a.get(k, ""), allowed, allowed_codes,
+                           k == "phenomenon", "全局", k == "action"))
     for i, s in enumerate(ai.get("signals", [])):
-        fields.append((f"signals[{i}].desc", s.get("desc", "")))
+        fields.append((f"signals[{i}].desc", s.get("desc", ""), allowed, allowed_codes,
+                       False, "全局", False))
     for i, b in enumerate(ai.get("insights", [])):
-        fields.append((f"insights[{i}].content", b.get("content", "")))
+        fields.append((f"insights[{i}].content", b.get("content", ""), allowed, allowed_codes,
+                       False, "全局", False))
 
-    for field, text in fields:
+    for field, text, nums, codes, strict, scope, is_action in fields:
         if not text:
             continue
         plain = re.sub(r"<[^>]+>|\*\*", "", str(text))
+        exempt = set() if strict else set(_STRUCT_NUM_TOKENS)
+        if is_action:
+            exempt |= _action_standard_tokens(plain)
         for tok in _extract_num_tokens(plain):
-            if tok not in allowed:
-                issues.append({"field": field, "token": tok, "context": plain[:80]})
-        # 编号回查：输出里的编号必须能在输入语料里逐字找到
+            if tok not in nums and tok not in exempt:
+                issues.append({"field": field, "token": tok, "context": plain[:80],
+                               "scope": scope})
+        # 编号回查：输出里的编号必须能在绑定语料里逐字找到
         for code in _extract_code_tokens(plain):
-            if code not in allowed_codes:
+            if code not in codes:
                 issues.append({"field": field, "token": code,
-                               "context": plain[:80], "kind": "编号无出处"})
+                               "context": plain[:80], "kind": "编号无出处",
+                               "scope": scope})
     return issues
 
 
@@ -3819,12 +3868,13 @@ def main() -> int:
                   file=sys.stderr)
         # V1-5 非物理拦截：QA 失败只落盘 + 打 stderr，不阻断渲染/更新首页/RSS/推送。
         # 页面顶部 review-note 横幅仅由 hard 级高风险触发（render_daily 不读 review_required）。
-        # 数字出处校验为「输入全局语料匹配」（非逐条新闻回查），存在误报，故暂不接发布阻断。
+        # D10 后数字出处已按字段绑定语料逐条回查；发布阻断闸门仍需独立评估（见 D1）。
         data["review_required"] = not qa["passed"]
         if not qa["passed"]:
             if num_issues:
                 for iss in num_issues[:10]:
-                    print(f"[QA] 数字无出处: {iss['field']} = {iss['token']} （{iss['context'][:40]}）",
+                    print(f"[QA] 数字无出处({iss.get('scope', '全局')}): "
+                          f"{iss['field']} = {iss['token']} （{iss['context'][:40]}）",
                           file=sys.stderr)
             for hr in qa.get("evidence", {}).get("high_risk_unverified", [])[:10]:
                 print(f"[QA] 高风险未核实: {hr['title'][:40]} "
