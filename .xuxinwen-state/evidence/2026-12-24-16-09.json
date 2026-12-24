@@ -1,0 +1,855 @@
+{
+  "date": "2026-12-24",
+  "hh_mm": "16-09",
+  "period": 184,
+  "items": [
+    {
+      "item_id": "it-c952c92f762a",
+      "event_id": "ev-ecaafd298cdc",
+      "group_id": "g-7348a69b",
+      "final_html_anchor": "#s01",
+      "title": "金十数据整理：每日房地产行业动态汇总（2026-12-24）",
+      "source_type": "media",
+      "evidence_status": "verified",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "金十数据",
+          "source_type": "media",
+          "url": "https://flash.jin10.com/detail/20261224155416546800",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only",
+          "selected": true
+        },
+        {
+          "role": "evidence",
+          "source_name": "金十数据",
+          "source_type": "media",
+          "url": "https://flash.jin10.com/detail/20261224155416546800",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "media_domain",
+          "body_fetched": true,
+          "source_verified": true,
+          "selected": true
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:08",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:08",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-09"
+      },
+      "key_facts": {
+        "cause": null,
+        "finding": null,
+        "penalty": null,
+        "rectification": null,
+        "result": null,
+        "impact": null,
+        "dates": []
+      },
+      "brief": "【金十数据整理：每日房地产行业动态汇总（2026-12-24）】1. 全国住房城乡建设工作会议：努力稳住房地产市场。2. 全国住房城乡建设工作会议：以更大力度高质量推进城市更新，推动房地产高质量发展。3. 中指研究院：12月百城宅地溢价率较10月回升，年底仍有超千亿元土地待拍。4. 武汉升级住房公积金生育支持政策 最高上浮30%。5. 成都住房公积金缴存基数下限调整。6. 宁吉喆：房地产真正筑底，需要三个变量同时收敛，拐点信号则要盯四项硬指标。",
+      "full_text_len": 432
+    },
+    {
+      "item_id": "it-bc4d974ea4a9",
+      "event_id": "ev-87a35df57dcc",
+      "group_id": "g-7348a69b",
+      "final_html_anchor": "#s02",
+      "title": "大S豪宅亏400万卖出",
+      "source_type": "topic",
+      "evidence_status": "no_candidate",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "微博",
+          "source_type": "topic",
+          "url": "https://s.weibo.com/weibo?q=%23%E5%A4%A7S%E8%B1%AA%E5%AE%85%E4%BA%8F400%E4%B8%87%E5%8D%96%E5%87%BA%23",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:08",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:08",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-09"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：大S豪宅亏400万卖出｜来源：微博（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-0b3ead68fd46",
+      "event_id": "ev-f00d191d0dc8",
+      "group_id": "g-de864caf",
+      "final_html_anchor": "#s03",
+      "title": "这届年轻人为什么偏爱只工作不上班",
+      "source_type": "topic",
+      "evidence_status": "no_candidate",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "百度热搜",
+          "source_type": "topic",
+          "url": "https://www.baidu.com/s?wd=%E8%BF%99%E5%B1%8A%E5%B9%B4%E8%BD%BB%E4%BA%BA%E4%B8%BA%E4%BB%80%E4%B9%88%E5%81%8F%E7%88%B1%E5%8F%AA%E5%B7%A5%E4%BD%9C%E4%B8%8D%E4%B8%8A%E7%8F%AD",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:08",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:08",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-09"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：这届年轻人为什么偏爱只工作不上班｜来源：百度热搜（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-3e1649a166b7",
+      "event_id": "ev-dcab9c84165f",
+      "group_id": "g-6becfdb0",
+      "final_html_anchor": "#s04",
+      "title": "今年我国以旧换新带动相关商品销售超 2.4 万亿元、惠及超 3 亿人次，明年将优化消费品以旧换新实施机制",
+      "source_type": "media",
+      "evidence_status": "verified",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "IT之家",
+          "source_type": "media",
+          "url": "https://www.ithome.com/1/046/916.htm",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only",
+          "selected": true
+        },
+        {
+          "role": "evidence",
+          "source_name": "IT之家",
+          "source_type": "media",
+          "url": "https://www.ithome.com/1/046/916.htm",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "media_domain",
+          "body_fetched": true,
+          "source_verified": true,
+          "selected": true
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:08",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:08",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-09"
+      },
+      "key_facts": {
+        "cause": null,
+        "finding": null,
+        "penalty": null,
+        "rectification": null,
+        "result": null,
+        "impact": null,
+        "dates": []
+      },
+      "brief": "IT之家 12 月 24 日消息，商务部新闻发言人黄玲今日在例行新闻发布会上表示，2026 年消费品以旧换新政策扎实有序推进，持续发挥扩大消费、促进转型、改善民生等作用。黄玲还表示，商务部 2027 年将会同相关部门进一步优化消费品以旧换新实施机制，更好发挥政策效能。商务部表示，2026 年消费品以旧换新政策更加突出智能化导向，顺应居民消费升级需求，推动智能穿戴、智能机器人等智能产品加速普及。升级类商品中，通讯器材、化妆品零售额分别增长 15.1% 和 4.6%。",
+      "full_text_len": 1352
+    },
+    {
+      "item_id": "it-88dec26b9503",
+      "event_id": "ev-780e277f929b",
+      "group_id": "g-48368cf4",
+      "final_html_anchor": "#s05",
+      "title": "OpenAI 计划开设自营体验空间，展示、销售神秘硬件设备",
+      "source_type": "media",
+      "evidence_status": "verified",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "IT之家",
+          "source_type": "media",
+          "url": "https://www.ithome.com/1/046/937.htm",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only",
+          "selected": true
+        },
+        {
+          "role": "evidence",
+          "source_name": "IT之家",
+          "source_type": "media",
+          "url": "https://www.ithome.com/1/046/937.htm",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "media_domain",
+          "body_fetched": true,
+          "source_verified": true,
+          "selected": true
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:08",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:08",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-09"
+      },
+      "key_facts": {
+        "cause": null,
+        "finding": null,
+        "penalty": null,
+        "rectification": null,
+        "result": null,
+        "impact": null,
+        "dates": []
+      },
+      "brief": "IT之家 12 月 24 日消息，据《财富》杂志昨天报道，OpenAI 已在谋划其首款硬件设备的销售渠道，让消费者能够在这款产品上市后，前往最适合的场所上手体验。零售策略是这款产品上市计划的重要部分，甚至可能决定这款新型设备的成败。该产品预计于 2027 年推出，由苹果前设计主管乔纳森 · 艾维（IT之家注：Jony Ive）领衔的团队负责设计。彭博社早些时候报道称，该设备将采用便携式设计，还带有能移动的机械结构。",
+      "full_text_len": 714
+    },
+    {
+      "item_id": "it-0f4bc37ed66c",
+      "event_id": "ev-6f85a02646fc",
+      "group_id": "g-4a7f0aa0",
+      "final_html_anchor": "#s06",
+      "title": "火锅冒菜麻辣烫 分不清",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "百度热搜",
+          "source_type": "topic",
+          "url": "https://www.baidu.com/s?wd=%E7%81%AB%E9%94%85%E5%86%92%E8%8F%9C%E9%BA%BB%E8%BE%A3%E7%83%AB+%E5%88%86%E4%B8%8D%E6%B8%85",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "你分得清火锅冒菜麻辣烫吗？_新闻频道_中华网",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=8a044c9aeff4b6e7d5d4609dfe37fbacc589652e1da3619d73dd274134f35ae0JmltdHM9MTc5ODA3MDQwMA&ptn=3&ver=2&hsh=4&fclid=08838569-10be-6ae0-0c81-9d5011e56ba5&u=a1aHR0cHM6Ly9uZXdzLmNoaW5hLmNvbS9zb2NpYWxnZC8xMDAwMDE2OS8yMDI2MTIyNC81MDA4MTQ5Ny5odG1s&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "麻辣烫和冒菜到底有什么区别？别再傻傻分不清了！ - 知乎",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=2a01552ffa74046b9731282ad1f74c2f3501df7e9591b6e034f5b43265106015JmltdHM9MTc5ODA3MDQwMA&ptn=3&ver=2&hsh=4&fclid=08838569-10be-6ae0-0c81-9d5011e56ba5&u=a1aHR0cHM6Ly96aHVhbmxhbi56aGlodS5jb20vcC8xOTE3NjY3NDUyNjM4MjA0NTk5&ntb=1",
+          "published_at": {
+            "value": "2025年6月15日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "你分得清火锅冒菜麻辣烫吗？ - 中华网",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=b5fcf7447014022407ff6a5de24f604785f8d12016bac9dede6e2b6ac7bdd3e3JmltdHM9MTc5ODA3MDQwMA&ptn=3&ver=2&hsh=4&fclid=08838569-10be-6ae0-0c81-9d5011e56ba5&u=a1aHR0cHM6Ly8zZy5jaGluYS5jb20vYWN0L25ld3MvMTAwMDAxNjkvMjAyNjEyMjQvNTAwODE0OTcuaHRtbA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "一张图告诉你火锅、麻辣烫、冒菜的区别 - 搜狐",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=f8c47d1cecc0ad14a686fc574445a6f8e82a5b505ee15cfba69d4c1e79fc7d42JmltdHM9MTc5ODA3MDQwMA&ptn=3&ver=2&hsh=4&fclid=08838569-10be-6ae0-0c81-9d5011e56ba5&u=a1aHR0cHM6Ly93d3cuc29odS5jb20vYS8xNDk0NjQ3NTVfNzQ0ODky&ntb=1",
+          "published_at": {
+            "value": "2017年6月16日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "麻辣烫是改良后的冒菜吗？一文讲清两者区别与渊源_百度文库",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=8eb95e667b29ba2571910e03f6591d76431775021edc00d26ed3a10f3b9629adJmltdHM9MTc5ODA3MDQwMA&ptn=3&ver=2&hsh=4&fclid=08838569-10be-6ae0-0c81-9d5011e56ba5&u=a1aHR0cHM6Ly93ZW5rdS5iYWlkdS5jb20vdmlldy9hNzJhZjdjOWUwNWMzYjM1NjdlYzEwMmRlMmJkOTYwNTkwYzZkOTk5Lmh0bWw&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "火锅、麻辣烫、冒菜、冷锅串串、钵钵鸡傻傻分不清？最全技术贴来了！",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=1119bc2ededb06fc86b0efb08aba52600890a0b769d3889595418af2466ca493JmltdHM9MTc5ODA3MDQwMA&ptn=3&ver=2&hsh=4&fclid=08838569-10be-6ae0-0c81-9d5011e56ba5&u=a1aHR0cHM6Ly96aHVhbmxhbi56aGlodS5jb20vcC8zNDk5ODM5Mw&ntb=1",
+          "published_at": {
+            "value": "2018年3月27日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:08",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:08",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-09"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：火锅冒菜麻辣烫 分不清｜来源：百度热搜（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-b134b69ec1a0",
+      "event_id": "ev-a8a60d9511e1",
+      "group_id": "g-9ea72326",
+      "final_html_anchor": "#s07",
+      "title": "张海平：中国经济的卡点是利润太薄",
+      "source_type": "unverified",
+      "evidence_status": "candidate_only",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "联合早报",
+          "source_type": "unverified",
+          "url": "https://www.zaochenbao.com/news/opinion/202612/2487709.html",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only",
+          "selected": true
+        },
+        {
+          "role": "evidence",
+          "source_name": "联合早报",
+          "source_type": "unverified",
+          "url": "https://www.zaochenbao.com/news/opinion/202612/2487709.html",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain",
+          "body_fetched": true,
+          "source_verified": false,
+          "selected": true
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:08",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:08",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-09"
+      },
+      "key_facts": {
+        "cause": null,
+        "finding": null,
+        "penalty": null,
+        "rectification": null,
+        "result": null,
+        "impact": null,
+        "dates": []
+      },
+      "brief": "�����籨������ ���� �ź�ƽ���й����õĿ���������̫�� ������2026-12-24 09:15 | ���� ��Դ�������籨������ --> �й����ر��¹���������ǰ11����ó��˳���1.16������Ԫ���ٴ�ͬ���¸ߡ���������뾭�ù��������Ļ���ٴ�����������Ρ��ھ�ʽ��������������Ϣ����һ������һ�����⣺��������ȫ���磬",
+      "full_text_len": 2628
+    },
+    {
+      "item_id": "it-38d350ac5465",
+      "event_id": "ev-63d1334d968e",
+      "group_id": "g-248e0ea0",
+      "final_html_anchor": "#s08",
+      "title": "槟榔行业“不确定因素”风波背后：全国统一监管还有多远？",
+      "source_type": "media",
+      "evidence_status": "verified",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "澎湃新闻",
+          "source_type": "media",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34677582",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only",
+          "selected": true
+        },
+        {
+          "role": "evidence",
+          "source_name": "澎湃新闻",
+          "source_type": "media",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34677582",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "media_domain",
+          "body_fetched": true,
+          "source_verified": true,
+          "selected": true
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "12月4日",
+          "source": "full_text",
+          "verification_status": "auto_extracted"
+        },
+        "announced_at": {
+          "value": "11月24日",
+          "source": "full_text",
+          "verification_status": "auto_extracted"
+        },
+        "discovery_time": {
+          "value": "16:08",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:08",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-09"
+      },
+      "key_facts": {
+        "cause": null,
+        "finding": null,
+        "penalty": {
+          "text": "2017年，该槟榔厂因生产经营超限量使用食品添加剂甜蜜素的食用槟榔，被湘潭市食品药品监督管理局罚款8万元。",
+          "source_span": "2017年，该槟榔厂因生产经营超限量使用食品添加剂甜蜜素的食用槟榔，被湘潭市食品药品监督管理局罚款8万元。",
+          "span_verified": true
+        },
+        "rectification": {
+          "text": "有当地商户接受媒体采访时称，看到告知书后，店内槟榔产品暂时下架，打算弄清楚规定细节后再考虑是否上架。",
+          "source_span": "有当地商户接受媒体采访时称，看到告知书后，店内槟榔产品暂时下架，打算弄清楚规定细节后再考虑是否上架。",
+          "span_verified": true
+        },
+        "result": {
+          "text": "作为一种被列为致癌物、具有成瘾性的商品，槟榔被排除在食品生产许可目录之外，但对其销售流通尚无全国统一的监管政策。",
+          "source_span": "作为一种被列为致癌物、具有成瘾性的商品，槟榔被排除在食品生产许可目录之外，但对其销售流通尚无全国统一的监管政策。",
+          "span_verified": true
+        },
+        "impact": {
+          "text": "她认为，随手可买的消费环境、大人吃槟榔的行为，都会影响到孩子们，其根源，是社会对槟榔危害的认知不足。",
+          "source_span": "她认为，随手可买的消费环境、大人吃槟榔的行为，都会影响到孩子们，其根源，是社会对槟榔危害的认知不足。",
+          "span_verified": true
+        },
+        "dates": [
+          {
+            "text": "12月4日",
+            "source_span": "12月4日",
+            "span_verified": true
+          },
+          {
+            "text": "12月17日",
+            "source_span": "12月17日",
+            "span_verified": true
+          },
+          {
+            "text": "11月10日",
+            "source_span": "11月10日",
+            "span_verified": true
+          },
+          {
+            "text": "11月24日",
+            "source_span": "11月24日",
+            "span_verified": true
+          }
+        ]
+      },
+      "brief": "2017年，该槟榔厂因生产经营超限量使用食品添加剂甜蜜素的食用槟榔，被湘潭市食品药品监督管理局罚款8万元。作为一种被列为致癌物、具有成瘾性的商品，槟榔被排除在食品生产许可目录之外，但对其销售流通尚无全国统一的监管政策。有当地商户接受媒体采访时称，看到告知书后，店内槟榔产品暂时下架，打算弄清楚规定细节后再考虑是否上架。",
+      "full_text_len": 5534
+    },
+    {
+      "item_id": "it-db363ddd1a72",
+      "event_id": "ev-cc441d9c7496",
+      "group_id": "g-c588b0d4",
+      "final_html_anchor": "#s09",
+      "title": "马上评｜冬天穿短袖工装，魏家凉皮别对员工太“凉”",
+      "source_type": "media",
+      "evidence_status": "verified",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "澎湃新闻",
+          "source_type": "media",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34775262",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only",
+          "selected": true
+        },
+        {
+          "role": "evidence",
+          "source_name": "澎湃新闻",
+          "source_type": "media",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34775262",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "media_domain",
+          "body_fetched": true,
+          "source_verified": true,
+          "selected": true
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:08",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:08",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-09"
+      },
+      "key_facts": {
+        "cause": null,
+        "finding": null,
+        "penalty": null,
+        "rectification": null,
+        "result": null,
+        "impact": {
+          "text": "长袖露在短袖外面是否符合要求，会不会影响操作，都要由员工自己试探。",
+          "source_span": "长袖露在短袖外面是否符合要求，会不会影响操作，都要由员工自己试探。",
+          "span_verified": true
+        },
+        "dates": []
+      },
+      "brief": "近日，有网友发帖称，在杭州一家魏家凉皮门店看到，大冬天里店员仍穿着短袖工装服务，冻得直搓胳膊，希望品牌能够考虑员工的保暖需求。网友发帖称，在杭州一家魏家凉皮门店看到，大冬天里店员仍穿着短袖工装服务，冻得直搓胳膊。据大河报报道，涉事门店工作人员回应称，事发当天空调坏了，所以有些冷。该员工还表示，门店工装一年四季都是短袖，冬天会在里面加黑色短袖或者长袖。总部客服回应称，冬天工装确实是短袖，店里有空调，员工觉得冷可以在工装里面加T恤。这种一刀切的规定是不是过分了？",
+      "full_text_len": 1048
+    },
+    {
+      "item_id": "it-9348e0944ec1",
+      "event_id": "ev-bcf31b434323",
+      "group_id": "g-c588b0d4",
+      "final_html_anchor": "#s10",
+      "title": "刘强东父母双手冻红给员工煮饺子",
+      "source_type": "topic",
+      "evidence_status": "no_candidate",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "微博",
+          "source_type": "topic",
+          "url": "https://s.weibo.com/weibo?q=%23%E5%88%98%E5%BC%BA%E4%B8%9C%E7%88%B6%E6%AF%8D%E5%8F%8C%E6%89%8B%E5%86%BB%E7%BA%A2%E7%BB%99%E5%91%98%E5%B7%A5%E7%85%AE%E9%A5%BA%E5%AD%90%23",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:08",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:08",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-09"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：刘强东父母双手冻红给员工煮饺子｜来源：微博（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    }
+  ],
+  "qa": {
+    "passed": true,
+    "summary": "通过（含材料不足提示）",
+    "evidence": {
+      "high_risk_total": 0,
+      "high_risk_unverified": [],
+      "high_risk_candidate": [],
+      "fields": {
+        "total": 10,
+        "verified": 5,
+        "candidate_only": 1,
+        "no_candidate": 3,
+        "fetch_failed": 1,
+        "body_empty": 0,
+        "title_only": 0,
+        "with_full_text": 6,
+        "time_complete": 0,
+        "source_types": {
+          "media": 5,
+          "topic": 4,
+          "unverified": 1
+        },
+        "key_facts_total": 5,
+        "key_facts_verified": 5,
+        "event_id_coverage": 10,
+        "with_evidence_sources": 10,
+        "with_candidates": 1,
+        "with_selected": 6,
+        "source_roles": {
+          "discovery": 10,
+          "evidence": 12
+        },
+        "time_auto_extracted": 2,
+        "time_verified": 20,
+        "time_unknown": 28
+      },
+      "fact_repeat": [],
+      "act_blacklist_hits": []
+    }
+  },
+  "insight_placeholder_titles": []
+}
