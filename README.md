@@ -20,7 +20,7 @@ GitHub Actions (daily-news.yml，cron: 0 2 * * * UTC / 北京 10:00)
   │    ├─ AI 兴趣筛选（filter.method: ai）
   │    └─ 生成原始报告 output/html/YYYY-MM-DD/HH-MM.html
   ├─ convert_daily.py            转换为报纸风日报 + AI 三段式研判
-  │    ├─ 头条标题 / 信号速览 / 行动建议 / 深度阅读
+  │    ├─ 头条标题 / 信号速览（AI 信号卡）/ 今日要闻（仅新闻）/ 热议话题 / 深度阅读
   │    ├─ 跨期去重（.xuxinwen-state/last_report.json，7天）
   │    └─ 同事件聚合（相似标题合并为“同一事件·N个来源”）
   └─ git commit & push main      → GitHub Pages 自动部署

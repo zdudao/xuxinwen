@@ -306,6 +306,7 @@ def test_degraded_render():
     ai = {"stories": [], "signals": [], "actions": [], "insights": [], "headline": "测试头条"}
     risk = {"title": "海口餐厅火灾致6死3伤事故调查报告",
             "link": "https://www.baidu.com/s?wd=x", "source": "百度热搜",
+            "source_type": "media",
             "risk_flags": ["消防安全"], "evidence_status": cd.EVIDENCE_NO_CANDIDATE}
     d = dict(base)
     d["groups"] = [{"name": "监管", "count": 1, "items": [risk]}]
@@ -319,6 +320,7 @@ def test_degraded_render():
     # 候选源已有正文：海口火灾反查到澎湃 2865 字 → 不拖整期降级
     cand = {"title": "海口餐厅火灾致6死3伤事故调查报告",
             "link": "https://www.baidu.com/s?wd=x", "source": "百度热搜",
+            "source_type": "media",
             "risk_flags": ["消防安全"], "evidence_status": cd.EVIDENCE_CANDIDATE,
             "resolved_link": "https://www.thepaper.cn/newsDetail_forward_xxx",
             "full_text": "调查认定起火原因为焊渣引燃可燃物，动火作业未经审批……" * 40,
@@ -332,7 +334,8 @@ def test_degraded_render():
     check("候选源读者页不出现运营词", "人工确认" not in h3 and "再发布" not in h3)
 
     ok = {"title": "某品牌宣布降价", "link": "https://thepaper.cn/news/1",
-          "source": "澎湃新闻", "risk_flags": [], "evidence_status": cd.EVIDENCE_VERIFIED}
+          "source": "澎湃新闻", "source_type": "media",
+          "risk_flags": [], "evidence_status": cd.EVIDENCE_VERIFIED}
     d2 = dict(base)
     d2["groups"] = [{"name": "市场", "count": 1, "items": [ok]}]
     h2 = cd.render_daily(d2, ai, 180, tmp)
@@ -367,7 +370,8 @@ def test_v4_qa():
     tmp = tempfile.mkdtemp()
 
     def _data_with(title, kf=None, evidence_status=None):
-        it = {"title": title, "source": "百度热搜", "risk_flags": [],
+        it = {"title": title, "source": "百度热搜", "source_type": "media",
+              "risk_flags": [],
               "evidence_status": evidence_status or cd.EVIDENCE_VERIFIED}
         if kf is not None:
             it["key_facts"] = kf
@@ -607,9 +611,9 @@ def test_d10_number_provenance():
     d = {"date": "2026-12-23", "hh_mm": "10-00",
          "groups": [{"name": "g", "count": 2, "items": [
              {"title": "甲店开业，投资120万元", "summary": "占地800平方米",
-              "brief": "", "key_facts": {}, "alts": []},
+              "source_type": "media", "brief": "", "key_facts": {}, "alts": []},
              {"title": "乙店关停，涉及350名员工", "summary": "补偿款2000万元",
-              "brief": "", "key_facts": {}, "alts": []},
+              "source_type": "media", "brief": "", "key_facts": {}, "alts": []},
          ]}],
          "rss_items": []}
     base = {"headline": "", "signals": [], "actions": [], "insights": [],
@@ -675,6 +679,37 @@ def test_d10_number_provenance():
     iss = cd.check_number_provenance(d2, g)
     check("D10 fact 跨条编号被抓", any(i.get("kind") == "编号无出处" and
                                      i["token"] == "S2026M0156V" for i in iss))
+
+    # (g) 背景年份状语：判断/动作字段豁免硬故障（转人工复核），事实字段零豁免
+    h = copy.deepcopy(base)
+    h["stories"][0]["read"] = "背景上，麦当劳中国股权自2017年以来历经多轮调整，预计影响88万元"
+    iss = cd.check_number_provenance(d, h)
+    check("D10 read 背景年份状语豁免硬故障", not any(
+        i["token"] in ("2017年", "2017") for i in iss))
+    check("D10 read 无出处金额仍被抓", any(
+        i["field"] == "stories[0].read" and i["token"] == "88万元" for i in iss))
+    h2 = copy.deepcopy(base)
+    h2["stories"][0]["fact"] = "股权自2017年以来调整"
+    iss = cd.check_number_provenance(d, h2)
+    check("D10 fact 背景年份零豁免", any(
+        i["field"] == "stories[0].fact" and i["token"] == "2017年" for i in iss))
+
+    # QA 联动：本条无背景年份但全局有时，不得误判硬故障，须进 background_year 人工复核
+    d_bg = copy.deepcopy(d)
+    d_bg["groups"][0]["items"][1]["summary"] = "补偿款2000万元，2017年曾有同名门店"
+    a_bg = {"headline": "测试", "stories": [
+        {"title": "甲店开业，投资120万元", "fact": "甲店投资120万元",
+         "read": "股权自2017年以来调整", "act": "核对3条台账"},
+        {"title": "乙店关停，涉及350名员工", "fact": "乙店涉及350名员工",
+         "read": "补偿款2000万元", "act": "核对资质"}],
+        "signals": [], "actions": [], "insights": []}
+    iss_bg = cd.check_number_provenance(d_bg, a_bg)
+    q_bg = cd.qa_report(d_bg, a_bg, iss_bg)
+    check("D10 背景年份不进硬故障", iss_bg == [] and
+          not any(x["code"] == "number_provenance" for x in q_bg["hard_failures"]))
+    check("D10 背景年份进人工复核",
+          "background_year" in [x["code"] for x in q_bg["manual_review"]]
+          and q_bg["publish_gate"]["block"] is False)
 
 
 def test_d11_candidate_relevance():
@@ -755,7 +790,7 @@ def test_d1_gate_classification():
     """D1 分级发布闸门：硬故障 / 材料不足 / 人工复核分类与 publish_gate 独立性。"""
     def _mk(item=None, ai=None, issues=None, degraded=False):
         it = {"title": "甲店开业，投资120万元", "link": "https://thepaper.cn/1",
-              "source": "澎湃新闻", "risk_flags": [],
+              "source": "澎湃新闻", "source_type": "media", "risk_flags": [],
               "evidence_status": cd.EVIDENCE_VERIFIED}
         for f in ("event_at", "published_at", "announced_at",
                   "discovery_time", "trend_time"):
@@ -863,6 +898,119 @@ def test_d1_gate_classification():
           "garbled_text" in _codes(cd.check_html_structure(good_html.replace("实体头条", "实体\ufffd头条"))))
 
 
+def test_a_news_hot_split():
+    """A 方案（2026-12-25 调整）：要闻只放新闻；信号速览只放 AI 信号卡；热点另成「热议话题」板块；不再渲染行动建议。"""
+    import tempfile
+    # 归类：白名单来源=新闻，热榜/未验证=热点
+    check("A 归类 media→news", cd._editorial_kind({"source_type": "media"}) == "news")
+    check("A 归类 official→news", cd._editorial_kind({"source_type": "official"}) == "news")
+    check("A 归类 topic→hot", cd._editorial_kind({"source_type": "topic"}) == "hot")
+    check("A 归类 unverified→hot", cd._editorial_kind({"source_type": "unverified"}) == "hot")
+
+    tmp = tempfile.mkdtemp()
+    base = {"date": "2026-12-20", "hh_mm": "10-00", "rss_items": [],
+            "ai_blocks": [], "degraded": False, "total": 2, "filtered": 2}
+    news = {"title": "周大福回应内地门店数量减少", "link": "https://thepaper.cn/n1",
+            "source": "澎湃新闻", "source_type": "media", "risk_flags": [],
+            "evidence_status": cd.EVIDENCE_TITLE_ONLY}
+    hot = {"title": "雪天点外卖 答案不在消费者的愧疚里", "link": "https://www.baidu.com/s?wd=x",
+           "source": "百度热搜", "source_type": "topic", "risk_flags": [],
+           "evidence_status": cd.EVIDENCE_NO_CANDIDATE}
+    d = dict(base)
+    d["groups"] = [{"name": "市场", "count": 2, "items": [news, hot]}]
+    ai = {"headline": "测试头条",
+          "signals": [{"tag": "信号", "title": "测试信号标题", "desc": "测试信号说明"}],
+          "actions": [{"num": "01", "title": "不该出现的旧行动卡",
+                       "phenomenon": "现象", "judgment": "判断", "action": "动作"}],
+          "insights": [],
+          "stories": [{"fact": "周大福回应门店减少", "read": "判断", "act": "动作"}],
+          "hot": [{"title": "雪天点外卖 答案不在消费者的愧疚里",
+                   "why_hot": "雪天骑手与消费者的情绪对立点燃讨论",
+                   "focus": "消费者该不该愧疚、平台是否免责",
+                   "evolution": "盯平台恶劣天气免责是否扩展到商家"}]}
+    h = cd.render_daily(d, ai, 180, tmp)
+    check("A 新闻板块标题按新闻条数", "今日 1 条要闻" in h)
+    check("A 信号速览板块出现", '<h2>信号速览</h2>' in h and 'class="signals reveal"' in h)
+    check("A AI 信号卡在信号速览内", "测试信号标题" in h and "测试信号说明" in h)
+    check("A 信号速览不含热点卡", "signal-hot" not in h and 'id="h01"' in h)
+    check("A 热点独立「热议话题」板块", '<h2>热议话题</h2>' in h and 'class="hot reveal" id="h01"' in h)
+    check("A 板块顺序 信号速览→要闻→热议话题",
+          h.find("<h2>信号速览</h2>") < h.find("今日 1 条要闻") < h.find("<h2>热议话题</h2>"))
+    check("A 不再有旧「热点观察」栏", "热点观察" not in h)
+    check("A 热点写为什么火/关注点/演化追踪",
+          "为什么火" in h and "关注点" in h and "演化追踪" in h)
+    check("A 热点正文取自 AI hot 字段", "雪天骑手与消费者的情绪对立点燃讨论" in h)
+    # 热点不进要闻栏：要闻区域（「今日 1 条要闻」到下一个 sec-head）内不出现热点标题
+    _ns = h.find("今日 1 条要闻")
+    _ne = h.find('class="sec-head', _ns + 10)
+    _news_zone = h[_ns:_ne if _ne > _ns else len(h)]
+    check("A 热点不进要闻栏", "雪天点外卖" not in _news_zone and "周大福" in _news_zone)
+    # 热点不套 FACT/READ/ACT：热点卡片内不应出现 field sec / 核心事件
+    _hs = h.find('class="hot reveal" id="h01"')
+    _he = h.find('</article>', _hs)
+    _hot_zone = h[_hs:_he if _he > _hs else len(h)]
+    check("A 热点不套 FACT/READ/ACT",
+          'class="field sec"' not in _hot_zone and "核心事件" not in _hot_zone)
+    check("A 热点卡带标题链接与来源原链",
+          'class="h-title" href=' in _hot_zone and 'class="h-src"' in _hot_zone)
+    # 行动建议板块已删除：即使旧 JSON 里还有 actions 也不渲染
+    check("A 不再渲染今日行动建议",
+          "今日行动建议" not in h and "action-card" not in h and "不该出现的旧行动卡" not in h)
+    # 旧 JSON 无 hot 字段时降级为说明，不报错
+    ai2 = {"headline": "测试头条", "signals": [], "actions": [], "insights": [],
+           "stories": [{"fact": "f", "read": "r", "act": "a"}]}
+    h2 = cd.render_daily(d, ai2, 180, tmp)
+    check("A 无 hot 字段时热点降级为说明", "仅为热榜议题" in h2)
+    # 全部热点时新闻板块不出现，但热议话题板块仍有热点
+    d3 = dict(base)
+    d3["groups"] = [{"name": "市场", "count": 1, "items": [hot]}]
+    h3 = cd.render_daily(d3, ai, 180, tmp)
+    check("A 全是热点时无要闻板块但热议话题有热点",
+          "条要闻" not in h3 and "<h2>热议话题</h2>" in h3 and 'id="h01"' in h3)
+    # 契约统一：提示词 / QA / D10 / 渲染均以「stories 只含新闻、按新闻顺序」为准
+    check("A 契约 stories 只写新闻",
+          len(cd.news_items_of(d)) == 1 and len(ai["stories"]) == 1)
+    check("A 契约 QA 条数一致无硬故障", cd.qa_report(d, ai, [])["hard_failures"] == [])
+
+    import re as _re2
+    n1 = {"title": "甲店开业投资120万元", "source_type": "media", "source": "澎湃新闻",
+          "link": "https://thepaper.cn/a", "risk_flags": [],
+          "evidence_status": cd.EVIDENCE_TITLE_ONLY}
+    n2 = {"title": "乙店关停涉及350名员工", "source_type": "official", "source": "商务部",
+          "link": "https://gov.cn/b", "risk_flags": [],
+          "evidence_status": cd.EVIDENCE_TITLE_ONLY}
+    n3 = {"title": "丙店扩店新增80个岗位", "source_type": "media", "source": "IT之家",
+          "link": "https://ithome.com/c", "risk_flags": [],
+          "evidence_status": cd.EVIDENCE_TITLE_ONLY}
+    h1 = dict(hot, title="热搜话题一")
+    h2 = dict(hot, title="热搜话题二", link="https://www.baidu.com/s?wd=x2")
+    d4 = dict(base)
+    d4["groups"] = [{"name": "混合", "count": 5, "items": [h1, n1, h2, n2, n3]}]
+    ai4 = {"headline": "测试", "signals": [], "insights": [],
+           "stories": [{"fact": "甲店投资120万元", "read": "判断一", "act": "动作一"},
+                       {"fact": "乙店涉及350名员工", "read": "判断二", "act": "动作二"},
+                       {"fact": "丙店新增80个岗位", "read": "判断三", "act": "动作三"}],
+           "hot": [{"title": "热搜话题一", "why_hot": "w1", "focus": "f1", "evolution": "e1"},
+                   {"title": "热搜话题二", "why_hot": "w2", "focus": "f2", "evolution": "e2"}]}
+    check("A 契约 news_items_of 按新闻顺序",
+          [x["title"] for x in cd.news_items_of(d4)] == [n1["title"], n2["title"], n3["title"]])
+    check("A 契约 QA 条数一致（多新闻+热点穿插）",
+          "count_mismatch" not in [x["code"] for x in cd.qa_report(d4, ai4, [])["hard_failures"]])
+    check("A 契约 D10 只按新闻绑定语料", cd.check_number_provenance(d4, ai4) == [])
+    bad = copy.deepcopy(ai4)
+    bad["stories"][0]["fact"] = "甲店涉及350名员工"
+    check("A 契约 D10 跨新闻仍抓本条",
+          any(i["field"] == "stories[0].fact" and i["token"] == "350"
+              for i in cd.check_number_provenance(d4, bad)))
+    h4 = cd.render_daily(d4, ai4, 180, tmp)
+    facts = [_re2.sub(r"<.*?>", "", x) for x in
+             _re2.findall(r'<div class="field sec">.*?<p class="f-body">(.*?)</p>', h4, _re2.S)]
+    check("A 契约 要闻按新闻顺序取段不串行",
+          facts == ["甲店投资120万元", "乙店涉及350名员工", "丙店新增80个岗位"], str(facts))
+    check("A 契约 热点卡两条齐全",
+          'id="h01"' in h4 and 'id="h02"' in h4 and "w1" in h4 and "w2" in h4)
+
+
 if __name__ == "__main__":
     test_local()
     test_degraded_render()
@@ -874,6 +1022,7 @@ if __name__ == "__main__":
     test_d11_candidate_relevance()
     test_d12_insight_blocks()
     test_d1_gate_classification()
+    test_a_news_hot_split()
     if "--live" in sys.argv:
         test_live()
     print("\n===== 回归测试结果 =====")
