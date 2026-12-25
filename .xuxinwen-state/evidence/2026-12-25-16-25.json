@@ -1,0 +1,876 @@
+{
+  "date": "2026-12-25",
+  "hh_mm": "16-25",
+  "period": 185,
+  "items": [
+    {
+      "item_id": "it-0933ed8c5d50",
+      "event_id": "ev-b0d886e2bb45",
+      "group_id": "g-cdc0bde1",
+      "final_html_anchor": "#s01",
+      "title": "住建部部署明年房地产工作重点：推动基础制度平稳落地，“一项目一策”处置库存",
+      "source_type": "media",
+      "evidence_status": "verified",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "澎湃新闻",
+          "source_type": "media",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34779584",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only",
+          "selected": true
+        },
+        {
+          "role": "evidence",
+          "source_name": "澎湃新闻",
+          "source_type": "media",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34779584",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "media_domain",
+          "body_fetched": true,
+          "source_verified": true,
+          "selected": true
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "12月23日",
+          "source": "full_text",
+          "verification_status": "auto_extracted"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:24",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:24",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-25"
+      },
+      "key_facts": {
+        "cause": null,
+        "finding": null,
+        "penalty": null,
+        "rectification": null,
+        "result": null,
+        "impact": null,
+        "dates": [
+          {
+            "text": "12月23日",
+            "source_span": "12月23日",
+            "span_verified": true
+          },
+          {
+            "text": "12月23日",
+            "source_span": "12月23日",
+            "span_verified": true
+          }
+        ]
+      },
+      "brief": "12月23日至24日，全国住房城乡建设工作会议在北京召开。会议总结回顾2026年工作，分析面临的形势和任务，研究部署2027年重点工作。中指研究院分析指出，“8.28新政”落地表明房地产发展新模式基础制度顶层设计已经完成，项目公司制、主办银行制和现房销售制一体推进。中央经济工作会议指出要“鼓励地方积极探索城市更新可持续发展模式”，指明了2027年城市更新的侧重方向，本次全国住建工作会议进一步明确“以更大力度高质量推进城市更新”，“以城市更新为重要抓手”推动城市高质量发展。",
+      "full_text_len": 2753
+    },
+    {
+      "item_id": "it-71f8d61a6d55",
+      "event_id": "ev-8104a3ea14cd",
+      "group_id": "g-cdc0bde1",
+      "final_html_anchor": "#h01",
+      "title": "【视频】中国多地商场节前拆除圣诞树 北上广仍见圣诞装饰",
+      "source_type": "unverified",
+      "evidence_status": "candidate_only",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "联合早报",
+          "source_type": "unverified",
+          "url": "https://www.zaochenbao.com/news/china/202612/2587774.html",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only",
+          "selected": true
+        },
+        {
+          "role": "evidence",
+          "source_name": "联合早报",
+          "source_type": "unverified",
+          "url": "https://www.zaochenbao.com/news/china/202612/2587774.html",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain",
+          "body_fetched": true,
+          "source_verified": false,
+          "selected": true
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:24",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:24",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-25"
+      },
+      "key_facts": {
+        "cause": null,
+        "finding": null,
+        "penalty": null,
+        "rectification": null,
+        "result": null,
+        "impact": null,
+        "dates": []
+      },
+      "brief": "�����籨������ ���� ����Ƶ���й�����̳���ǰ���ʥ���� ���Ϲ��Լ�ʥ��װ�� ������2026-12-25 10:51 | ���� ��Դ�������籨������ --> �й��Ϻ�������ȵز����̳��ݱ���ʥ����ǰϦ���Ի�������豸���ϵ�Ϊ�ɣ���ǰ���ʥ�������������������Ϻ��͹��ݵȵ��Կɼ�����ʥ��װ�Σ����������������մ򿨡� ����",
+      "full_text_len": 1618
+    },
+    {
+      "item_id": "it-720bedc8b2ce",
+      "event_id": "ev-bf9b3a9376c2",
+      "group_id": "g-de864caf",
+      "final_html_anchor": "#h02",
+      "title": "今年最火小生意两个月赚了上千万",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "百度热搜",
+          "source_type": "topic",
+          "url": "https://www.baidu.com/s?wd=%E4%BB%8A%E5%B9%B4%E6%9C%80%E7%81%AB%E5%B0%8F%E7%94%9F%E6%84%8F%E4%B8%A4%E4%B8%AA%E6%9C%88%E8%B5%9A%E4%BA%86%E4%B8%8A%E5%8D%83%E4%B8%87",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "今年最火小生意，两个月赚了上千万，订单排到一个月后",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=e51b974232b148d94c5a53bcee9431084ebd58c6c4d2629bc6837c9f4abde9ebJmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=33c637f5-40bb-6ebb-2e92-2fcf413d6f2f&u=a1aHR0cHM6Ly93d3cudG91dGlhby5jb20vYXJ0aWNsZS83NzIyMzA2NDIyNDI3MzcwMDM0Lw&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "今年最火的小生意，两个月赚了上千万 - MSN",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=29a3704751db8f9220f8690981d9babbe35b67af18ff44f6d74c617006284b6cJmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=33c637f5-40bb-6ebb-2e92-2fcf413d6f2f&u=a1aHR0cHM6Ly93d3cubXNuLmNvbS96aC1jbi9uZXdzL290aGVyLyVFNCVCQiU4QSVFNSVCOSVCNCVFNiU5QyU4MCVFNyU4MSVBQiVFNyU5QSU4NCVFNSVCMCU4RiVFNyU5NCU5RiVFNiU4NCU4Ri0lRTQlQjglQTQlRTQlQjglQUElRTYlOUMlODglRTglQjUlOUElRTQlQkElODYlRTQlQjglOEElRTUlOEQlODMlRTQlQjglODcvYXItQUEyazlTSEU&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "今年最火的小生意，两个月赚上千万 - 企查查",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=e20aa96dd69e025f79809b7be6e7a76cdadbc48079aa5504041c86e8256f0392JmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=33c637f5-40bb-6ebb-2e92-2fcf413d6f2f&u=a1aHR0cHM6Ly93d3cucWNjLmNvbS9wb3N0LzcxOTg1ODM4OC5odG1s&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "成本几千块，月入两三万！今年最火的生意，开始批量倒闭？",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=abbf07e6443cb6830c4e38c40cd6833491e3d32bb995f5c54cea8b17f06b5bb5JmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=33c637f5-40bb-6ebb-2e92-2fcf413d6f2f&u=a1aHR0cHM6Ly9uZXdzLnFxLmNvbS9yYWluL2EvMjAyNjEwMTdBMDROMFowMA&ntb=1",
+          "published_at": {
+            "value": "2026年10月17日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "2025年十大暴利小生意：不起眼却月入过万的创业机会全解析",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=bd527fc3663a1bc4402fc333cbc37bb9fccb1ee754ddc064d2213786942f2613JmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=33c637f5-40bb-6ebb-2e92-2fcf413d6f2f&u=a1aHR0cHM6Ly93d3cudG91dGlhby5jb20vYXJ0aWNsZS83NDcyMzc0MTc2NzMwMjM1NDMyLw&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "成本几千块，月入两三万！今年最火的生意，开始批量倒闭？",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=b44b3a9d604c4b1f1cdfe6cd47c66b113b04c1e7df09549320b0e09d56c3976cJmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=33c637f5-40bb-6ebb-2e92-2fcf413d6f2f&u=a1aHR0cHM6Ly9uZXdzLnFxLmNvbS9yYWluL2EvMjAyNjEwMThBMDU3RDcwMA&ntb=1",
+          "published_at": {
+            "value": "2026年10月18日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:24",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:24",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-25"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：今年最火小生意两个月赚了上千万｜来源：百度热搜（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-d0bcbd4c1f73",
+      "event_id": "ev-8e51cd1b56f0",
+      "group_id": "g-bd81d422",
+      "final_html_anchor": "#h03",
+      "title": "小奶酪甜品节爽吃测评",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "抖音",
+          "source_type": "topic",
+          "url": "https://www.douyin.com/hot/2832366",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "小奶酪甜品节爽吃测评 - 抖音热榜 - 抖音",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=12ac2280df12f5737b831f2f201f854e43bbde2dbc6f3a36ddfb50ea1b861227JmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=05f3ab66-3521-604f-15da-b35c342861eb&u=a1aHR0cHM6Ly93d3cuZG91eWluLmNvbS9ob3QvMjgzMjM2Ng&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "小奶酪甜品节-热点资讯",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=dbbf330efe7ee0f998203f9cbd899c743b94b3aa2b143834e5ddd9fc9eb6b3d1JmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=05f3ab66-3521-604f-15da-b35c342861eb&u=a1aHR0cHM6Ly93d3cuaXFpeWkuY29tL3ZfMjk0b3F3djBraWsuaHRtbA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "# 小奶酪甜品节 - 抖音",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=51ea3ec290a658b97ea7365bdca8dc7f92614f01c2cae79f715f191c22a3c31dJmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=05f3ab66-3521-604f-15da-b35c342861eb&u=a1aHR0cHM6Ly93d3cuZG91eWluLmNvbS9oYXNodGFnLzc3MDc5ODMxNjc4NDM2MzMxNjE&ntb=1",
+          "published_at": {
+            "value": "2026年12月5日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "北国好风光，冰雪有点甜！首届“小奶酪甜品节”落地哈尔滨银泰城_哔 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=6975a149ac35083f93f50874d200bc3402d3f32c38c50b4d6af192804a60d2aaJmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=05f3ab66-3521-604f-15da-b35c342861eb&u=a1aHR0cHM6Ly93d3cuYmlsaWJpbGkuY29tL3ZpZGVvL0JWMXFDU3h6a0U0VC8&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "全国85家甜品品牌齐聚！哈尔滨举办首届冰雪文化小奶酪甜品节",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=1812e72a3a3ded6c872b601583f2992d1373fddfaa2835c53d89cb8d4b43b93cJmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=05f3ab66-3521-604f-15da-b35c342861eb&u=a1aHR0cHM6Ly9uZXdzLnFxLmNvbS9yYWluL2EvMjAyNjEyMjRBMElIRzgwMA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "【哈尔滨新闻】一城奇缘 遇见卓越 | 85家甜品挤进冰城 首届小奶酪甜品节 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=f2ac0df9409a7d09f7efbd4cdf38979a98e8cd54a621dea1aa682d29b2888f31JmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=05f3ab66-3521-604f-15da-b35c342861eb&u=a1aHR0cHM6Ly9mZW5nLmlmZW5nLmNvbS9jLzh6N21GeWJuV0RS&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:24",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:24",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-25"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：小奶酪甜品节爽吃测评｜来源：抖音（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-fb1329156db1",
+      "event_id": "ev-274b7bcb6df0",
+      "group_id": "g-bd81d422",
+      "final_html_anchor": "#h04",
+      "title": "我的年度美味结算画面",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "抖音",
+          "source_type": "topic",
+          "url": "https://www.douyin.com/hot/2829722",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "我的年度美味结算画面 - 抖音热榜 - 抖音",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=0ef1d721a72b1925fa0913ddd905ab7d576001bc3eeff534d073fe9cf04938f1JmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=1df95b3d-e6d5-6ff4-0f88-4307e7da6e46&u=a1aHR0cHM6Ly93d3cuZG91eWluLmNvbS9ob3QvMjgyOTcyMg&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "老吃家们也迎来了专属于自己的年度美味结算画面#我的年度美味结算画面 #年度美味 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=c36ac7540992d8bb3a6e288f1ff8fc1efb7d9e04c51c9a6ad26fbd25b429b537JmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=1df95b3d-e6d5-6ff4-0f88-4307e7da6e46&u=a1aHR0cHM6Ly93d3cueW91dHViZS5jb20vd2F0Y2g_dj05UWhXMjE2S1lxYw&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "我的年度美味结算画面#我的美味年度结算画面 #年度美味大赏#头号生 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=4f1f764be5caf53825d776e2a7ae1773b8ef6671b41c7039acf43cc8c52b1d36JmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=1df95b3d-e6d5-6ff4-0f88-4307e7da6e46&u=a1aHR0cHM6Ly93d3cuZG91eWluLmNvbS92aWRlby83NzIxMDM0OTgzNTgyNDY1MTI2&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "2026年度美味 好好吃饭又一年 #年度美味大赏 #我的年度美味结算画面 #2026年度 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=0c17f80eed7cae3ad4ef0e14a76f62455298eceb302bb3fd571d1fddca78d16fJmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=1df95b3d-e6d5-6ff4-0f88-4307e7da6e46&u=a1aHR0cHM6Ly93d3cuaXFpeWkuY29tL3ZfdWFxZWo2ODRjZy5odG1s&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "这一年的美食治愈时刻合集来袭！#我的年度美味结算画-爱奇艺",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=439333b2ed651268e1bda5b0c0ed463aa6d8100798084bf3768b8fd4d08c98e1JmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=1df95b3d-e6d5-6ff4-0f88-4307e7da6e46&u=a1aHR0cHM6Ly93d3cuaXFpeWkuY29tL3ZfMTU4MWtueHltcDAuaHRtbA&ntb=1",
+          "published_at": {
+            "value": "2026年12月17日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "⚡️年度挚爱主播韩小沐结算画面⚡️_哔哩哔哩_bilibili",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=8447f47ea049ac006ba8af8d3c56656347a1b952bb19786da91fcb4331ab3c34JmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=1df95b3d-e6d5-6ff4-0f88-4307e7da6e46&u=a1aHR0cHM6Ly93d3cuYmlsaWJpbGkuY29tL3ZpZGVvL0JWMUZMVTh6c0VONi8&ntb=1",
+          "published_at": {
+            "value": "2026年12月17日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:24",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:24",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-25"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：我的年度美味结算画面｜来源：抖音（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-1a63fdf7127a",
+      "event_id": "ev-abb4b0eecf7e",
+      "group_id": "g-4a7f0aa0",
+      "final_html_anchor": "#h05",
+      "title": "“肉桂”席卷咖啡店",
+      "source_type": "topic",
+      "evidence_status": "no_candidate",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "百度热搜",
+          "source_type": "topic",
+          "url": "https://www.baidu.com/s?wd=%E2%80%9C%E8%82%89%E6%A1%82%E2%80%9D%E5%B8%AD%E5%8D%B7%E5%92%96%E5%95%A1%E5%BA%97",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:24",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:24",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-25"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：“肉桂”席卷咖啡店｜来源：百度热搜（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-188378330568",
+      "event_id": "ev-c448b8c20ec5",
+      "group_id": "g-9b1f8d0e",
+      "final_html_anchor": "#h06",
+      "title": "三十项举措护航民营经济高质量发展",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "微博",
+          "source_type": "topic",
+          "url": "https://s.weibo.com/weibo?q=%23%E4%B8%89%E5%8D%81%E9%A1%B9%E4%B8%BE%E6%8E%AA%E6%8A%A4%E8%88%AA%E6%B0%91%E8%90%A5%E7%BB%8F%E6%B5%8E%E9%AB%98%E8%B4%A8%E9%87%8F%E5%8F%91%E5%B1%95%23",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "护航民营经济，30项新举措出台 - 新华网客户端",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=47e064450a8216c9a5cd004b447d14c8d8d469e8187c78e07f91204fcacdda89JmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=3ca49ea7-e5bb-688f-1fa1-869de4ea6906&u=a1aHR0cHM6Ly9hcHAueGluaHVhbmV0LmNvbS9uZXdzL2FydGljbGUuaHRtbD9hcnRpY2xlSWQ9MjAyNjEyMjUzMzA2YTI0NThjZjg0OTdhYjVjYTJhZjYzNWZjYzc5Nw&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "护航民营经济，30项新举措出台 - 新华网",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=f65381960ab2794bbe18110e2cefed569ca9638bb8b9205351d0c41f0dcfb596JmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=3ca49ea7-e5bb-688f-1fa1-869de4ea6906&u=a1aHR0cHM6Ly93d3cubmV3cy5jbi8yMDI2MTIyNS9jZDk3MjIxZWZlNDE0YWYzYmZhYjU0MmJkOTc1OTIwYS9jLmh0bWw&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "七部门印发通知 提出30项举措进一步“护航民营经济”_腾讯新闻",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=babbfcaad9bb314dc4609d6bb30d868d946bd543cbc8951aaafd42b17e0f8205JmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=3ca49ea7-e5bb-688f-1fa1-869de4ea6906&u=a1aHR0cHM6Ly9uZXdzLnFxLmNvbS9yYWluL2EvMjAyNjEyMjRBMEVLVTcwMA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "七部门制定实施30项举措 以法治护航民营经济发展",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=f829683ea6e86c57da94e44559f8430de3b113c9530b5473ec11c2d36d03c943JmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=3ca49ea7-e5bb-688f-1fa1-869de4ea6906&u=a1aHR0cHM6Ly9uZXdzLnlvdXRoLmNuL2pzeHcvMjAyNjEyL3QyMDI2MTIyNF8xNzAzMTM2Ny5odG0&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "护航民营经济，30项最新举措_新浪财经_新浪网",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=c2790bcd68d317c7e9a6ef1869ccfaf4847dffa53f13a5bc456a05f4c9b4d569JmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=3ca49ea7-e5bb-688f-1fa1-869de4ea6906&u=a1aHR0cHM6Ly9maW5hbmNlLnNpbmEuY29tLmNuL3dtLzIwMjYtMTItMjUvZG9jLWlua2Zpa3ZtNjUzMDAyOC5zaHRtbA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "护航民营经济，30项新举措出台-新华网",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=71b339a0c59002d30c4fc6127e6e43915085b82aa63e9c9dbe855e7b2d99a36bJmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=3ca49ea7-e5bb-688f-1fa1-869de4ea6906&u=a1aHR0cHM6Ly93d3cyLnhpbmh1YW5ldC5jb20vZm9ydHVuZS8yMDI2MTIyNS8zMzA2YTI0NThjZjg0OTdhYjVjYTJhZjYzNWZjYzc5Ny9jLmh0bWw&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:24",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:24",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-25"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：三十项举措护航民营经济高质量发展｜来源：微博（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-97d66a7a3ab0",
+      "event_id": "ev-e687be0af35c",
+      "group_id": "g-9b1f8d0e",
+      "final_html_anchor": "#s02",
+      "title": "广州市番禺区市监局：对卡蓓诺运营方介入调查",
+      "source_type": "media",
+      "evidence_status": "verified",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "金十数据",
+          "source_type": "media",
+          "url": "https://flash.jin10.com/detail/20261225160445255800",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only",
+          "selected": true
+        },
+        {
+          "role": "evidence",
+          "source_name": "金十数据",
+          "source_type": "media",
+          "url": "https://flash.jin10.com/detail/20261225160445255800",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "media_domain",
+          "body_fetched": true,
+          "source_verified": true,
+          "selected": true
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "12月25日",
+          "source": "full_text",
+          "verification_status": "auto_extracted"
+        },
+        "published_at": {
+          "value": "12月25日",
+          "source": "full_text",
+          "verification_status": "auto_extracted"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:24",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:24",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-25"
+      },
+      "key_facts": {
+        "cause": {
+          "text": "此前该品牌陷入“假洋牌”争议，引发巨大舆论。",
+          "source_span": "此前该品牌陷入“假洋牌”争议，引发巨大舆论。",
+          "span_verified": true
+        },
+        "finding": null,
+        "penalty": null,
+        "rectification": null,
+        "result": null,
+        "impact": null,
+        "dates": [
+          {
+            "text": "12月25日",
+            "source_span": "12月25日",
+            "span_verified": true
+          }
+        ]
+      },
+      "brief": "此前该品牌陷入“假洋牌”争议，引发巨大舆论。",
+      "full_text_len": 140
+    }
+  ],
+  "qa": {
+    "passed": true,
+    "summary": "通过（含材料不足提示）",
+    "evidence": {
+      "high_risk_total": 0,
+      "high_risk_unverified": [],
+      "high_risk_candidate": [],
+      "fields": {
+        "total": 8,
+        "verified": 2,
+        "candidate_only": 1,
+        "no_candidate": 1,
+        "fetch_failed": 4,
+        "body_empty": 0,
+        "title_only": 0,
+        "with_full_text": 3,
+        "time_complete": 0,
+        "source_types": {
+          "media": 2,
+          "unverified": 1,
+          "topic": 5
+        },
+        "key_facts_total": 1,
+        "key_facts_verified": 1,
+        "event_id_coverage": 8,
+        "with_evidence_sources": 8,
+        "with_candidates": 4,
+        "with_selected": 3,
+        "source_roles": {
+          "discovery": 8,
+          "evidence": 27
+        },
+        "time_auto_extracted": 3,
+        "time_verified": 16,
+        "time_unknown": 21
+      },
+      "fact_repeat": [
+        {
+          "index": 1,
+          "title": "广州市番禺区市监局：对卡蓓诺运营方介入调查",
+          "fact": "广州市番禺区市监局对卡蓓诺运营方介入调查，此前该品牌陷入“假洋牌”争议并引发巨大舆论。",
+          "overlap": 0.9
+        }
+      ],
+      "act_blacklist_hits": []
+    }
+  },
+  "insight_placeholder_titles": []
+}
