@@ -1,0 +1,1571 @@
+{
+  "date": "2026-12-26",
+  "hh_mm": "13-10",
+  "period": 186,
+  "items": [
+    {
+      "item_id": "it-8bc3a3ffe89a",
+      "event_id": "ev-9c64e1de50c0",
+      "group_id": "g-cdc0bde1",
+      "final_html_anchor": "#s01",
+      "title": "京冀首条跨省域地铁北京地铁 22 号线正式通车，串联北京、河北燕郊",
+      "source_type": "media",
+      "evidence_status": "verified",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "IT之家",
+          "source_type": "media",
+          "url": "https://www.ithome.com/1/047/792.htm",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only",
+          "selected": true
+        },
+        {
+          "role": "evidence",
+          "source_name": "IT之家",
+          "source_type": "media",
+          "url": "https://www.ithome.com/1/047/792.htm",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "media_domain",
+          "body_fetched": true,
+          "source_verified": true,
+          "selected": true
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "13:09",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "13:09",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "13-10"
+      },
+      "key_facts": {
+        "cause": null,
+        "finding": null,
+        "penalty": null,
+        "rectification": null,
+        "result": null,
+        "impact": null,
+        "dates": []
+      },
+      "brief": "IT之家 12 月 26 日消息，据新华社报道，12 月 26 日首班车起，京冀首条跨省域地铁 —— 北京地铁 22 号线（红庙 — 平谷）正式通车运营。线路全长约 78 公里，共设车站 20 座，有效串联北京 CBD 核心区、北京城市副中心、河北燕郊及北京平谷新城等重点功能区。IT之家获悉，该线路起讫站为红庙站、平谷站，途经慈云寺、甘露园、定福庄、管庄、永顺、运河商务区、芙蓉西路、北运河东、潞源、潞源东、燕郊、神威大街、潮白大街、高楼、齐心庄、马坊物流港、马昌营、国农港站。",
+      "full_text_len": 836
+    },
+    {
+      "item_id": "it-f45503fe6f6c",
+      "event_id": "ev-4586c5cad0f5",
+      "group_id": "g-cdc0bde1",
+      "final_html_anchor": "#h01",
+      "title": "拆迁款487万不买房住酒店",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "微博",
+          "source_type": "topic",
+          "url": "https://s.weibo.com/weibo?q=%E6%8B%86%E8%BF%81%E6%AC%BE487%E4%B8%87%E4%B8%8D%E4%B9%B0%E6%88%BF%E4%BD%8F%E9%85%92%E5%BA%97",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "#拆迁款487万不买房住酒店#北京一位单亲妈妈用487万拆迁款不买房，带女儿在东城五星级酒店长住四年，年住宿费仅9万 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=44fa97f2693128d521daaccf5e660d08453e5582ecc098fab12935210d2196d6JmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=386340f6-2359-6b63-06b3-58cd22936a2b&u=a1aHR0cHM6Ly93d3cuc2luYS5jbi9uZXdzL2RldGFpbC81MzgwMjk4MTcyMjcwNDMwLmh0bWw&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "手握2000万拆迁款，男子不买房常年住五星酒店 - 今日头条",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=c46769a784a3616398132aa64d12e90fdf9c81fbff9b2dfc26acb1bb1b8cc49fJmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=386340f6-2359-6b63-06b3-58cd22936a2b&u=a1aHR0cHM6Ly93d3cudG91dGlhby5jb20vYXJ0aWNsZS83NjQ3ODAyNDQ0MDk2ODQ4NDE4Lw&ntb=1",
+          "published_at": {
+            "value": "2026年6月5日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "手握2000万拆迁款不买房，住酒店太精明 - 今日头条",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=f4286675fcf22a75456fb6bc8dd295fc13e80d09bc254a777264b3ce3c2478e0JmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=386340f6-2359-6b63-06b3-58cd22936a2b&u=a1aHR0cHM6Ly93d3cudG91dGlhby5jb20vYXJ0aWNsZS83NjQ3NTM3ODIyNTkyNzk1MTM2Lw&ntb=1",
+          "published_at": {
+            "value": "2026年6月4日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "拿到2600万拆迁款，他不买房选择住五星级酒店，600一天包月15000",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=e576c0c7452001bc2cadfb15437f9f00bfc99f48576785fa897b903f22be174eJmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=386340f6-2359-6b63-06b3-58cd22936a2b&u=a1aHR0cHM6Ly93d3cuc29odS5jb20vYS82NDA1NjQ3MjVfMTIxMDQ5OTI0&ntb=1",
+          "published_at": {
+            "value": "2023年2月14日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "深圳一男子拿到2000万拆迁款，不去买房，而是每天住五星级酒店，60…",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=f02beaec819e647043f82aa72890b7b83e3db091fcb4daa898371bcd59851a09JmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=386340f6-2359-6b63-06b3-58cd22936a2b&u=a1aHR0cHM6Ly93d3cuc29odS5jb20vYS84NDYxOTcyNDRfMTIxOTYzMzM3&ntb=1",
+          "published_at": {
+            "value": "2025年1月8日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "2000 万拆迁款不买房住酒店：我们是不是被 “必须买房” 困住了？_哔 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=c2eb690b2e32ff78b96d80b257379828b60758a14cb66781b09fcf1c454c7eb0JmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=386340f6-2359-6b63-06b3-58cd22936a2b&u=a1aHR0cHM6Ly93d3cuYmlsaWJpbGkuY29tL3ZpZGVvL0JWMTdaVUR6akVvTS8&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "13:09",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "13:09",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "13-10"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：拆迁款487万不买房住酒店｜来源：微博（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-0d1b97f9888d",
+      "event_id": "ev-d1b0b4b6cd8c",
+      "group_id": "g-de864caf",
+      "final_html_anchor": "#h02",
+      "title": "李勒优的拼豆店比晋妈的面馆生意好",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "微博",
+          "source_type": "topic",
+          "url": "https://s.weibo.com/weibo?q=%23%E6%9D%8E%E5%8B%92%E4%BC%98%E7%9A%84%E6%8B%BC%E8%B1%86%E5%BA%97%E6%AF%94%E6%99%8B%E5%A6%88%E7%9A%84%E9%9D%A2%E9%A6%86%E7%94%9F%E6%84%8F%E5%A5%BD%23",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "敢不敢算算李勒优回大连开拼豆店这笔账 - 今日头条",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=07817c3a5c46f8e726cea6a4af9d9ce09440de6415394d95b007a292c43c779eJmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=1025d069-af3f-6b30-2181-c852ae616a4f&u=a1aHR0cHM6Ly93d3cudG91dGlhby5jb20vYXJ0aWNsZS83NzIwODUzNDMzMzkzOTU1MzYzLw&ntb=1",
+          "published_at": {
+            "value": "2026年12月19日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "李勒优否认回大连开拼豆店，称帮朋友补货，名下已注销两家公司",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=240263c54c32484c3989a8fbffde1004d6c28025f2c923a9a43b166c96c2e2b1JmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=1025d069-af3f-6b30-2181-c852ae616a4f&u=a1aHR0cHM6Ly9uZXdzLnFxLmNvbS9yYWluL2EvMjAyNjEyMTlBMEMwMzYwMA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "靠变形记走红，却被城市妈妈当成赚钱工具，如今回大连低调拼豆_晋妈优_李勒优…",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=9016c5ac1615ff03fc3f236c62bd7e379418bee187c424feca0af800420c1d1bJmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=1025d069-af3f-6b30-2181-c852ae616a4f&u=a1aHR0cHM6Ly93d3cuc29odS5jb20vYS8xMTE3MTI3NzI1XzEyMjU0Mjk4OQ&ntb=1",
+          "published_at": {
+            "value": "2026年12月19日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "李勒优被曝回大连是因为开了拼豆店，本人澄清，并非和晋妈有关",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=70e866ba6db5324ceaad002d10fc181440499b15dd83da98cb797abeaf71237eJmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=1025d069-af3f-6b30-2181-c852ae616a4f&u=a1aHR0cHM6Ly93d3cudG91dGlhby5jb20vYXJ0aWNsZS83NzIwODkwNDk2ODg4OTk2NDE1Lw&ntb=1",
+          "published_at": {
+            "value": "2026年12月19日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "李勒优回大连引发热议，店内身份曝光，原来另有安排_晋妈_店里_位置",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=409c65a0551ba7c9c5e1031196b29d8357740ba42f9286da359b73a8f982c479JmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=1025d069-af3f-6b30-2181-c852ae616a4f&u=a1aHR0cHM6Ly93d3cuc29odS5jb20vYS8xMTE3MzczMTQ5XzEyMTk3NTQzMA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "李勒优回大连了？发视频透露与朋友合伙开拼豆店，之前曾有传言称她在店里打工，实则早有退路|崔晋|面馆…",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=9c1e5caeecf54c1a4de07e1de563e47eec839be802703bf0844af0f97cd2aca5JmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=1025d069-af3f-6b30-2181-c852ae616a4f&u=a1aHR0cHM6Ly93d3cuMTYzLmNvbS9keS9hcnRpY2xlL0xFSEtWVEhPMDU1MlEyNEEuaHRtbA&ntb=1",
+          "published_at": {
+            "value": "2026年12月19日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "13:09",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "13:09",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "13-10"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：李勒优的拼豆店比晋妈的面馆生意好｜来源：微博（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-7a33d9a14444",
+      "event_id": "ev-a6515cad615e",
+      "group_id": "g-de864caf",
+      "final_html_anchor": "#h03",
+      "title": "四川一博主在哈尔滨玩一趟后买房定居",
+      "source_type": "topic",
+      "evidence_status": "no_candidate",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "今日头条",
+          "source_type": "topic",
+          "url": "https://www.toutiao.com/trending/7720101547548066331/",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "13:09",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "13:09",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "13-10"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：四川一博主在哈尔滨玩一趟后买房定居｜来源：今日头条（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-819e173e3f58",
+      "event_id": "ev-402f9685af5c",
+      "group_id": "g-6becfdb0",
+      "final_html_anchor": "#s02",
+      "title": "工信部：推动人工智能终端消费应用 培育银发产品、超高清、虚拟现实等消费增长点",
+      "source_type": "media",
+      "evidence_status": "verified",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "金十数据",
+          "source_type": "media",
+          "url": "https://flash.jin10.com/detail/20261226110708083800",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only",
+          "selected": true
+        },
+        {
+          "role": "evidence",
+          "source_name": "金十数据",
+          "source_type": "media",
+          "url": "https://flash.jin10.com/detail/20261226110708083800",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "media_domain",
+          "body_fetched": true,
+          "source_verified": true,
+          "selected": true
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "12月26日",
+          "source": "full_text",
+          "verification_status": "auto_extracted"
+        },
+        "published_at": {
+          "value": "12月26日",
+          "source": "full_text",
+          "verification_status": "auto_extracted"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "13:09",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "13:09",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "13-10"
+      },
+      "key_facts": {
+        "cause": null,
+        "finding": null,
+        "penalty": null,
+        "rectification": null,
+        "result": null,
+        "impact": null,
+        "dates": [
+          {
+            "text": "12月26日",
+            "source_span": "12月26日",
+            "span_verified": true
+          },
+          {
+            "text": "12月25日",
+            "source_span": "12月25日",
+            "span_verified": true
+          }
+        ]
+      },
+      "brief": "【工信部：推动人工智能终端消费应用 培育银发产品、超高清、虚拟现实等消费增长点】金十数据12月26日讯，12月25日至26日，全国工业和信息化工作会议在京召开。会议强调，要全力保持工业经济平稳增长。发挥重点地区重点行业带动作用。实施“人工智能+三品”专项行动，推动人工智能终端消费应用，培育银发产品、超高清、虚拟现实等消费增长点。建立保持制造业合理比重投入机制，推动工业领域大规模设备更新。发挥国家产融合作平台作用。保持烟草行业平稳发展。增强新型工业化吸纳就业能力。",
+      "full_text_len": 233
+    },
+    {
+      "item_id": "it-c3e0bd9d6b01",
+      "event_id": "ev-d694cd1e08fe",
+      "group_id": "g-48368cf4",
+      "final_html_anchor": "#h04",
+      "title": "泡泡玛特旗下星星人成为羊年春晚吉祥物，如何评价这次跨界合作？",
+      "source_type": "topic",
+      "evidence_status": "no_candidate",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "知乎",
+          "source_type": "topic",
+          "url": "https://www.zhihu.com/question/2117032628033413345",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "13:09",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "13:09",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "13-10"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：泡泡玛特旗下星星人成为羊年春晚吉祥物，如何评价这次跨界合作？｜来源：知乎（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-b2cdfc39c3bc",
+      "event_id": "ev-817067924d56",
+      "group_id": "g-bd81d422",
+      "final_html_anchor": "#s03",
+      "title": "“有钱不敢花”？专家谈让消费“卡壳”真正原因",
+      "source_type": "media",
+      "evidence_status": "verified",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "澎湃新闻",
+          "source_type": "media",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34788519",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only",
+          "selected": true
+        },
+        {
+          "role": "evidence",
+          "source_name": "澎湃新闻",
+          "source_type": "media",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34788519",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "media_domain",
+          "body_fetched": true,
+          "source_verified": true,
+          "selected": true
+        },
+        {
+          "role": "alt",
+          "source_name": "百度热搜",
+          "source_type": "topic",
+          "url": "https://www.baidu.com/s?wd=%E6%9C%89%E9%92%B1%E4%B8%8D%E6%95%A2%E8%8A%B1%EF%BC%9F%E4%B8%93%E5%AE%B6%E8%B0%88%E6%B6%88%E8%B4%B9%E5%8D%A1%E5%A3%B3%E7%9C%9F%E6%AD%A3%E5%8E%9F%E5%9B%A0",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "13:09",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "13:09",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "13-10"
+      },
+      "key_facts": {
+        "cause": null,
+        "finding": null,
+        "penalty": null,
+        "rectification": null,
+        "result": null,
+        "impact": null,
+        "dates": []
+      },
+      "brief": "近日，人民日报社新媒体中心联合人民日报社经济社会部推出“透视中国经济热点”系列访谈。“消费是亿万人决策的加总，是整个经济中最难、最慢的变量”。全球化智库副主任、苏州大学讲座教授高志凯表示，促消费首先要分析清楚老百姓不花钱背后的原因，更实事求是地解决问题。沪ICP备14003370号 沪公网安备31010602008124号 互联网新闻信息服务许可证：31120170006 增值电信业务经营许可证：沪B2-2017116 © 2014-2026 上海东方报业有限公司",
+      "full_text_len": 344
+    },
+    {
+      "item_id": "it-362a9136c6e3",
+      "event_id": "ev-857ab4eac132",
+      "group_id": "g-bd81d422",
+      "final_html_anchor": "#h05",
+      "title": "薛记红薯因韩国游客追捧突然走红，但国内消费者仍吐槽其价格偏高，为啥同一款产品在中韩消费者眼中评价不同？",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "知乎",
+          "source_type": "topic",
+          "url": "https://www.zhihu.com/question/2119554293661562872",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "薛记红薯因韩国游客追捧突然走红，但国内消费者仍吐槽其价格偏高，为啥同一款产品在中韩消费者眼中评价不同…",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=7879a2fff628ece8bc680270d1d657242c306d88e789c75af554cb91a82c73c4JmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=0c0b2ecb-3e46-6c82-3484-36f03f8a6de8&u=a1aHR0cHM6Ly93d3cuemhpaHUuY29tL3F1ZXN0aW9uLzIxMTk1NTQyOTM2NjE1NjI4NzI&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "红薯条在韩国爆火，国内却被吐槽刺客？薛记炒货你还买吗？| 消费锐见",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=937a53d2b7cb32f18282c749505c29a4f680c710e412969cc7624b1cd524c059JmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=0c0b2ecb-3e46-6c82-3484-36f03f8a6de8&u=a1aHR0cHM6Ly93d3cuc29odS5jb20vYS8xMTE4ODU3NzM2XzEwMDAwMTU1MQ&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "薛记红薯因韩国游客追捧突然走红，但国内消费者仍吐槽其价格偏高，为啥同一款产品在中韩消费者眼中评价不同？",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=c2329194f8f10d4ef3fef2bab8c193a26ff3170792f7c42b5a4a0980b93d19d0JmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=0c0b2ecb-3e46-6c82-3484-36f03f8a6de8&u=a1aHR0cHM6Ly93d3cuMTYzLmNvbS9keS9hcnRpY2xlL0xFVVJGOTBHMDU1NkRXRlIuaHRtbA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "薛记卖了四年没火的红薯干，被韩国人抢上了热搜-FoodTalks全球食品 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=17ca6b238f6e05f7f21ce025cf2ac3fc21531888a22b8fc881661c91df254d8bJmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=0c0b2ecb-3e46-6c82-3484-36f03f8a6de8&u=a1aHR0cHM6Ly93d3cuZm9vZHRhbGtzLmNuL25ld3MvNjM2MjM&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "薛记卖了四年没火的红薯干，被韩国人抢上了热搜_澎湃号·媒体_澎湃 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=830575b5024d503a2e1020668818c518b60eb90db74edf3524864cf42b81b790JmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=0c0b2ecb-3e46-6c82-3484-36f03f8a6de8&u=a1aHR0cHM6Ly93d3cudGhlcGFwZXIuY24vbmV3c0RldGFpbF9mb3J3YXJkXzM0NzYyNTE2&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "韩国人爱上了20块的红薯干 薛记炒货再成网红_新闻频道_中华网",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=e0893205487e0cc0a4746a760da2409421c70784c1ef21031d64aed6c5ff6de4JmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=0c0b2ecb-3e46-6c82-3484-36f03f8a6de8&u=a1aHR0cHM6Ly9uZXdzLmNoaW5hLmNvbS9zb2NpYWxnZC8xMDAwMDE2OS8yMDI2MTIyMS81MDA2NzI1NC5odG1s&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "13:09",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "13:09",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "13-10"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：薛记红薯因韩国游客追捧突然走红，但国内消费者仍吐槽其价格偏高，为啥同一款产品在中韩消费者眼中评价不同？｜来源：知乎（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-c50dd23c5938",
+      "event_id": "ev-3533a8b16eb3",
+      "group_id": "g-bd81d422",
+      "final_html_anchor": "#h06",
+      "title": "中国人均每年吃巧克力不到100克",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "微博",
+          "source_type": "topic",
+          "url": "https://s.weibo.com/weibo?q=%23%E4%B8%AD%E5%9B%BD%E4%BA%BA%E5%9D%87%E6%AF%8F%E5%B9%B4%E5%90%83%E5%B7%A7%E5%85%8B%E5%8A%9B%E4%B8%8D%E5%88%B0100%E5%85%8B%23",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "人均不到 100 克，怕胖成了我们拒绝巧克力的理由|巧克力|中国人_新 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=f584e7be872640e87eca26c844227eb149d7b6432722932abf0db5ac5d6ca322JmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=193cdf33-ae62-64e4-0abd-c708af3c65e2&u=a1aHR0cHM6Ly93d3cuc2luYS5jbi93ZWliby9kZXRhaWwvNTM4MDM0ODY5NjMzNDU3OS5odG1s&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "全民减肥黑巧卖爆，国人年均吃巧克力不足100克_新浪财经",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=3a12632dbcf81b5163bb6cf86ccabe780a8741455e9202a2d7fd2b56828d8c39JmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=193cdf33-ae62-64e4-0abd-c708af3c65e2&u=a1aHR0cHM6Ly9jai5zaW5hLmNvbS5jbi9hcnRpY2xlcy92aWV3LzU5OTM1MzE1NjAvMTY1M2UwOGE4MDQwMDFxcHFs&ntb=1",
+          "published_at": {
+            "value": "2026年11月25日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "人均仅吃100克巧克力：工厂学徒四千起，研发破两万 - 今日头条",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=4c70667d279b173a1f2d95f3fc60ec53a9e9e77f990cc472255b7f634e0c9ffbJmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=193cdf33-ae62-64e4-0abd-c708af3c65e2&u=a1aHR0cHM6Ly93d3cudG91dGlhby5jb20vYXJ0aWNsZS83NzEzNTQ4NjI5Mzk0NDU3MTI2Lw&ntb=1",
+          "published_at": {
+            "value": "2026年11月29日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "控糖、减重的风吹了几年，最容易被误伤的巧克力，偏偏跑出了最猛的逆势行情。 先看一组反差：中国人每年人均吃巧克力不足100克…",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=21e886b76be0ec7b4931dd979281ec4832ecba2dd4b940debbd1d831a70340f8JmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=193cdf33-ae62-64e4-0abd-c708af3c65e2&u=a1aHR0cHM6Ly93d3cudG91dGlhby5jb20vdy8xODgyODE4NzAwMzk4NjAzLw&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "进博会现场｜在人均两块巧克力的中国，瑞士莲为何敢立下翻三番目标",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=1d5682e343d5615671d00bb1f2f1ae407530f1b18d5a7f6d0c87411647f767e7JmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=193cdf33-ae62-64e4-0abd-c708af3c65e2&u=a1aHR0cHM6Ly93d3cuc29odS5jb20vYS8xMDk5Nzk5OTczXzEyMjU0NTYwMQ&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "全民控糖时代，黑巧克力为何能逆袭？_新浪财经_新浪网",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=10f14cc3ccde75eb39ec019b8c108aecbc7449219fab05f0bd950ab3ed2f3f5aJmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=193cdf33-ae62-64e4-0abd-c708af3c65e2&u=a1aHR0cHM6Ly9maW5hbmNlLnNpbmEuY29tLmNuL2pqeHcvMjAyNi0xMS0yNS9kb2MtaW5penllZnoxNzM0NDA2LnNodG1s&ntb=1",
+          "published_at": {
+            "value": "2026年11月25日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "13:09",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "13:09",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "13-10"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：中国人均每年吃巧克力不到100克｜来源：微博（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-b8a2e9fcc64e",
+      "event_id": "ev-0823585c6699",
+      "group_id": "g-bd81d422",
+      "final_html_anchor": "#h07",
+      "title": "推动消费扩容提质",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "抖音",
+          "source_type": "topic",
+          "url": "https://www.douyin.com/hot/2835796",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "商务部等7部门关于推动商品消费扩容升级的实施意见",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=d3a32ac84863f5119f3105b1c3e7ddfba2d70b705163351b84706f24b0b65a80JmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=1d6f1844-f5f5-62bc-3159-007ff45863e8&u=a1aHR0cHM6Ly9zY3l4cy5tb2Zjb20uZ292LmNuL3pjZmcvYXJ0LzIwMjYvYXJ0X2M1NzBiM2IxZDVmZDQ3Njg4Mjc2Njg1NjE3MWM1N2ExLmh0bWw&ntb=1",
+          "published_at": {
+            "value": "2026年8月31日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "关于促进消费扩容提质加快形成强大国内市场的实施意见_国务院部门 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=170f5895a44c61a2aee5842b0fb7b137f45608cb89d0fe0279f3e588c07ccdc9JmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=1d6f1844-f5f5-62bc-3159-007ff45863e8&u=a1aHR0cHM6Ly93d3cuZ292LmNuL3poZW5nY2UvemhlbmdjZWt1LzIwMjAtMDMvMTMvY29udGVudF81NDkwNzk3Lmh0bQ&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "商务部：推动消费扩容提质，优化消费品以旧换新政策",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=46346a3743e1b97226a0de1f77821b0638983821584d181d1706fdd082438f65JmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=1d6f1844-f5f5-62bc-3159-007ff45863e8&u=a1aHR0cHM6Ly9uZXdzLnFxLmNvbS9yYWluL2EvMjAyNjEyMjBBMEYzMkowMA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "商务部等7部门关于推动商品消费扩容升级的实施意见-新华网",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=d7300a067fa12f07cf594e4a1582732dacee956d79944ecdff6ffaaaff2690e8JmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=1d6f1844-f5f5-62bc-3159-007ff45863e8&u=a1aHR0cHM6Ly93d3cueGluaHVhbmV0LmNvbS8yMDI2MDgzMS9jMTU2NmIxYzc5ZTU0ZjhiOTBhNDE0ZDQyZGYzNGZmNy9jLmh0bWw&ntb=1",
+          "published_at": {
+            "value": "2026年8月31日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "中央政治局会议：推动消费扩容提质 促进投资止跌回稳",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=94aedfe0eca3eb10d8064f76b4fab14a00082710983c525dc44a80c6e3ad7f1aJmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=1d6f1844-f5f5-62bc-3159-007ff45863e8&u=a1aHR0cHM6Ly9uZXdzLnFxLmNvbS9yYWluL2EvMjAyNjEyMTBBMDc1OUQwMA&ntb=1",
+          "published_at": {
+            "value": "2026年12月10日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "扩容提质育新机 新消费赛道蓄势启航-经济参考网 _ 新华社《经济参考 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=96650e83a86ffeda86a62ef81c25c6195c70d96bca1efc56fff404402b720361JmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=1d6f1844-f5f5-62bc-3159-007ff45863e8&u=a1aHR0cDovL2pqY2tiLnhpbmh1YW5ldC5jb20vMjAyNjEyMTgvYmI4ZmM3NzllNDU1NGYwZGIzZTViZGJiNTU4YzcwYzAvYy5odG1s&ntb=1",
+          "published_at": {
+            "value": "2026年12月18日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "13:09",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "13:09",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "13-10"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：推动消费扩容提质｜来源：抖音（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-7a27a0ceb63e",
+      "event_id": "ev-966ff565b01a",
+      "group_id": "g-bd81d422",
+      "final_html_anchor": "#h08",
+      "title": "年度零食红黑榜测评",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "抖音",
+          "source_type": "topic",
+          "url": "https://www.douyin.com/hot/2833734",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "2026年度红黑榜！主播掏空老底一万多元、测评了692款粉丝投稿食品…",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=a23946b3caf96ecfc7a47aaf4c292a7eccb2924522ebbf83804d1ebdbd3f997aJmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=1746bbca-f1a7-68ed-15e2-a3f1f09969e5&u=a1aHR0cHM6Ly93d3cuZG91eWluLmNvbS92aWRlby83NzIyNDgwNjcxNzkzMTk4MDU3&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "直播零食红黑榜第十五期 网红零食测评苹果夹心软糖 脆升升薯条 康师 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=8ca2c9ea19d817177a311b8a7d202fb9590e2086bd352a9abb50984e3f2be60cJmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=1746bbca-f1a7-68ed-15e2-a3f1f09969e5&u=a1aHR0cHM6Ly93d3cuZG91eWluLmNvbS92aWRlby83NzIyODY3MjA4MDI1MDQyNTM0&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "宝子们期待的十月份红黑榜来了#零食测评 #红黑榜 #真实试吃反馈 #网 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=a9a42f963873466596f8ae095850019f34d8a876aa46d388e810ffa5230b39c5JmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=1746bbca-f1a7-68ed-15e2-a3f1f09969e5&u=a1aHR0cHM6Ly93d3cuZG91eWluLmNvbS92aWRlby83NzE4MzgyMTEyNjY0MjA0MTU1&ntb=1",
+          "published_at": {
+            "value": "2026年12月12日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "本期测评九款网上热门食品 来一起看看吧 #测评#红黑榜#测评合集#网 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=608a511fca4b6afd82d2edabf2661bbbabb6a3de235496d98b7aa443b23d3b02JmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=1746bbca-f1a7-68ed-15e2-a3f1f09969e5&u=a1aHR0cHM6Ly93d3cuZG91eWluLmNvbS92aWRlby83NzIyMDY2NjU5ODYyNzYwNzM5&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "上周测评九款零食看看有没有你买过的吧 #测评#红黑榜#测评合集#零 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=e56a35f14689b9dde40845eecc3890b0c630775570dc1b40cfb3361bee5e45d2JmltdHM9MTc5ODE1NjgwMA&ptn=3&ver=2&hsh=4&fclid=1746bbca-f1a7-68ed-15e2-a3f1f09969e5&u=a1aHR0cHM6Ly93d3cuZG91eWluLmNvbS92aWRlby83NzExNjc1NzMzMTIyMjM5Nzk0&ntb=1",
+          "published_at": {
+            "value": "2026年11月24日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "13:09",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "13:09",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "13-10"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：年度零食红黑榜测评｜来源：抖音（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-37b3a1526977",
+      "event_id": "ev-fa3997a8fd29",
+      "group_id": "g-bd81d422",
+      "final_html_anchor": "#h09",
+      "title": "奶呼呼零食大赏",
+      "source_type": "topic",
+      "evidence_status": "no_candidate",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "抖音",
+          "source_type": "topic",
+          "url": "https://www.douyin.com/hot/2836105",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "13:09",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "13:09",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "13-10"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：奶呼呼零食大赏｜来源：抖音（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-dfa876b2e828",
+      "event_id": "ev-a60c35ea471c",
+      "group_id": "g-0e35fa36",
+      "final_html_anchor": "#h10",
+      "title": "你不必衣锦也可以还乡",
+      "source_type": "topic",
+      "evidence_status": "no_candidate",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "抖音",
+          "source_type": "topic",
+          "url": "https://www.douyin.com/hot/2836162",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "13:09",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "13:09",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "13-10"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：你不必衣锦也可以还乡｜来源：抖音（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-d92ece62bfcf",
+      "event_id": "ev-526d12ebb115",
+      "group_id": "g-9b1f8d0e",
+      "final_html_anchor": "#s04",
+      "title": "百万粉丝医疗博主把食品当药卖，三门峡市监局：十个月销售额千万元，罚款180万元",
+      "source_type": "media",
+      "evidence_status": "verified",
+      "risk_flags": [
+        "食品安全",
+        "监管处罚"
+      ],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "澎湃新闻",
+          "source_type": "media",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34779188",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only",
+          "selected": true
+        },
+        {
+          "role": "evidence",
+          "source_name": "澎湃新闻",
+          "source_type": "media",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34779188",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "media_domain",
+          "body_fetched": true,
+          "source_verified": true,
+          "selected": true
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "12月7日",
+          "source": "full_text",
+          "verification_status": "auto_extracted"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "13:09",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "13:09",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "13-10"
+      },
+      "key_facts": {
+        "cause": null,
+        "finding": {
+          "text": "认定其在直播中将食品宣传为具有疾病治疗功能的产品，合计罚款180万元。",
+          "source_span": "认定其在直播中将食品宣传为具有疾病治疗功能的产品，合计罚款180万元。",
+          "span_verified": true
+        },
+        "penalty": {
+          "text": "12月7日，河南三门峡市市监局对“李博士”涉及的两家商行分别作出行政处罚。",
+          "source_span": "12月7日，河南三门峡市市监局对“李博士”涉及的两家商行分别作出行政处罚。",
+          "span_verified": true
+        },
+        "rectification": null,
+        "result": null,
+        "impact": {
+          "text": "12月7日，河南三门峡市市监局对“李博士”涉及的两家商行分别作出行政处罚。",
+          "source_span": "12月7日，河南三门峡市市监局对“李博士”涉及的两家商行分别作出行政处罚。",
+          "span_verified": true
+        },
+        "dates": [
+          {
+            "text": "12月7日",
+            "source_span": "12月7日",
+            "span_verified": true
+          }
+        ]
+      },
+      "brief": "认定其在直播中将食品宣传为具有疾病治疗功能的产品，合计罚款180万元。12月7日，河南三门峡市市监局对“李博士”涉及的两家商行分别作出行政处罚。",
+      "full_text_len": 249
+    },
+    {
+      "item_id": "it-8c6020af0d95",
+      "event_id": "ev-8c8a76570e34",
+      "group_id": "g-9b1f8d0e",
+      "final_html_anchor": "#s05",
+      "title": "AI 生成的租房广告横行，纽约市长马姆达尼誓言严厉打击“租房骗局”",
+      "source_type": "media",
+      "evidence_status": "verified",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "IT之家",
+          "source_type": "media",
+          "url": "https://www.ithome.com/1/047/824.htm",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only",
+          "selected": true
+        },
+        {
+          "role": "evidence",
+          "source_name": "IT之家",
+          "source_type": "media",
+          "url": "https://www.ithome.com/1/047/824.htm",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "media_domain",
+          "body_fetched": true,
+          "source_verified": true,
+          "selected": true
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "13:09",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "13:09",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "13-10"
+      },
+      "key_facts": {
+        "cause": null,
+        "finding": null,
+        "penalty": null,
+        "rectification": {
+          "text": "从整治 AI 客服让用户陷入的“死循环”，到推动纽约市公立学校暂停使用 AI，马姆达尼此前就曾着手限制 AI 在多个领域的应用。",
+          "source_span": "从整治 AI 客服让用户陷入的“死循环”，到推动纽约市公立学校暂停使用 AI，马姆达尼此前就曾着手限制 AI 在多个领域的应用。",
+          "span_verified": true
+        },
+        "result": null,
+        "impact": null,
+        "dates": []
+      },
+      "brief": "从整治 AI 客服让用户陷入的“死循环”，到推动纽约市公立学校暂停使用 AI，马姆达尼此前就曾着手限制 AI 在多个领域的应用。",
+      "full_text_len": 639
+    },
+    {
+      "item_id": "it-fecf61b6a246",
+      "event_id": "ev-6e2090974254",
+      "group_id": "g-1aa9726f",
+      "final_html_anchor": "#h11",
+      "title": "上海“大牌车”退场一周",
+      "source_type": "topic",
+      "evidence_status": "no_candidate",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "今日头条",
+          "source_type": "topic",
+          "url": "https://www.toutiao.com/trending/7723207406817821235/",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "13:09",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "13:09",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "13-10"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：上海“大牌车”退场一周｜来源：今日头条（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-74caf6ccbe78",
+      "event_id": "ev-aa4842a17af0",
+      "group_id": "g-478ac4e1",
+      "final_html_anchor": "#h12",
+      "title": "羽绒服的水有多深",
+      "source_type": "topic",
+      "evidence_status": "no_candidate",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "今日头条",
+          "source_type": "topic",
+          "url": "https://www.toutiao.com/trending/7723443957547404827/",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "13:09",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "13:09",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "13-10"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：羽绒服的水有多深｜来源：今日头条（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    }
+  ],
+  "qa": {
+    "passed": false,
+    "summary": "待人工确认",
+    "evidence": {
+      "high_risk_total": 1,
+      "high_risk_unverified": [],
+      "high_risk_candidate": [],
+      "fields": {
+        "total": 17,
+        "verified": 5,
+        "candidate_only": 0,
+        "no_candidate": 6,
+        "fetch_failed": 6,
+        "body_empty": 0,
+        "title_only": 0,
+        "with_full_text": 5,
+        "time_complete": 0,
+        "source_types": {
+          "media": 5,
+          "topic": 12
+        },
+        "key_facts_total": 4,
+        "key_facts_verified": 4,
+        "event_id_coverage": 17,
+        "with_evidence_sources": 17,
+        "with_candidates": 6,
+        "with_selected": 5,
+        "source_roles": {
+          "discovery": 17,
+          "evidence": 40,
+          "alt": 1
+        },
+        "time_auto_extracted": 3,
+        "time_verified": 34,
+        "time_unknown": 48
+      },
+      "fact_repeat": [],
+      "act_blacklist_hits": []
+    }
+  },
+  "insight_placeholder_titles": []
+}
