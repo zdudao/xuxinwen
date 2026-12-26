@@ -1073,6 +1073,100 @@ def test_round1_structure_rules():
           "核心事件" in h and "背景判断" in h and "行动参考" in h and "测试来源" in h)
 
 
+def test_round2_anti_fabrication():
+    """第二轮：AI 防胡编与空结果机制（枚举锁定、空结果、弱信号隔离、最小后置校验）。"""
+    import tempfile
+    items = [
+        {"title": "国家层面印发促消费指导意见，具体补贴标准由各地自行制定",
+         "brief": "明确具体实施细则、适用范围与补贴标准由各地方结合实际另行制定，目前未见地方配套公示。",
+         "source": "澎湃新闻", "source_type": "official", "risk_flags": [],
+         "evidence_status": cd.EVIDENCE_VERIFIED},
+        {"title": "有自媒体发文称某摊主靠夜市摆摊月入三十万引发热议",
+         "brief": "网帖自述，无核验材料。", "source": "微博热搜", "source_type": "topic",
+         "risk_flags": [], "evidence_status": cd.EVIDENCE_TITLE_ONLY},
+        {"title": "某连锁餐饮品牌被立案调查，涉嫌使用过期原料，尚未作出处罚决定",
+         "brief": "监管部门已立案调查，尚未形成最终处罚结论，未公布涉及门店数量。",
+         "source": "澎湃新闻", "source_type": "media", "risk_flags": [],
+         "evidence_status": cd.EVIDENCE_VERIFIED},
+        {"title": "多地商超更新冬季食品安全进货查验流程",
+         "brief": "部分商超核对供货方资质与批次凭证。", "source": "澎湃新闻",
+         "source_type": "media", "risk_flags": [], "evidence_status": cd.EVIDENCE_VERIFIED},
+    ]
+    d = {"date": "2026-12-26", "hh_mm": "15-00", "degraded": False,
+         "total": len(items), "filtered": len(items),
+         "rss_items": [], "ai_blocks": [],
+         "groups": [{"name": "g", "count": len(items), "items": items}]}
+    pr = cd.build_ai_prompt(d)
+    check("R2 五档证据等级与三档空结果入提示词",
+          all(k in cd.AI_SYSTEM_PROMPT for k in cd.EVIDENCE_GRADES)
+          and all(k in cd.AI_SYSTEM_PROMPT for k in ("insufficient_evidence", "pending",
+                                                     "content", "reason_if_empty", "next_check"))
+          and "stories 允许少于 8 条" in pr)
+    check("R2 输入逐条带证据等级建议",
+          pr.count("证据等级建议：NOISE_CASE") == 1
+          and pr.count("证据等级建议：INVESTIGATING") == 1)
+
+    # 1) 无本地细则政策：即使模型硬编了本地渠道，也转空结果且收敛渠道
+    ai = {"headline": "促消费意见与自媒体爆富个案", "signals": [
+              {"tag": "噪音", "title": "自媒体爆富", "desc": "某摊主月入三十万"}],
+          "stories": [
+              {"evidence_grade": "FACT_OFFICIAL", "status": "ok",
+               "fact": "国家层面印发促消费指导意见", "read": "本地细则未公示",
+               "act": "今天打开本地商务部门官网查补贴标准，未公示就先不动"},
+              {"evidence_grade": "INVESTIGATING", "status": "ok",
+               "fact": "某连锁品牌被立案调查，涉嫌使用过期原料",
+               "read": "已被处罚并确认违法", "act": "立刻加盟该品牌进货"},
+              {"evidence_grade": "FACT_MEDIA", "status": "ok",
+               "fact": "商超核对批次凭证", "read": "凭证前置",
+               "act": "本周核对进货台账与供货方资质，缺凭证就暂停采购"},
+          ],
+          "hot": [{"title": items[1]["title"], "why_hot": "单一自述",
+                   "focus": "真假存疑", "evolution": "不建议跟进"}],
+          "insights": [{"title": t, "content": "老许判断：偏谨慎；该判断成立的条件是细则落地；若未见公示则判断不成立，需回退。",
+                        "trend_type": "单点推演", "next_watch": ["官方公示"]}
+                       for t in cd._INSIGHT_TITLES]}
+    cd.normalize_round2_json(d, ai)
+    st = cd.round2_postcheck(d, ai)
+    check("R2 枚举非法值收敛为五档内",
+          all(s["evidence_grade"] in cd.EVIDENCE_GRADES for s in ai["stories"]))
+    check("R2 无本地细则政策转空结果", ai["stories"][0]["content"] is None
+          and ai["stories"][0]["status"] == "insufficient_evidence"
+          and "证据不足" in ai["stories"][0]["reason_if_empty"]
+          and any("以本地官方细则公示为准" in x for x in ai["stories"][0]["next_check"])
+          and not any(any(ch in x for ch in cd._R2_CHANNEL_SPECIFIC)
+                      for x in ai["stories"][0]["next_check"]))
+    check("R2 未处罚品牌绝对化降级为涉嫌/风险提示+暂缓签约",
+          ai["stories"][1]["content"] is None
+          and "涉嫌" in ai["stories"][1]["reason_if_empty"]
+          and "风险提示" in ai["stories"][1]["reason_if_empty"]
+          and "暂缓签约" in ai["stories"][1]["reason_if_empty"]
+          and "已处罚" not in ai["stories"][1]["reason_if_empty"])
+    check("R2 弱信号不进头条与信号卡",
+          "月入三十万" not in ai["headline"]
+          and not any("月入三十万" in str(x) for x in ai["signals"]))
+    check("R2 最小后置校验记录命中",
+          len(st["no_local_detail"]) == 1 and len(st["absolute_brand"]) == 1
+          and len(st["weak_in_headline"]) >= 1)
+    # 2) 否定句不应误判为绝对化
+    check("R2 否定句不误判绝对化",
+          cd._has_absolute_claim("调查阶段不能当已定性，也尚未作出处罚") == [])
+    # 3) 空结果 + 条数不足 + 噪音区 + 幸存者偏差 + 第一轮折叠/三段式
+    h = cd.render_daily(d, ai, 190, tempfile.mkdtemp(), {})
+    check("R2 条数不足显示已过滤弱信号",
+          "有效要闻不足，已过滤" in h and "条弱信号" in h)
+    check("R2 空结果写证据不足与下一步查什么",
+          "证据不足" in h and "下一步查什么" in h)
+    check("R2 噪音区不建议跟进与幸存者偏差警示",
+          "噪音区" in h and "不建议跟进" in h and "幸存者偏差警示" in h)
+    check("R2 第一轮折叠与三段式与信源保留",
+          h.count('<details class="fold"><summary>点击展开研判细项</summary>') == 5
+          and "核心事件" in h and "背景判断" in h and "行动参考" in h
+          and "澎湃新闻" in h)
+    qa = cd.qa_report(d, ai, cd.check_number_provenance(d, ai))
+    check("R2 空结果不触发空字段硬故障",
+          not any(x["code"] == "empty_fields" for x in qa["hard_failures"]))
+
+
 if __name__ == "__main__":
     test_local()
     test_degraded_render()
@@ -1086,6 +1180,7 @@ if __name__ == "__main__":
     test_d1_gate_classification()
     test_a_news_hot_split()
     test_round1_structure_rules()
+    test_round2_anti_fabrication()
     if "--live" in sys.argv:
         test_live()
     print("\n===== 回归测试结果 =====")

@@ -333,8 +333,14 @@ AI_SYSTEM_PROMPT = """你是「老许聊实体」的主笔老许，一位深耕�
     {"fact": "核心事件，客观陈述发生了什么(50字内)", "read": "背景判断，怎么解读(70字内)", "act": "行动参考(一般70字内；宏观政策类与区域案例类按下方类型规则可放宽到200字内，可含**强调**)：必须给具体动作+具体对象+可核对的标准，"
      "如'把肉类进货台账和检疫证明补齐，核对批次与供货方资质'；"
      "严禁'关注动向/持续观察/保持关注/留个心'这类万能句",
-     "fact_basis": ["cause", "finding", "result"]}
-    × 每条新闻一条，顺序与输入一致；stories[0] 对应页面首屏「今日最该做 1 件事」，必须是本期读者今天最该先做的一件事，其 act 写成完整可执行的首要动作；fact_basis 声明这条 fact 引用了输入「关键事实」里的哪些字段（只能写 cause/finding/penalty/result/rectification/impact，没有就空数组 []）
+     "fact_basis": ["cause", "finding", "result"],
+     "evidence_grade": "FACT_OFFICIAL",
+     "status": "ok",
+     "reason_if_empty": "",
+     "next_check": []}
+    × 每条新闻一条，顺序与输入一致；stories[0] 对应页面首屏「今日最该做 1 件事」，必须是本期读者今天最该先做的一件事，其 act 写成完整可执行的首要动作；fact_basis 声明这条 fact 引用了输入「关键事实」里的哪些字段（只能写 cause/finding/penalty/result/rectification/impact，没有就空数组 []）；
+    evidence_grade 只能取 FACT_OFFICIAL / FACT_MEDIA / INVESTIGATING / MARKET_RUMOR / NOISE_CASE 五选一；status 只能取 ok / insufficient_evidence / pending 三选一；
+    证据不足时 status 填 insufficient_evidence 或 pending、content 填 null、fact/read/act 留空字符串，并必须写 reason_if_empty 与 next_check；证据充足时 status 填 ok、正常写 fact/read/act，不要带 content:null（若带 content 字段请填三段式对象，勿填 null）
   ],
   "hot": [
     {"title": "与输入热点条目标题一致", "why_hot": "为什么成为热点：触发讨论的点是什么(50字内)",
@@ -440,7 +446,33 @@ __COMMON_SENSE_ANCHORS__
   ⑥ 【深度阅读推荐理由】每条深度阅读必须给 recommendation_reason
      （一句话：为什么值得读、适合哪类老板读），不得只给链接与标题；输出到 depth_reading 数组。
   ⑦ 【栏目优先级一致】进入头条的新闻，必须在信号速览中有对应条目或明确说明为何不纳入；
-     同一事件在头条/信号/研判中的口径必须一致。"""
+     同一事件在头条/信号/研判中的口径必须一致。
+- 【证据等级与来源门槛（第二轮·跨期生效）】每条 stories 必须带 evidence_grade，五选一：
+  FACT_OFFICIAL（官方通报/公示/部委文件，有可追溯原文）、FACT_MEDIA（白名单媒体报道，有正文）、
+  INVESTIGATING（立案/调查/涉嫌/仅标题线索，尚无定论）、
+  MARKET_RUMOR（行业传闻/群聊/自媒体推测，无权威出处）、
+  NOISE_CASE（单一门店/自媒体爆富爆亏个案、热榜议题，不构成普遍规律）。
+  ① 关键数字必须有明确来源：无来源的门店数、复购率、核销率、补贴金额、处罚金额一律不得输出；
+  ② 处于调查/立案阶段、未处罚的品牌，evidence_grade 必须填 INVESTIGATING，
+     fact/read/act 只能写「涉嫌 / 调查中 / 风险提示」，动作只能是「暂缓签约 / 暂缓进货 / 核对资质」，
+     绝对禁止「已处罚 / 已罚款 / 已定性 / 已违法 / 必然倒闭」，也不套区域迁移句；
+  ③ FACT_OFFICIAL / FACT_MEDIA 的 act 必须同时含「可核查渠道」与「止损/回退线」，缺一即视为不达标。
+- 【允许空结果与防硬编（第二轮·跨期生效）】证据不足时宁可留空，不许硬编：
+  ① 全国政策但本地细则/适用标准尚未公示时（输入明确写明「由各地另行制定/未见地方配套公示」等），
+     一律按空结果处理：status=insufficient_evidence、content=null、fact/read/act 留空，
+     reason_if_empty 写「证据不足：本地细则尚未公示」，next_check 写「以本地官方细则公示为准再核对」；
+     禁止硬编本地补贴标准、本地核查渠道或 3 条核对清单（第一轮清单在细则明确时才适用）；
+  ② 全国政策已明确执行细则、证据充足时，仍按第一轮①写满本地 10 分钟核对清单；
+  ③ 只有标题无正文、单一自媒体个案、调查未出结论等情形，同样按空结果处理；
+  ④ 必须写 reason_if_empty（说清缺什么证据）与 next_check（下一步查什么，1~3 条）；
+  ⑤ 不得硬编本地政策、本地补贴/核查渠道、处罚结果、门店数、复购率、核销率；
+     next_check 只写非特定的核实方向（如「以本地官方细则公示为准再核对」），不得凭空指定具体部门或网站；
+  ⑥ stories 允许少于 8 条、也允许其中若干条为空结果，不强行凑数、不把弱信号抬进要闻。
+- 【弱信号隔离区（第二轮·跨期生效）】evidence_grade 为 NOISE_CASE 或 MARKET_RUMOR 的条目，
+  一律不得进 headline 与 signals，也不得升格为已核实事实；
+  只能进 insights 的「异动与弱信号」或 hot 数组，并保留「幸存者偏差警示」，
+  对单一自媒体爆富/爆亏个案必须写明「不建议跟进」。
+"""
 # 注入稳定常识锚点（占位符替换，避免 f-string 与 JSON 示例里的大量 {} 冲突）
 AI_SYSTEM_PROMPT = AI_SYSTEM_PROMPT.replace("__COMMON_SENSE_ANCHORS__", _COMMON_SENSE_TEXT)
 
@@ -659,6 +691,262 @@ def news_items_of(data: dict) -> list:
     """
     return [it for g in data.get("groups", []) for it in g.get("items", [])
             if _editorial_kind(it) == "news"]
+
+
+# ══════════════════════════════════════════════════════════════
+# 第二轮：AI 防胡编与空结果机制（字段锁枚举 + 最小后置校验）
+# 只作用于 AI 结构化 JSON，不改三段式、信源与页面模板结构。
+# ══════════════════════════════════════════════════════════════
+EVIDENCE_GRADES = ("FACT_OFFICIAL", "FACT_MEDIA", "INVESTIGATING",
+                   "MARKET_RUMOR", "NOISE_CASE")
+STORY_STATUSES = ("ok", "insufficient_evidence", "pending")
+EMPTY_STATUSES = ("insufficient_evidence", "pending")
+_R2_EMPTY_PHRASES = ("关注动向", "持续观察", "保持关注", "留个心", "重视起来",
+                     "后续观察", "值得关注", "盯本地")
+_R2_CHANNEL_HINTS = ("局", "委", "办", "官网", "公示", "公告", "通报", "平台",
+                     "招商", "物业", "台账", "合同", "凭证", "市场监管", "信用中国",
+                     "住建", "商务", "街道", "公众号", "渠道", "证照", "进货单",
+                     "供货方", "资质", "地图", "门店", "商场", "官方", "明细",
+                     "站点", "出入口", "线路", "收银", "流水", "销量", "毛利",
+                     "动销", "话术", "详情页", "素材", "宣传语", "脚本", "报告",
+                     "许可", "客流", "品类", "菜单", "库存", "实地", "现场",
+                     "会员", "消费记录", "回访")
+_R2_STOPLINE_HINTS = ("不", "停", "退", "暂", "回退", "止损", "放弃", "维持",
+                      "否则", "未达", "超", "先不动", "不签", "不进", "不投",
+                      "再决定", "为止", "复核", "删除", "下架", "封存", "低于",
+                      "未上升", "是否需要", "先小批量", "改为", "替换为", "盲目")
+_R2_ABSOLUTE_WORDS = ("已处罚", "已罚款", "已定性", "已违法", "确认欺诈",
+                      "确认违规", "必然倒闭", "已被查处", "坐实", "板上钉钉")
+_R2_INVESTIGATING_WORDS = ("立案", "调查", "涉嫌", "尚未作出", "待查", "未定性", "核查中")
+_R2_CHANNEL_SPECIFIC = ("市监局", "市场监管部门", "市监部门", "商务部门", "商务局",
+                        "住建局", "住建部门", "官网", "公示栏目", "信用中国", "街道办")
+_R2_NEGATION_HINTS = ("不能", "不得", "尚未", "未", "并非", "不是", "没有", "别", "勿", "非")
+_R2_NO_LOCAL_DETAIL_WORDS = ("另行制定", "未见地方配套", "细则尚未", "尚未公示",
+                             "由各地", "由地方", "具体标准由", "细则待")
+_R2_DEFAULT_REASON = "证据不足，暂不作判断；不补写本地细则、处罚结果与经营数字。"
+_R2_DEFAULT_NEXT = ["以官方公示与原始通报为准，待信息明确后再核对"]
+
+
+def _infer_evidence_grade(it: dict) -> str:
+    """按输入材料给条目兜底分级（不写死任何具体新闻/城市/品牌）。"""
+    if _editorial_kind(it) == "hot":
+        return "NOISE_CASE"
+    title = str(it.get("title", "") or "")
+    risks = it.get("risk_flags") or []
+    corpus = title + " " + str(it.get("brief", "") or "")
+    stype = it.get("source_type", "")
+    verified = it.get("evidence_status") == EVIDENCE_VERIFIED and stype in ("official", "media")
+    # 已出处罚决定的条目属于已核实事实，不因「调查后认定」等回溯词降为调查中
+    settled = any(w in corpus for w in ("罚款", "作出行政处罚", "已处罚", "处罚决定")) \
+        and not any(w in corpus for w in ("尚未作出", "未作出处罚", "尚未处罚"))
+    if settled and verified:
+        return "FACT_OFFICIAL" if stype == "official" else "FACT_MEDIA"
+    if any(w in " ".join(str(r) for r in risks) for w in ("调查", "立案", "涉嫌", "高风险")) \
+            or any(w in title for w in _R2_INVESTIGATING_WORDS):
+        return "INVESTIGATING"
+    if verified:
+        return "FACT_OFFICIAL" if stype == "official" else "FACT_MEDIA"
+    return "INVESTIGATING"
+
+
+def _has_absolute_claim(text: str) -> list:
+    """检测未定性品牌绝对化表述，排除「不能当已定性」这类否定句。"""
+    plain = str(text or "")
+    hits = []
+    for w in _R2_ABSOLUTE_WORDS:
+        for m in re.finditer(re.escape(w), plain):
+            prefix = plain[max(0, m.start() - 6):m.start()]
+            if not any(neg in prefix for neg in _R2_NEGATION_HINTS):
+                hits.append(w)
+                break
+    return hits
+
+
+def _sanitize_empty_next_check(nc: list) -> list:
+    """空结果下一步查什么：不得硬编具体核查渠道/部门/网站，统一收敛为非特定核实方向。"""
+    if isinstance(nc, str):
+        nc = [nc]
+    clean = [str(x).strip() for x in (nc or []) if str(x).strip()
+             and not any(ch in str(x) for ch in _R2_CHANNEL_SPECIFIC)]
+    return clean or list(_R2_DEFAULT_NEXT)
+
+
+def _round2_empty_story(reason: str = "", next_check=None, grade: str = "INVESTIGATING") -> dict:
+    """生成合法的「空结果」故事：三段式字段留空、content=null，附原因与下一步查什么。"""
+    return {
+        "evidence_grade": grade if grade in EVIDENCE_GRADES else "INVESTIGATING",
+        "status": "insufficient_evidence",
+        "content": None,
+        "fact": "", "read": "", "act": "",
+        "reason_if_empty": str(reason or _R2_DEFAULT_REASON).strip(),
+        "next_check": _sanitize_empty_next_check(next_check),
+    }
+
+
+def normalize_round2_json(data: dict, ai: dict) -> dict:
+    """字段锁枚举 + 空结果规范化：AI JSON 出来后、渲染前第一道确定性处理。
+
+    - evidence_grade 只许五个枚举，非法值按输入材料保守推断；
+    - status 只许 ok / insufficient_evidence / pending；
+    - status 为空结果或 content=null 时，三段式置空、只留 reason_if_empty 与 next_check，
+      杜绝「嘴上说证据不足、正文却硬编本地政策/处罚/门店数」。
+    """
+    stat = {"grade_locked": 0, "status_locked": 0, "emptied": 0}
+    if not isinstance(ai, dict):
+        return stat
+    flat = news_items_of(data)
+    for i, s in enumerate(ai.get("stories") or []):
+        if not isinstance(s, dict):
+            continue
+        it = flat[i] if i < len(flat) else {}
+        inferred = _infer_evidence_grade(it)
+        grade = s.get("evidence_grade")
+        if grade not in EVIDENCE_GRADES:
+            s["evidence_grade"] = inferred
+            stat["grade_locked"] += 1
+        elif inferred == "INVESTIGATING" and grade in ("FACT_OFFICIAL", "FACT_MEDIA"):
+            # 输入明确处于调查/立案阶段，不得靠模型自行升格为已核实事实
+            s["evidence_grade"] = "INVESTIGATING"
+            stat["grade_locked"] += 1
+        status = s.get("status", "ok")
+        if status not in STORY_STATUSES:
+            s["status"] = "ok"
+            stat["status_locked"] += 1
+        has_body = any(str(s.get(k, "")).strip() for k in ("fact", "read", "act"))
+        is_empty = (s.get("status") in EMPTY_STATUSES
+                    or ("content" in s and s.get("content") is None and not has_body))
+        if is_empty:
+            if has_body:
+                stat["emptied"] += 1
+            s.update({
+                "status": "insufficient_evidence", "content": None,
+                "fact": "", "read": "", "act": "",
+                "reason_if_empty": str(s.get("reason_if_empty") or _R2_DEFAULT_REASON).strip(),
+                "next_check": _sanitize_empty_next_check(s.get("next_check")),
+            })
+        elif s.get("status") == "ok":
+            # status=ok 且三段式有内容时，content:null 仅作占位，不视作空结果
+            s["content"] = None
+    ai["round2_normalization"] = stat
+    return stat
+
+
+def _story_text(s: dict) -> str:
+    return " ".join(str(s.get(k, "") or "") for k in ("fact", "read", "act"))
+
+
+def _noise_title_hit(text: str, noise_titles: list) -> bool:
+    """判断头条/信号卡是否混入弱信号：按连续特征重合（≥3 个共享二元组），不写死关键词。"""
+    t = str(text or "")
+    tb = _bigrams(t)
+    for nt in noise_titles:
+        nb = _bigrams(str(nt or ""))
+        if not tb or not nb:
+            continue
+        if len(tb & nb) >= 3:
+            return True
+    return False
+
+
+def _noise_titles_of(data: dict, ai: dict) -> list:
+    """收集本期弱信号标题：NOISE_CASE/MARKET_RUMOR 故事 + 热榜议题。"""
+    out = []
+    news = news_items_of(data)
+    for i, s in enumerate(ai.get("stories") or []):
+        if isinstance(s, dict) and s.get("evidence_grade") in ("NOISE_CASE", "MARKET_RUMOR"):
+            it = news[i] if i < len(news) else {}
+            t = str(it.get("title", "") or "").strip()
+            if len(t) >= 6:
+                out.append(t)
+    for h in (ai.get("hot") or []):
+        t = str(h.get("title", "") or "").strip() if isinstance(h, dict) else ""
+        if len(t) >= 6:
+            out.append(t)
+    return list(dict.fromkeys(out))
+
+
+def round2_postcheck(data: dict, ai: dict) -> dict:
+    """最小后置校验（只查五类，命中即降级该条/该卡，不做全量通用风控平台）：
+    空话 / 无源数字（复用 D10）/ 动作缺核查渠道或止损线 / 弱信号进头条 / 未定性品牌绝对化。
+    降级方式是显式空结果或剔出信号卡，绝不硬编条件、数字与渠道。
+    """
+    stat = {"empty_phrase": [], "unsourced_number": [], "act_missing_guard": [],
+            "weak_in_headline": [], "absolute_brand": [], "no_local_detail": []}
+    if not isinstance(ai, dict):
+        return stat
+    flat = news_items_of(data)
+    stories = ai.get("stories") or []
+    # ⓪ 证据不足（本地细则未公示）通用触发：不得硬编本地核查渠道/清单，转空结果
+    for i, s in enumerate(stories):
+        if not isinstance(s, dict) or s.get("status") in EMPTY_STATUSES:
+            continue
+        it = flat[i] if i < len(flat) else {}
+        corpus = " ".join(str(it.get(k, "") or "") for k in ("title", "brief", "summary"))
+        if any(w in corpus for w in _R2_NO_LOCAL_DETAIL_WORDS):
+            stat["no_local_detail"].append(i)
+            s.update(_round2_empty_story(
+                "证据不足：本地细则尚未公示，无法确认本店适用条件",
+                ["以本地官方细则公示为准再核对"], s.get("evidence_grade")))
+    # ① 空话 + ③ 动作缺核查渠道/止损线 + ⑤ 未定性品牌绝对化
+    for i, s in enumerate(stories):
+        if not isinstance(s, dict) or s.get("status") in EMPTY_STATUSES:
+            continue
+        txt = _story_text(s)
+        hits = [w for w in _R2_EMPTY_PHRASES if w in txt]
+        if hits:
+            stat["empty_phrase"].append({"index": i, "words": hits})
+            reason = f"行动与判断缺少可核对动作（命中空话：{'、'.join(hits)}），暂不给出经营动作"
+            s.update(_round2_empty_story(reason, _R2_DEFAULT_NEXT, s.get("evidence_grade")))
+            continue
+        if s.get("evidence_grade") == "INVESTIGATING":
+            abs_hits = _has_absolute_claim(txt)
+            if abs_hits:
+                stat["absolute_brand"].append({"index": i, "words": abs_hits})
+                reason = "该品牌涉嫌违规仍在调查中，仅作风险提示；暂缓签约与进货决策"
+                s.update(_round2_empty_story(
+                    reason,
+                    ["以官方调查通报为准，结论明确前暂缓签约与进货"],
+                    s.get("evidence_grade")))
+                continue
+            act = str(s.get("act", "") or "")
+            _has_risk = any(w in act for w in ("涉嫌", "调查中", "风险提示"))
+            _has_pause = any(w in act for w in ("暂缓签约", "暂缓进货", "暂缓"))
+            if act and not (_has_risk and _has_pause):
+                stat["absolute_brand"].append({"index": i, "words": ["未标注涉嫌/暂缓签约"]})
+                reason = "该品牌涉嫌违规仍在调查中，仅作风险提示；暂缓签约与进货决策"
+                s.update(_round2_empty_story(
+                    reason,
+                    ["以官方调查通报为准，结论明确前暂缓签约与进货"],
+                    s.get("evidence_grade")))
+                continue
+        act = str(s.get("act", "") or "")
+        has_channel = any(w in act for w in _R2_CHANNEL_HINTS)
+        has_stopline = any(w in act for w in _R2_STOPLINE_HINTS)
+        if act and not (has_channel and has_stopline):
+            stat["act_missing_guard"].append({"index": i,
+                                              "channel": has_channel, "stopline": has_stopline})
+            reason = "行动参考缺少可核查渠道或止损/回退线，暂不给出具体动作"
+            s.update(_round2_empty_story(reason, _R2_DEFAULT_NEXT, s.get("evidence_grade")))
+    # ② 无源数字：复用 D10（本条语料绑定，零重复实现）
+    stat["unsourced_number"] = check_number_provenance(data, ai)
+    # ④ 弱信号隔离：NOISE_CASE 与热榜条目不得进 headline / signals
+    noise_titles = _noise_titles_of(data, ai)
+    if noise_titles:
+        headline = str(ai.get("headline") or "")
+        if _noise_title_hit(headline, noise_titles):
+            stat["weak_in_headline"].append("headline")
+            verified = [str(x.get("title") or "").strip() for x in (ai.get("signals") or [])
+                        if isinstance(x, dict) and not _noise_title_hit(str(x), noise_titles)]
+            ai["headline"] = "、".join(filter(None, verified[:3])) or "今日已核实实体商业要闻"
+        kept = []
+        for sg in (ai.get("signals") or []):
+            if isinstance(sg, dict) and _noise_title_hit(str(sg), noise_titles):
+                stat["weak_in_headline"].append("signal")
+            else:
+                kept.append(sg)
+        ai["signals"] = kept
+    ai["round2_postcheck"] = {k: len(v) if isinstance(v, list) else v for k, v in stat.items()}
+    return stat
 
 
 def _extract_body(html_text: str, max_len: int = None) -> str:
@@ -1760,6 +2048,7 @@ def build_ai_prompt(data: dict) -> str:
         }.get(_ct)
         if _ct_rule:
             bucket.append(_ct_rule)
+        bucket.append(f"   ├ 证据等级建议：{_infer_evidence_grade(it)}（五枚举内可据实调整；证据不足按【允许空结果】输出 content:null）")
         _sub_done = False
         # V4-1：结构化材料逐条展示（缩进子行，不改标题行既有格式，旧断言仍成立）
         _kf_txt = _prompt_key_facts_text(it)
@@ -1813,7 +2102,12 @@ def build_ai_prompt(data: dict) -> str:
                  "insights 每块第 2 行必须显式写全倾向判断+成立条件+证伪指标（next_watch 不能代替）；"
                  "类型不确定时按普通新闻处理，不强制套用清单/迁移句；"
                  "以上规则对任意日期、任意一期同样生效，不针对单条新闻写一次性文案，"
-                 "不改变 FACT/READ/ACT 三段式，不新增字段，不删除信源与法律克制表述。")
+                 "不改变 FACT/READ/ACT 三段式，不删板块、不删除信源与法律克制表述。")
+    lines.append("【第二轮·防胡编与空结果·跨期生效】stories 每条必带 evidence_grade"
+                 "（FACT_OFFICIAL/FACT_MEDIA/INVESTIGATING/MARKET_RUMOR/NOISE_CASE 五选一）与"
+                 " status（ok/insufficient_evidence/pending 三选一）；证据不足一律 content:null +"
+                 " reason_if_empty + next_check，不硬编本地政策、处罚结果、门店数、复购率、核销率与核查渠道；"
+                 "NOISE_CASE/MARKET_RUMOR 不得进 headline 与 signals；stories 允许少于 8 条，不凑数。")
     if n_risk_no_body:
         lines.append(f"【高风险约束·无线索正文】{n_risk_no_body} 条高风险条目只有标题："
                      "只可复述标题线索，不得编造起火原因/处罚结果/伤亡数字等标题外细节，"
@@ -2154,6 +2448,14 @@ def check_number_provenance(data: dict, ai: dict) -> list:
         for k in ("fact", "read", "act"):
             fields.append((f"stories[{i}].{k}", s.get(k, ""), loc, lcode,
                            k == "fact", "本条", k == "act"))
+        for k in ("reason_if_empty", "next_check"):
+            v = s.get(k, "")
+            v = "；".join(str(x) for x in v) if isinstance(v, list) else v
+            fields.append((f"stories[{i}].{k}", v, loc, lcode, True, "本条", False))
+    for i, h in enumerate(ai.get("hot", [])):
+        for k in ("why_hot", "focus", "evolution"):
+            fields.append((f"hot[{i}].{k}", h.get(k, ""), allowed, allowed_codes,
+                           False, "全局", False))
     for i, a in enumerate(ai.get("actions", [])):
         for k in ("phenomenon", "judgment", "action"):
             fields.append((f"actions[{i}].{k}", a.get(k, ""), allowed, allowed_codes,
@@ -2252,9 +2554,17 @@ def qa_report(data: dict, ai: dict, issues: list) -> dict:
     else:
         checks.append({"name": "数字出处校验", "ok": True, "detail": "全部有出处"})
 
-    # 2) 空字段检查
+    # 2) 空字段检查（空结果故事豁免三段式，但必须带 reason_if_empty 与 next_check）
     empty_fields = []
     for i, s in enumerate(ai.get("stories", [])):
+        if s.get("status") in EMPTY_STATUSES or ("content" in s and s.get("content") is None
+                                                 and not any(str(s.get(k, "")).strip()
+                                                             for k in ("fact", "read", "act"))):
+            if not str(s.get("reason_if_empty", "")).strip():
+                empty_fields.append(f"stories[{i}].reason_if_empty")
+            if not s.get("next_check"):
+                empty_fields.append(f"stories[{i}].next_check")
+            continue
         for k in ("fact", "read", "act"):
             if not str(s.get(k, "")).strip():
                 empty_fields.append(f"stories[{i}].{k}")
@@ -2475,6 +2785,28 @@ def qa_report(data: dict, ai: dict, issues: list) -> dict:
     else:
         checks.append({"name": "ACT 万能句", "ok": True, "detail": "无万能句"})
 
+    # (b2) 第二轮最小校验留痕（枚举锁定 / 空结果完整 / 弱信号隔离 / 后置降级记录）
+    # 仅对已带第二轮字段或已跑过后置校验的 JSON 生效，兼容旧版 AI 输出与历史回归基线
+    r2_issues = []
+    _r2_pc = ai.get("round2_postcheck") or {}
+    _r2_active = bool(_r2_pc) or any(
+        isinstance(s, dict) and ("evidence_grade" in s or "status" in s)
+        for s in stories)
+    if _r2_active:
+        for i, s in enumerate(stories):
+            if not isinstance(s, dict):
+                continue
+            if s.get("evidence_grade") not in EVIDENCE_GRADES:
+                r2_issues.append(f"stories[{i}].evidence_grade 非法")
+            if s.get("status", "ok") not in STORY_STATUSES:
+                r2_issues.append(f"stories[{i}].status 非法")
+        if _r2_pc:
+            r2_issues.append("后置降级：" + "、".join(f"{k}={v}" for k, v in _r2_pc.items() if v))
+    checks.append({"name": "第二轮防胡编与空结果", "ok": not r2_issues,
+                   "detail": "；".join(r2_issues) if r2_issues else "枚举与空结果结构正常"})
+    if r2_issues:
+        _record("soft", "round2_guardrail", "第二轮防胡编与空结果", "；".join(r2_issues[:8]))
+
     # (c) 记录项：fact_basis 有效性（声明字段非空 + span_verified）
     fb_valid = fb_total = 0
     fb_bad = []
@@ -2627,8 +2959,21 @@ def render_daily(data: dict, ai: dict, period: int, output_dir: str = ".",
     # 上一期链接：定位到具体日报文件（目录无 index.html，旧写法会 404）
     prev_rel = find_prev_daily(data["date"], output_dir)
     prev_link = f'<a class="prev" href="{prev_rel}">← 上一期</a>' if prev_rel else ""
-    low_volume_note = ('<div class="low-note">今日资讯较少 · 宁缺毋滥，不凑数</div>'
-                       if data.get("low_volume") else "")
+    # 第二轮：有效要闻不足（少于 8 条）或被去重压低时，显式告知过滤了多少弱信号
+    _n_weak_filtered = len([it for g in data.get("groups", []) for it in g.get("items", [])
+                            if _editorial_kind(it) == "hot"])
+    _noise_titles = []
+    for _s in (ai.get("stories") or []):
+        if isinstance(_s, dict) and _s.get("evidence_grade") in ("NOISE_CASE", "MARKET_RUMOR"):
+            _noise_titles.append(_s.get("reason_if_empty") or "")
+    _n_weak_filtered += sum(1 for x in _noise_titles if x)
+    _effective_news = sum(1 for _s in (ai.get("stories") or [])
+                          if isinstance(_s, dict) and _s.get("status") not in EMPTY_STATUSES
+                          and _s.get("evidence_grade") not in ("NOISE_CASE", "MARKET_RUMOR"))
+    low_volume_note = (
+        f'<div class="low-note">有效要闻不足，已过滤 {_n_weak_filtered} 条弱信号 · 宁缺毋滥，不凑数</div>'
+        if (data.get("low_volume") or _effective_news < 8) else ""
+    )
     # 降级版醒目横幅：AI 三段式生成失败时，页面必须一眼可辨，避免半成品当成品
     degraded_note = ('<div class="degraded-note">⚠ 降级版 · AI 研判未生成（信号/逐条研判缺失）</div>'
                      if data.get("degraded") else "")
@@ -2714,8 +3059,12 @@ def render_daily(data: dict, ai: dict, period: int, output_dir: str = ".",
 
     # ── 首屏「今日最该做 1 件事」：取 stories[0].act（提示词约定 stories[0] 为今日首要动作）──
     _first_act = ""
-    if isinstance(stories, list) and stories and isinstance(stories[0], dict):
-        _first_act = _reader_text(stories[0].get("act", ""))
+    if isinstance(stories, list):
+        for _s in stories:
+            if isinstance(_s, dict) and _s.get("status") not in EMPTY_STATUSES:
+                _first_act = _reader_text(_s.get("act", ""))
+                if _first_act:
+                    break
     if _first_act:
         parts.append(f"""  <div class="top-action reveal">
     <span class="ta-lbl">今日最该做 1 件事</span>
@@ -2762,10 +3111,24 @@ def render_daily(data: dict, ai: dict, period: int, output_dir: str = ".",
         else:
             link_html = f'<span class="s-title">{esc(it["title"])}</span>'
         if seg:
-            fact = _reader_text(seg.get("fact", ""))
-            read = _reader_text(seg.get("read", ""))
-            act = _reader_text(seg.get("act", ""))
-            fields = f"""    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">{md_bold(esc(fact))}</p></div>
+            _seg_body = any(str(seg.get(k, "")).strip() for k in ("fact", "read", "act"))
+            if seg.get("status") in EMPTY_STATUSES or ("content" in seg and seg.get("content") is None and not _seg_body):
+                # 空结果：仍用三段式原样式，不新增板块/样式；只写证据缺口与下一步查什么
+                _why = _reader_text(seg.get("reason_if_empty") or _R2_DEFAULT_REASON)
+                _nc = seg.get("next_check") or []
+                _nc = "；".join(str(x) for x in _nc) if isinstance(_nc, list) else str(_nc)
+                _nc = _reader_text(_nc or "以官方公示为准，待信息明确后再核对")
+                _status_lbl = "待核实" if seg.get("status") == "pending" else "证据不足"
+                _why_prefix = "" if _why.startswith(("证据不足", "待核实")) else f"{_status_lbl}："
+                fields = f"""    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">{_why_prefix}{esc(_why)}</p></div>
+    <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">证据不足，暂不作判断；以官方公示/本地细则为准。</p></div>
+    <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">下一步查什么：{esc(_nc)}</p></div>
+"""
+            else:
+                fact = _reader_text(seg.get("fact", ""))
+                read = _reader_text(seg.get("read", ""))
+                act = _reader_text(seg.get("act", ""))
+                fields = f"""    <div class="field sec"><span class="f-lbl">核心事件<span class="f-en">FACT</span></span><p class="f-body">{md_bold(esc(fact))}</p></div>
     <div class="field judge"><span class="f-lbl">背景判断<span class="f-en">READ</span></span><p class="f-body">{md_bold(esc(read))}</p></div>
     <div class="field act"><span class="f-lbl">行动参考<span class="f-en">ACT</span></span><p class="f-body">{md_bold(esc(act))}</p></div>
 """
@@ -2800,7 +3163,10 @@ def render_daily(data: dict, ai: dict, period: int, output_dir: str = ".",
 {fields}{tl_html}  </article>
 """
 
-    # ── 信号速览（只放 AI 提炼的 4 张信号概括卡；热点另成「热议话题」板块）──
+    # ── 信号速览（只放 AI 提炼的 4 张信号概括卡；NOISE_CASE / 热点另成「热议话题」板块）──
+    _noise_titles = _noise_titles_of(data, ai)
+    signals = [sg for sg in (signals or [])
+               if isinstance(sg, dict) and not _noise_title_hit(str(sg), _noise_titles)]
     if signals:
         parts.append('  <section class="sec-head reveal" aria-label="信号速览"><span class="en">Signals</span><h2>信号速览</h2><span class="sec-note">30 秒速览</span></section>\n')
         parts.append('  <div class="signals reveal">\n')
@@ -2837,6 +3203,10 @@ def render_daily(data: dict, ai: dict, period: int, output_dir: str = ".",
                 _hrows += f'    <div class="h-row"><span class="h-lbl">演化追踪</span><p>{md_bold(esc(evo))}</p></div>\n'
             if not _hrows:
                 _hrows = '    <div class="h-row"><span class="h-lbl">说明</span><p>仅为热榜议题，暂无进一步观察。</p></div>\n'
+            # 第二轮：弱信号隔离区固定提示，不依赖模型是否自觉写「不建议跟进」
+            _hrows += ('    <div class="h-row"><span class="h-lbl">噪音提示</span>'
+                       '<p>⚠ 噪音区：单一自媒体个案或未核实议题，不建议跟进；'
+                       '幸存者偏差警示：不代表普遍规律，请勿据此直接下经营结论。</p></div>\n')
             _hlink = (f'<a href="{esc(_href_of(it))}" target="_blank" rel="noopener">原链</a>'
                       if _href_of(it) else '')
             _hsrc = esc(it.get("source", ""))
@@ -4365,6 +4735,12 @@ def main() -> int:
         ai = call_ai(args.ai_key, args.ai_model, prompt)
         if ai:
             print(f"[ok] AI 生成完成: 信号{len(ai.get('signals', []))} 热点{len(ai.get('hot', []))} 故事{len(ai.get('stories', []))}")
+            # 第二轮：结构化 JSON 字段锁枚举 + 空结果规范化 → 最小后置校验（渲染前）
+            n2 = normalize_round2_json(data, ai)
+            p2 = round2_postcheck(data, ai)
+            print(f"[ok] 第二轮防胡编: 枚举锁定{n2['grade_locked']+n2['status_locked']} / "
+                  f"空结果清空{n2['emptied']} / 后置降级{sum(len(v) if isinstance(v, list) else 0 for k, v in p2.items() if k != 'unsourced_number')} / "
+                  f"无源数字{len(p2['unsourced_number'])}")
             # 研判先清洗、再扩写（render_daily 内还会再清洗一次兜底）：
             # 避免对「事实句锚点零命中」的无效句浪费扩写，也避免扩写句在渲染前被删光。
             if ai.get("insights"):
