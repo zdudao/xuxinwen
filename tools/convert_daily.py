@@ -324,17 +324,17 @@ AI_SYSTEM_PROMPT = """你是「老许聊实体」的主笔老许，一位深耕�
 
 请根据提供的新闻列表，输出严格的 JSON（不要 markdown 代码块），结构如下：
 {
-  "headline": "今日头条标题，用 3~5 个本期最值得关注的热点关键词概括，逗号分隔，40~60字",
+  "headline": "今日头条标题，用 3~5 个本期最值得关注的已核实新闻主线关键词概括，逗号分隔，40~60字；弱信号、热榜议题、单一门店个案不得进头条",
   "signals": [
-    {"tag": "4字内标签", "title": "信号标题(10字内)", "desc": "为什么这是信号——说清它改变了什么/意味着什么(30~45字)，严禁复述标题"}
+    {"tag": "4字内标签", "title": "信号标题(10字内)", "desc": "为什么这是信号——说清它改变了什么/意味着什么(30~45字)，严禁复述标题；只放已核实新闻，弱信号/个案不放这里"}
     × 4 条
   ],
   "stories": [
-    {"fact": "核心事件，客观陈述发生了什么(50字内)", "read": "背景判断，怎么解读(70字内)", "act": "行动参考(70字内，可含**强调**)：必须给具体动作+具体对象+可核对的标准，"
+    {"fact": "核心事件，客观陈述发生了什么(50字内)", "read": "背景判断，怎么解读(70字内)", "act": "行动参考(一般70字内；宏观政策类与区域案例类按下方类型规则可放宽到200字内，可含**强调**)：必须给具体动作+具体对象+可核对的标准，"
      "如'把肉类进货台账和检疫证明补齐，核对批次与供货方资质'；"
      "严禁'关注动向/持续观察/保持关注/留个心'这类万能句",
      "fact_basis": ["cause", "finding", "result"]}
-    × 每条新闻一条，顺序与输入一致；fact_basis 声明这条 fact 引用了输入「关键事实」里的哪些字段（只能写 cause/finding/penalty/result/rectification/impact，没有就空数组 []）
+    × 每条新闻一条，顺序与输入一致；stories[0] 对应页面首屏「今日最该做 1 件事」，必须是本期读者今天最该先做的一件事，其 act 写成完整可执行的首要动作；fact_basis 声明这条 fact 引用了输入「关键事实」里的哪些字段（只能写 cause/finding/penalty/result/rectification/impact，没有就空数组 []）
   ],
   "hot": [
     {"title": "与输入热点条目标题一致", "why_hot": "为什么成为热点：触发讨论的点是什么(50字内)",
@@ -355,7 +355,7 @@ AI_SYSTEM_PROMPT = """你是「老许聊实体」的主笔老许，一位深耕�
     {"title": "独立源点速览", "content": "该板块正文(150~250字)。同样用 \\n 按 事实/影响谁/接下来看什么信号 分成 3 行，不写标签前缀", "trend_type": "单点推演", "next_watch": ["观察指标1", "指标2"]}
   ]
 }
-说明：trend_type 只能从「合流 / 对比 / 单点推演」中选一个；next_watch 为该板块「接下来盯什么信号」的 1~3 条可核对指标（短句数组）。
+说明：trend_type 只能从「合流 / 对比 / 单点推演」中选一个；next_watch 为该板块的 1~3 条可核对证伪指标（可兼作接下来盯的信号）。
 
 要求：
 - 语言干练、口语化、有老许自己的判断力，不说正确的废话
@@ -386,6 +386,25 @@ __COMMON_SENSE_ANCHORS__
      禁止五块都以"事实层面"起头，也不要写"事实层面：/影响层面：/信号层面："这类标签前缀。
 - 【ACT 铁律】act 必须是实体店老板能亲自执行的具体动作：写清查什么、查到什么标准、
   找谁办；禁止"关注动向/持续观察/保持关注/留个心/重视起来"这类没有动作的万能句。
+- 【按新闻类型自动触发的写作规则】（输入清单逐条标注类型；按条触发，不新增字段、不改 FACT/READ/ACT 三段式）：
+  ①【宏观政策类】（全国政策、部委会议、宏观部署、行业监管、民营经济/金融/房地产等宏观信号）：
+     - act 必须给「本地10分钟核对清单」，至少 3 条，用 ①②③ 分条；每条同时写清：查什么渠道 + 判断标准 + 不满足时的回退动作；
+     - 每条清单都必须写全五要素：谁（哪类老板/本店，在总起句点明，每条动作对象保持一致）+ 何时（今天/本周/具体时点，写到每条）+ 做什么 + 查哪里 + 止损/回退线；
+       每条清单内部都要独立写清「查什么渠道 + 判断标准 + 不满足时的回退动作」，禁止只在末尾统一给一句回退、把三条压成三个空查项；
+     - 禁止只写「持续关注 / 后续观察 / 盯本地 / 值得关注」；
+     - read 中的主观判断必须补边界「以官方公示/本地细则为准」；
+     - 若政策对象并非普通门店，按【受众校验】处理：核对清单第 1 条先写「是否适用本店」，不适用即回退到原经营方案，不硬配扩张/进货动作；
+     - 本类只写核对清单，不写区域案例的迁移句。
+  ②【区域案例类】（单一城市、区域、具体商场、地方调查、地方品牌事件）：
+     - act 必须附一句迁移提示：「其他城市老板可替换为：本地XX渠道（如本地市监局/住建局/信用中国/商场招商）」，XX 按该案例对应的核查对象替换；
+     - 必须把该地事件转成全国读者都能照做的可核查方法（查什么、怎么判断、不满足怎么办），不能只停留在事件本身；
+     - 原事件地名可作事实保留，但不得写死为唯一动作对象；本类不强制套用宏观政策的「本地10分钟核对清单」。
+  ③【弱信号/个案】（热榜议题、未核实来源、单一门店个案）：只进 insights 的「异动与弱信号」或 hot 数组，不得进 headline 与 signals。
+  ④【类型不确定】拿不准属于哪一类时按普通新闻处理，不强制套用清单/迁移句，照【ACT 铁律】写具体可核对动作即可。
+- 【研判三要素铁律】insights 五块每块第 2 行（影响/判断行）必须显式写全三要素：
+  「倾向判断（老许判断…）+ 成立条件（满足什么条件该判断才成立）+ 证伪指标（若出现什么可核对信号则本判断不成立）」；
+  第 3 行写接下来可核对的观察信号；next_watch 只作补充，不能代替正文里的成立条件与证伪指标；
+  禁止只写「后续观察 / 继续观察 / 值得关注」，也禁止仅把「接下来盯」换个标签充当证伪指标。
 - 【新闻与热点分开】stories 只写【新闻清单】条目（有报道主体的新闻，三段式 FACT/READ/ACT），
   按新闻在清单中的出现顺序逐条写，条数 = 新闻条数，热点不在 stories 中占位；
   【热点观察清单】的条目单独进 hot 数组，写「为什么火 / 关注点 / 演化追踪」，
@@ -568,6 +587,50 @@ def _editorial_kind(item: dict) -> str:
     if stype in ("official", "media"):
         return "news"
     return "hot"
+
+
+# 第一轮修复：通用新闻类型识别（只用于提示词前置路由，不渲染标签、不做校验拦截）
+# 规则一律按「内容类型」触发，不含任何具体新闻、城市或品牌。
+_MACRO_BODY_WORDS = (
+    "国务院", "中共中央", "中央", "部委", "全国", "国家", "央行", "发改委",
+    "财政部", "商务部", "工信部", "市场监管总局", "税务总局", "住建部",
+    "农业农村部", "人社部", "金融监管", "证监会", "医保局", "海关总署",
+    "统计局", "政策", "宏观", "民营经济", "金融", "房地产", "楼市",
+    "消费促进", "行业标准", "监管", "条例", "办法", "指导意见",
+)
+_MACRO_ACTION_WORDS = (
+    "印发", "出台", "部署", "会议", "通知", "意见", "方案", "试点",
+    "整治", "专项行动", "座谈会", "定调", "统筹", "推进", "规划",
+)
+_LOCAL_SCENE_WORDS = (
+    "商场", "商圈", "购物中心", "步行街", "本地", "当地", "地方",
+    "铺位", "招商", "市监局", "住建局", "信用中国",
+)
+# 行政区划 + 后续动作/场景，避免把「市场」「城市」这类普通词误判为地方
+_LOCAL_AREA_RE = re.compile(
+    r"[\u4e00-\u9fa5]{1,8}(?:省|市|自治区|区|县)"
+    r"(?=[\s，,、。：:]|出台|发布|通报|调查|查处|整治|试点|商场|商圈|门店|辖区|本地)"
+)
+
+
+def _content_type(item: dict) -> str:
+    """按内容类型返回 macro / local / weak / general，仅供 build_ai_prompt 触发通用写作规则。
+
+    macro  = 全国政策、部委会议、宏观部署、行业监管、民营经济/金融/房地产等宏观信号
+    local  = 单一城市、区域、具体商场、地方调查、地方品牌事件
+    weak   = 热榜议题与未验证来源（属弱信号/个案，只进异动/观察区或热议话题）
+    general= 其余常规新闻
+    """
+    if _editorial_kind(item) == "hot":
+        return "weak"
+    title = str(item.get("title", "") or "")
+    has_macro_body = any(w in title for w in _MACRO_BODY_WORDS)
+    has_macro_action = any(w in title for w in _MACRO_ACTION_WORDS)
+    if has_macro_body and (has_macro_action or item.get("source_type") == "official"):
+        return "macro"
+    if _LOCAL_AREA_RE.search(title) or any(w in title for w in _LOCAL_SCENE_WORDS):
+        return "local"
+    return "general"
 
 
 def news_items_of(data: dict) -> list:
@@ -1595,6 +1658,14 @@ def build_ai_prompt(data: dict) -> str:
                          "本条仅可作为线索，不得扩写标题外的事实与数字，不得给出具体经营指令")
                 n_risk_no_body += 1
         bucket.append(line)
+        _ct = _content_type(it)
+        _ct_rule = {
+            "macro": "   ├ 写作类型：宏观政策类 → 按 system【按新闻类型自动触发的写作规则】①写本地10分钟核对清单与判断边界",
+            "local": "   ├ 写作类型：区域案例类 → 按 system【按新闻类型自动触发的写作规则】②写本地迁移提示与可核查方法",
+            "weak": "   ├ 写作类型：弱信号/个案 → 按 system【按新闻类型自动触发的写作规则】③，只进异动/观察区或热议话题",
+        }.get(_ct)
+        if _ct_rule:
+            bucket.append(_ct_rule)
         _sub_done = False
         # V4-1：结构化材料逐条展示（缩进子行，不改标题行既有格式，旧断言仍成立）
         _kf_txt = _prompt_key_facts_text(it)
@@ -1639,6 +1710,13 @@ def build_ai_prompt(data: dict) -> str:
     lines.append("insights 的 5 个板块只写本清单里真实存在的事件（用「」标注），"
                  "不得写清单外的跨平台登顶/发酵归因，口径须与 stories 一致；"
                  "文中编号必须逐字取自本清单，清单里没有的编号一律不写。")
+    lines.append("【通用结构规则·跨期生效】上面每条的「写作类型」按内容自动判定，"
+                 "宏观政策类/区域案例类/弱信号个案分别触发 system 对应条款；"
+                 "stories[0].act 写本期今日最该先做的那一件事；"
+                 "insights 每块第 2 行必须显式写全倾向判断+成立条件+证伪指标（next_watch 不能代替）；"
+                 "类型不确定时按普通新闻处理，不强制套用清单/迁移句；"
+                 "以上规则对任意日期、任意一期同样生效，不针对单条新闻写一次性文案，"
+                 "不改变 FACT/READ/ACT 三段式，不新增字段，不删除信源与法律克制表述。")
     if n_risk_no_body:
         lines.append(f"【高风险约束·无线索正文】{n_risk_no_body} 条高风险条目只有标题："
                      "只可复述标题线索，不得编造起火原因/处罚结果/伤亡数字等标题外细节，"
@@ -1757,6 +1835,21 @@ DAILY_CSS = """
   .insight-block .seg-dot{position:absolute;left:0;top:3px;padding:2px 6px;border:1px solid var(--accent);border-radius:3px;font-size:10px;font-weight:600;letter-spacing:.08em;color:var(--accent);font-family:var(--sans);white-space:nowrap}
   .insight-block .next-watch{margin-top:12px;padding-top:10px;border-top:1px dashed var(--hair);font-size:12.5px;line-height:1.7;color:var(--muted)}
   .insight-block .next-watch b{color:var(--accent);font-weight:600;letter-spacing:.06em}
+  .top-action{margin:14px 0 10px;padding:16px 20px;background:var(--accent-wash);border:1px solid var(--accent);border-left:3px solid var(--accent);border-radius:4px}
+  .top-action .ta-lbl{font-size:10.5px;letter-spacing:.24em;color:var(--accent);font-weight:700;display:block;margin-bottom:8px}
+  .top-action .ta-body{font-size:14px;color:var(--ink);line-height:1.8}
+  .sec-note{margin-left:auto;font-size:11px;letter-spacing:.08em;color:var(--faint);white-space:nowrap}
+  .fold{border:1px solid var(--hair);border-radius:4px;background:#16130F}
+  .fold>summary{cursor:pointer;list-style:none;padding:13px 18px;font-size:12.5px;letter-spacing:.08em;color:var(--accent);font-weight:600;user-select:none}
+  .fold>summary::-webkit-details-marker{display:none}
+  .fold>summary::after{content:"＋";float:right;font-weight:400;color:var(--faint)}
+  .fold[open]>summary::after{content:"－"}
+  .fold>summary:hover{background:var(--accent-wash)}
+  .fold .fold-body{padding:0 18px 12px}
+  .insight-block .fold{margin-top:10px;background:transparent;border:none}
+  .insight-block .fold>summary{padding:9px 0 6px;border-top:1px dashed var(--hair)}
+  .insight-block .fold .fold-body{padding:0}
+  .survivor-note{margin-top:12px;padding:9px 12px;border:1px dashed var(--accent);border-radius:3px;background:var(--accent-wash);font-size:12px;line-height:1.7;color:var(--accent)}
 
   .footer{margin-top:72px;padding-top:34px;border-top:1px solid var(--hair);text-align:center}
   .footer .f-main{font-family:var(--serif);font-size:14px;color:var(--ink);letter-spacing:.08em}
@@ -1798,6 +1891,11 @@ DAILY_CSS = """
     .hot .h-lbl{padding-top:0}
     .insight-block{padding:18px 17px;border-radius:3px}
     .insight-block p{font-size:13.5px;line-height:1.72}
+    .top-action{padding:14px 15px}
+    .top-action .ta-body{font-size:13.5px}
+    .sec-note{font-size:10px}
+    .fold>summary{padding:11px 14px}
+    .fold .fold-body{padding:0 14px 10px}
     .story{padding:22px 0}
     .story-head{flex-direction:column;gap:6px;margin-bottom:14px}
     .story .s-title{font-size:17.5px}
@@ -2517,6 +2615,17 @@ def render_daily(data: dict, ai: dict, period: int, output_dir: str = ".",
   </section>
 """)
 
+    # ── 首屏「今日最该做 1 件事」：取 stories[0].act（提示词约定 stories[0] 为今日首要动作）──
+    _first_act = ""
+    if isinstance(stories, list) and stories and isinstance(stories[0], dict):
+        _first_act = _reader_text(stories[0].get("act", ""))
+    if _first_act:
+        parts.append(f"""  <div class="top-action reveal">
+    <span class="ta-lbl">今日最该做 1 件事</span>
+    <div class="ta-body">{md_bold(esc(_first_act))}</div>
+  </div>
+""")
+
     # ── 新闻/热点归类（新闻进要闻，热点单独进「热议话题」板块）──
     # stories 与新闻条目按出现顺序一一对应（D10 数字回查、条数一致性、渲染取段共用此绑定）；
     # 要闻区只放新闻（_editorial_kind == "news"），热点全部进「热议话题」。
@@ -2596,7 +2705,7 @@ def render_daily(data: dict, ai: dict, period: int, output_dir: str = ".",
 
     # ── 信号速览（只放 AI 提炼的 4 张信号概括卡；热点另成「热议话题」板块）──
     if signals:
-        parts.append('  <section class="sec-head reveal" aria-label="信号速览"><span class="en">Signals</span><h2>信号速览</h2></section>\n')
+        parts.append('  <section class="sec-head reveal" aria-label="信号速览"><span class="en">Signals</span><h2>信号速览</h2><span class="sec-note">30 秒速览</span></section>\n')
         parts.append('  <div class="signals reveal">\n')
         for s in signals[:4]:
             parts.append(f"""    <div class="signal"><span class="s-tag">{esc(s.get('tag', ''))}</span><div class="s-title">{esc(s.get('title', ''))}</div><div class="s-desc">{esc(s.get('desc', ''))}</div></div>
@@ -2649,10 +2758,10 @@ def render_daily(data: dict, ai: dict, period: int, output_dir: str = ".",
 {_hrows}  </article>
 """)
 
-    # ── 深度阅读 ──
+    # ── 深度阅读（默认折叠，控制移动端长度）──
     if data["rss_items"]:
         parts.append('  <section class="sec-head reveal" aria-label="深度阅读"><span class="en">Readings</span><h2>深度阅读</h2></section>\n')
-        parts.append('  <div class="read reveal">\n')
+        parts.append(f'  <details class="fold reveal"><summary>共 {len(data["rss_items"])} 篇 · 点击展开</summary><div class="fold-body"><div class="read">\n')
         # V4-3：AI 输出的深度阅读推荐理由（按标题归一匹配；旧 JSON 无 depth_reading 则全部不渲染）
         dr_map = {}
         for _dr in (ai.get("depth_reading") or []):
@@ -2676,7 +2785,7 @@ def render_daily(data: dict, ai: dict, period: int, output_dir: str = ".",
             why_html = f'<span class="r-why">推荐理由：{esc(_why)}</span>' if _why else ""
             parts.append(f"""    <a class="read-item" href="{esc(r['link'])}" target="_blank" rel="noopener"><span class="r-src">{esc(r['source'])}</span><span class="r-title">{esc(r['title'])}{evt_badge}{why_html}</span></a>
 """)
-        parts.append('  </div>\n')
+        parts.append('  </div></div></details>\n')
 
     # ── 老许聊几句（AI 分析块） ──
     insight_map = {"核心热点态势": "核心热点态势", "舆论风向争议": "舆论风向争议",
@@ -2747,14 +2856,17 @@ def render_daily(data: dict, ai: dict, period: int, output_dir: str = ".",
                 nw = [nw]
             nw = [str(x).strip() for x in (nw or []) if str(x).strip()]
             if nw:
-                paras.append('<p class="next-watch"><b>后续观察</b>　'
+                paras.append('<p class="next-watch"><b>证伪指标</b>　'
                              + "；".join(esc(x) for x in nw[:4]) + "</p>")
+            if b.get("title") == "异动与弱信号":
+                paras.append('<p class="survivor-note">⚠ 幸存者偏差警示：个案与早期信号不代表普遍规律，请勿据此直接下经营结论。</p>')
             tt = (b.get("trend_type") or "").strip() if isinstance(b.get("trend_type"), str) else ""
             tt_html = f'<em class="r-evt">{esc(tt)}</em>' if tt else ""
+            _fold_html = ('<details class="fold"><summary>点击展开研判细项</summary>'
+                          '<div class="fold-body">' + chr(10).join(paras) + '</div></details>') if paras else ""
             parts.append(f"""  <div class="insight-block reveal">
     <h3>{esc(b['title'])}{tt_html}</h3>
-{chr(10).join(paras)}
-  </div>
+{_fold_html}  </div>
 """)
 
     # ── 页脚 ──

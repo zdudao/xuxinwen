@@ -1011,6 +1011,68 @@ def test_a_news_hot_split():
           'id="h01"' in h4 and 'id="h02"' in h4 and "w1" in h4 and "w2" in h4)
 
 
+def test_round1_structure_rules():
+    """第一轮修复：按新闻类型自动触发的通用结构规则与全局模板约束（仅验证，不新增工程风控）。"""
+    import tempfile
+    # 1) 通用类型识别：按内容语义，不绑定具体新闻/城市/品牌
+    p_macro = cd._content_type({"title": "国家部委印发促消费指导意见，部署行业监管", "source_type": "official"})
+    p_local = cd._content_type({"title": "城东新区商圈开展门店专项调查，商场调整招商标准", "source_type": "media"})
+    p_weak = cd._content_type({"title": "某话题登上热搜引发讨论", "source_type": "topic"})
+    p_general = cd._content_type({"title": "某品类门店更新冬季陈列方案", "source_type": "media"})
+    check("R1 宏观政策自动识别", p_macro == "macro", p_macro)
+    check("R1 区域案例自动识别", p_local == "local", p_local)
+    check("R1 弱信号自动识别", p_weak == "weak", p_weak)
+    check("R1 常规新闻不误触发", p_general == "general", p_general)
+
+    # 2) 提示词按类型逐条触发，换日期/标题同样成立
+    def _mk_data(date, titles):
+        return {"date": date, "hh_mm": "10-00", "rss_items": [], "ai_blocks": [],
+                "degraded": False, "total": len(titles), "filtered": len(titles),
+                "groups": [{"name": "g", "count": len(titles), "items": [
+                    {"title": t, "link": "https://thepaper.cn/x", "source": "测试来源",
+                     "source_type": st, "risk_flags": [],
+                     "evidence_status": cd.EVIDENCE_VERIFIED}
+                    for t, st in titles]}]}
+
+    d1 = _mk_data("2026-09-01", [("国家部委印发行业监管办法", "official"),
+                                  ("城东新区商场调整招商门槛", "media")])
+    pr1 = cd.build_ai_prompt(d1)
+    check("R1 宏观触发本地10分钟核对清单",
+          pr1.count("写作类型：宏观政策类") == 1 and "本地10分钟核对清单" in cd.AI_SYSTEM_PROMPT)
+    check("R1 区域触发本地迁移提示",
+          pr1.count("写作类型：区域案例类") == 1 and "其他城市老板可替换为：本地XX渠道" in cd.AI_SYSTEM_PROMPT)
+    d2 = _mk_data("2027-03-15", [("全国部署民营经济金融支持措施", "official"),
+                                  ("某市开展地方品牌门店调查", "media")])
+    pr2 = cd.build_ai_prompt(d2)
+    check("R1 跨期跨标题同样触发类型规则",
+          pr2.count("写作类型：宏观政策类") == 1 and pr2.count("写作类型：区域案例类") == 1)
+    check("R1 研判三要素与弱信号边界入提示词",
+          all(k in cd.AI_SYSTEM_PROMPT for k in ("倾向判断", "成立条件", "证伪指标",
+                                                  "不得进 headline 与 signals",
+                                                  "以官方公示/本地细则为准")))
+    check("R1 首屏与三段式写入系统提示词",
+          "今日最该做 1 件事" in cd.AI_SYSTEM_PROMPT
+          and "不改变 FACT/READ/ACT 三段式" in cd.build_ai_prompt(d2))
+
+    # 3) 页面模板全局约束
+    ai = {"headline": "测试头条",
+          "signals": [{"tag": "信号", "title": "信号一", "desc": "说明一"}],
+          "stories": [{"fact": "核心事实", "read": "背景判断", "act": "今日先核对本店证照与进货台账"}],
+          "insights": [{"title": t, "content": "国家部委印发行业监管办法，部署行业监管\n影响城东新区商场招商门槛\n证伪指标：核查通知",
+                        "trend_type": "单点推演", "next_watch": ["核查通知"]}
+                       for t in cd._INSIGHT_TITLES]}
+    d1["rss_items"] = [{"title": "深度文章一", "source": "测试源", "link": "https://thepaper.cn/r"}]
+    h = cd.render_daily(d1, ai, 190, tempfile.mkdtemp(), {})
+    check("R1 首屏30秒速览标注", "30 秒速览" in h and "<h2>信号速览</h2>" in h)
+    check("R1 首屏今日最该做1件事", "今日最该做 1 件事" in h and "今日先核对本店证照与进货台账" in h)
+    check("R1 深度阅读默认折叠", '<details class="fold reveal"><summary>共 1 篇' in h and "深度文章一" in h)
+    check("R1 研判细项默认折叠", h.count('<details class="fold"><summary>点击展开研判细项</summary>') == 5)
+    check("R1 证伪指标标签", "<b>证伪指标</b>" in h)
+    check("R1 幸存者偏差警示保留", "幸存者偏差警示" in h and "异动与弱信号" in h)
+    check("R1 三段式与信源标注保留",
+          "核心事件" in h and "背景判断" in h and "行动参考" in h and "测试来源" in h)
+
+
 if __name__ == "__main__":
     test_local()
     test_degraded_render()
@@ -1023,6 +1085,7 @@ if __name__ == "__main__":
     test_d12_insight_blocks()
     test_d1_gate_classification()
     test_a_news_hot_split()
+    test_round1_structure_rules()
     if "--live" in sys.argv:
         test_live()
     print("\n===== 回归测试结果 =====")
