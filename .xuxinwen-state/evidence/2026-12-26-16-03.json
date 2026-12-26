@@ -1,0 +1,577 @@
+{
+  "date": "2026-12-26",
+  "hh_mm": "16-03",
+  "period": 186,
+  "items": [
+    {
+      "item_id": "it-eff9be598dfc",
+      "event_id": "ev-75f52402cc67",
+      "group_id": "g-cf690cff",
+      "final_html_anchor": "#s01",
+      "title": "娃哈哈集团发布通知：下沙基地将于12月28日复工复产",
+      "source_type": "media",
+      "evidence_status": "verified",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "金十数据",
+          "source_type": "media",
+          "url": "https://flash.jin10.com/detail/20261226140110694800",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only",
+          "selected": true
+        },
+        {
+          "role": "evidence",
+          "source_name": "金十数据",
+          "source_type": "media",
+          "url": "https://flash.jin10.com/detail/20261226140110694800",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "media_domain",
+          "body_fetched": true,
+          "source_verified": true,
+          "selected": true
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "12月28日",
+          "source": "full_text",
+          "verification_status": "auto_extracted"
+        },
+        "published_at": {
+          "value": "12月28日",
+          "source": "full_text",
+          "verification_status": "auto_extracted"
+        },
+        "announced_at": {
+          "value": "12月28日",
+          "source": "full_text",
+          "verification_status": "auto_extracted"
+        },
+        "discovery_time": {
+          "value": "16:02",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:02",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-03"
+      },
+      "key_facts": {
+        "cause": null,
+        "finding": null,
+        "penalty": null,
+        "rectification": null,
+        "result": {
+          "text": "该员工表示，相关诉求在复工前仍未达成一致。",
+          "source_span": "该员工表示，相关诉求在复工前仍未达成一致。",
+          "span_verified": true
+        },
+        "impact": null,
+        "dates": [
+          {
+            "text": "12月28日",
+            "source_span": "12月28日",
+            "span_verified": true
+          },
+          {
+            "text": "12月26日",
+            "source_span": "12月26日",
+            "span_verified": true
+          },
+          {
+            "text": "2026年12月28日",
+            "source_span": "2026年12月28日",
+            "span_verified": true
+          },
+          {
+            "text": "12月28日",
+            "source_span": "12月28日",
+            "span_verified": true
+          }
+        ]
+      },
+      "brief": "该员工表示，相关诉求在复工前仍未达成一致。",
+      "full_text_len": 317
+    },
+    {
+      "item_id": "it-05a58ac88397",
+      "event_id": "ev-eb0e06d7fffb",
+      "group_id": "g-64ae8b5e",
+      "final_html_anchor": "#h01",
+      "title": "麦当劳中国回应河南餐厅暂停营业，将终止迈乐加公司特许经营权，发生了什么？河南麦当劳何时才能恢复正常？",
+      "source_type": "topic",
+      "evidence_status": "no_candidate",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "知乎",
+          "source_type": "topic",
+          "url": "https://www.zhihu.com/question/2120075837743685781",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:02",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:02",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-03"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：麦当劳中国回应河南餐厅暂停营业，将终止迈乐加公司特许经营权，发生了什么？河南麦当劳何时才能恢复正常？｜来源：知乎（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-bb481b43e267",
+      "event_id": "ev-22e7ee77c981",
+      "group_id": "g-4a7f0aa0",
+      "final_html_anchor": "#h02",
+      "title": "海底捞午餐肉卖得更好了",
+      "source_type": "topic",
+      "evidence_status": "no_candidate",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "微博",
+          "source_type": "topic",
+          "url": "https://s.weibo.com/weibo?q=%E6%B5%B7%E5%BA%95%E6%8D%9E%E5%8D%88%E9%A4%90%E8%82%89%E5%8D%96%E5%BE%97%E6%9B%B4%E5%A5%BD%E4%BA%86",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:02",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:02",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-03"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：海底捞午餐肉卖得更好了｜来源：微博（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-f34e3cc5823e",
+      "event_id": "ev-bb3eae5d2c4e",
+      "group_id": "g-4a7f0aa0",
+      "final_html_anchor": "#h03",
+      "title": "海底捞 金晨",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "微博",
+          "source_type": "topic",
+          "url": "https://s.weibo.com/weibo?q=%E6%B5%B7%E5%BA%95%E6%8D%9E+%E9%87%91%E6%99%A8",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "海底捞回应“金晨直播说午餐肉”网络争议：已注意到网络上的不实评论…",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=7e19462f60581d3e521fda0f70534743ba6bf6aa7eed64f32e64a7822669904bJmltdHM9MTc5ODI0MzIwMA&ptn=3&ver=2&hsh=4&fclid=2328f0ca-29b3-644a-2a98-e8f128336557&u=a1aHR0cHM6Ly9uZXdzLnFxLmNvbS9yYWluL2EvMjAyNjEyMjVBMEE2TzUwMA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "海底捞回应午餐肉争议，此前金晨直播评价“像假的”",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=48fd3efcf1b5dd9a264037811e2e7b3e9533e77865a81934ce79aa05e15c5c4fJmltdHM9MTc5ODI0MzIwMA&ptn=3&ver=2&hsh=4&fclid=2328f0ca-29b3-644a-2a98-e8f128336557&u=a1aHR0cHM6Ly93d3cuc29odS5jb20vYS8xMTE5Nzc5MTcxXzEyMTExOTI2OA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "金晨直播吐槽午餐肉像假的，海底捞如何回应|海底捞火锅|现在就出发",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=71f52d58301a039654ae030e6aa2bcce041bd40ab3990d937924fa05c2d21967JmltdHM9MTc5ODI0MzIwMA&ptn=3&ver=2&hsh=4&fclid=2328f0ca-29b3-644a-2a98-e8f128336557&u=a1aHR0cHM6Ly9lbnQuc2luYS5jbi8yMDI2LTEyLTI2L2RldGFpbC1pbmtma3NxdjYyNjg2OTQuZC5odG1sP3Z0PTQ&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "“午餐肉是不是假的？”海底捞遭明星金晨质疑后回应_新浪财经_新浪网",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=a8c40cf7b408b188ce0622755480a1f86bbcaad1452fd62dfde5dc104f61cd0aJmltdHM9MTc5ODI0MzIwMA&ptn=3&ver=2&hsh=4&fclid=2328f0ca-29b3-644a-2a98-e8f128336557&u=a1aHR0cHM6Ly9maW5hbmNlLnNpbmEuY29tLmNuL2pqeHcvMjAyNi0xMi0yNS9kb2MtaW5rZml6c3c3MDcwNTIyLnNodG1sP3I9MCZ0cj0xODE&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "海底捞回应金晨评价「午餐肉像假的」，称产品均严格送检查验，怎样看待这一回应？此事对海底捞 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=249529c94f9de6cadf5f5d71ab1744036455c39e956e6c9b7f9a08554672a755JmltdHM9MTc5ODI0MzIwMA&ptn=3&ver=2&hsh=4&fclid=2328f0ca-29b3-644a-2a98-e8f128336557&u=a1aHR0cHM6Ly93d3cuMTYzLmNvbS9keS9hcnRpY2xlL0xGMUNRTEFFMDU1NkRXRlIuaHRtbA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "12·24金晨吐槽海底捞午餐肉事件_百度百科",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=e17adcfa176a394b5c4c2e18869e0456034af08c92018afbaa83aa8919c7f51eJmltdHM9MTc5ODI0MzIwMA&ptn=3&ver=2&hsh=4&fclid=2328f0ca-29b3-644a-2a98-e8f128336557&u=a1aHR0cHM6Ly9iYWlrZS5iYWlkdS5jb20vaXRlbS8xMiVDMiVCNzI0JUU5JTg3JTkxJUU2JTk5JUE4JUU1JTkwJTkwJUU2JUE3JUJEJUU2JUI1JUI3JUU1JUJBJTk1JUU2JThEJTlFJUU1JThEJTg4JUU5JUE0JTkwJUU4JTgyJTg5JUU0JUJBJThCJUU0JUJCJUI2LzcwMjUxMTY5&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:02",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:02",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-03"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：海底捞 金晨｜来源：微博（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-e17769579316",
+      "event_id": "ev-a61598cfcebe",
+      "group_id": "g-4f3de2ae",
+      "final_html_anchor": "#h04",
+      "title": "突然感觉大家都有省钱意识了",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "微博",
+          "source_type": "topic",
+          "url": "https://s.weibo.com/weibo?q=%23%E7%AA%81%E7%84%B6%E6%84%9F%E8%A7%89%E5%A4%A7%E5%AE%B6%E9%83%BD%E6%9C%89%E7%9C%81%E9%92%B1%E6%84%8F%E8%AF%86%E4%BA%86%23",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "突然发现大家都有省钱意识了，节俭不再丢人，清醒才是体面",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=3a1edbf1f9cbd81e85519c65cbc71b789ac613e0bbc9c9bcd6514d1f3af3d615JmltdHM9MTc5ODI0MzIwMA&ptn=3&ver=2&hsh=4&fclid=05504420-2837-68f9-1326-5c1b294b692f&u=a1aHR0cHM6Ly93d3cuc29odS5jb20vYS8xMDcxODA1NjQ1Xzk5OTkwNjc3&ntb=1",
+          "published_at": {
+            "value": "2026年9月4日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "感觉大家都有省钱的意识了 - 今日头条",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=6ab685d4e1b550b90443d145867d97b65c88172e7d074b7224f76b19a166d1c2JmltdHM9MTc5ODI0MzIwMA&ptn=3&ver=2&hsh=4&fclid=05504420-2837-68f9-1326-5c1b294b692f&u=a1aHR0cHM6Ly93d3cudG91dGlhby5jb20vYXJ0aWNsZS83NjU0ODcxNDI2NjgwMDk1Mjg0Lw&ntb=1",
+          "published_at": {
+            "value": "2026年6月24日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "#突然发现大家都有省钱意识了##情感热点创作激励计划#姐妹们有没有发现？最近身边的人好像突然都开了省钱 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=a9d2ea8a364ba9e5b6974eaee941a3568bc0803b06ad777bac3b2d2bb472c355JmltdHM9MTc5ODI0MzIwMA&ptn=3&ver=2&hsh=4&fclid=05504420-2837-68f9-1326-5c1b294b692f&u=a1aHR0cHM6Ly93d3cudG91dGlhby5jb20vdy8xODc1NTEzMzA3MDk2MzI5Lw&ntb=1",
+          "published_at": {
+            "value": "2026年9月6日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "为什么大家突然感觉没钱了？而且给大家的感觉不仅是普通人没钱了",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=6260945779ad064f36cfdf44c4688bb99521e5f467de14c0a02ad5e896aea4a2JmltdHM9MTc5ODI0MzIwMA&ptn=3&ver=2&hsh=4&fclid=05504420-2837-68f9-1326-5c1b294b692f&u=a1aHR0cHM6Ly9uZXdzLnFxLmNvbS9yYWluL2EvMjAyNjEyMDVBMDlCQTMwMA&ntb=1",
+          "published_at": {
+            "value": "2026年12月5日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "大家都有省钱意识了_花得少_全网_消费 - 搜狐",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=b1a704f234e859b4d451aa772fb242c0e5d2272370037e655001d495cc5cd32fJmltdHM9MTc5ODI0MzIwMA&ptn=3&ver=2&hsh=4&fclid=05504420-2837-68f9-1326-5c1b294b692f&u=a1aHR0cHM6Ly93d3cuc29odS5jb20vYS8xMDcyNjc3NzM2XzEyMjY3ODEzMA&ntb=1",
+          "published_at": {
+            "value": "2026年9月7日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "突然发现大家都有省钱意识了-热点资讯",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=962fdef777f2b2839c70b796626900876df85bf47544a3cfd5c9b483c5f4c3eeJmltdHM9MTc5ODI0MzIwMA&ptn=3&ver=2&hsh=4&fclid=05504420-2837-68f9-1326-5c1b294b692f&u=a1aHR0cHM6Ly93d3cuaXFpeWkuY29tL3ZfMjR5Nmlyenppd2MuaHRtbA&ntb=1",
+          "published_at": {
+            "value": "2026年9月3日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:02",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:02",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-03"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：突然感觉大家都有省钱意识了｜来源：微博（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-19118973c235",
+      "event_id": "ev-dcadde12ecb0",
+      "group_id": "g-4f3de2ae",
+      "final_html_anchor": "#h05",
+      "title": "年终购物车有啥新变化",
+      "source_type": "topic",
+      "evidence_status": "no_candidate",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "百度热搜",
+          "source_type": "topic",
+          "url": "https://www.baidu.com/s?wd=%E5%B9%B4%E7%BB%88%E8%B4%AD%E7%89%A9%E8%BD%A6%E6%9C%89%E5%95%A5%E6%96%B0%E5%8F%98%E5%8C%96",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:02",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:02",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-03"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：年终购物车有啥新变化｜来源：百度热搜（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    }
+  ],
+  "qa": {
+    "passed": true,
+    "summary": "通过（含材料不足提示）",
+    "evidence": {
+      "high_risk_total": 0,
+      "high_risk_unverified": [],
+      "high_risk_candidate": [],
+      "fields": {
+        "total": 6,
+        "verified": 1,
+        "candidate_only": 0,
+        "no_candidate": 3,
+        "fetch_failed": 2,
+        "body_empty": 0,
+        "title_only": 0,
+        "with_full_text": 1,
+        "time_complete": 1,
+        "source_types": {
+          "media": 1,
+          "topic": 5
+        },
+        "key_facts_total": 1,
+        "key_facts_verified": 1,
+        "event_id_coverage": 6,
+        "with_evidence_sources": 6,
+        "with_candidates": 2,
+        "with_selected": 1,
+        "source_roles": {
+          "discovery": 6,
+          "evidence": 13
+        },
+        "time_auto_extracted": 3,
+        "time_verified": 12,
+        "time_unknown": 15
+      },
+      "fact_repeat": [
+        {
+          "index": 0,
+          "title": "娃哈哈集团发布通知：下沙基地将于12月28日复工复产",
+          "fact": "娃哈哈集团发布通知，下沙基地将于12月28日复工复产；有员工表示，相关诉求在复工前仍未达成一致。",
+          "overlap": 0.92
+        }
+      ],
+      "act_blacklist_hits": []
+    }
+  },
+  "insight_placeholder_titles": []
+}
