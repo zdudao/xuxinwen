@@ -348,11 +348,11 @@ AI_SYSTEM_PROMPT = """你是「老许聊实体」的主笔老许，一位深耕�
     × 每条深度阅读一条，顺序与输入深度阅读清单一致；没有深度阅读时输出 []
   ],
   "insights": [
-    {"title": "核心热点态势", "content": "该板块正文(150~250字)。用换行符 \\n 分成 3 行：第1行=本期事实，第2行=影响谁/意味着什么，第3行=接下来盯什么信号。每行直接写内容，不要加'事实层面/影响层面/信号层面'这类标签前缀", "trend_type": "合流", "next_watch": ["可核对的观察指标1", "指标2"]},
-    {"title": "舆论风向争议", "content": "该板块正文(150~250字)。同样用 \\n 按 事实/影响谁/接下来看什么信号 分成 3 行，不写标签前缀", "trend_type": "对比", "next_watch": ["观察指标1", "指标2"]},
-    {"title": "异动与弱信号", "content": "该板块正文(150~250字)。同样用 \\n 按 事实/影响谁/接下来看什么信号 分成 3 行，不写标签前缀", "trend_type": "单点推演", "next_watch": ["观察指标1", "指标2"]},
-    {"title": "研判策略建议", "content": "该板块正文(150~250字)。同样用 \\n 按 事实/影响谁/接下来看什么信号 分成 3 行，不写标签前缀", "trend_type": "合流", "next_watch": ["观察指标1", "指标2"]},
-    {"title": "独立源点速览", "content": "该板块正文(150~250字)。同样用 \\n 按 事实/影响谁/接下来看什么信号 分成 3 行，不写标签前缀", "trend_type": "单点推演", "next_watch": ["观察指标1", "指标2"]}
+    {"title": "核心热点态势", "content": "该板块正文(180~280字，字数分配：第1行40~60字、第2行90~140字专写三要素、第3行30~50字)。用换行符 \\n 分成 3 行：第1行=本期事实；第2行逐字套用骨架「老许判断：……；该判断成立的条件是……；若……则判断不成立，需回退。」（三段缺一不可，末尾「证伪指标」标签不算交差）；第3行=接下来盯什么可核对信号。每行直接写内容，不要加'事实层面/影响层面/信号层面'这类标签前缀", "trend_type": "合流", "next_watch": ["可核对的观察指标1", "指标2"]},
+    {"title": "舆论风向争议", "content": "该板块正文(180~280字，字数分配：第1行40~60字、第2行90~140字专写三要素、第3行30~50字)。同样用 \\n 按 事实/第2行逐字套用骨架「老许判断：……；该判断成立的条件是……；若……则判断不成立，需回退。」/接下来盯什么信号 分成 3 行，不写标签前缀；禁止只写「接下来看/后续观察」", "trend_type": "对比", "next_watch": ["观察指标1", "指标2"]},
+    {"title": "异动与弱信号", "content": "该板块正文(180~280字，字数分配：第1行40~60字、第2行90~140字专写三要素、第3行30~50字)。同样用 \\n 按 事实/第2行逐字套用骨架「老许判断：……；该判断成立的条件是……；若……则判断不成立，需回退。」/接下来盯什么信号 分成 3 行，不写标签前缀；禁止只写「接下来看/后续观察」", "trend_type": "单点推演", "next_watch": ["观察指标1", "指标2"]},
+    {"title": "研判策略建议", "content": "该板块正文(180~280字，字数分配：第1行40~60字、第2行90~140字专写三要素、第3行30~50字)。同样用 \\n 按 事实/第2行逐字套用骨架「老许判断：……；该判断成立的条件是……；若……则判断不成立，需回退。」/接下来盯什么信号 分成 3 行，不写标签前缀；禁止只写「接下来看/后续观察」", "trend_type": "合流", "next_watch": ["观察指标1", "指标2"]},
+    {"title": "独立源点速览", "content": "该板块正文(180~280字，字数分配：第1行40~60字、第2行90~140字专写三要素、第3行30~50字)。同样用 \\n 按 事实/第2行逐字套用骨架「老许判断：……；该判断成立的条件是……；若……则判断不成立，需回退。」/接下来盯什么信号 分成 3 行，不写标签前缀；禁止只写「接下来看/后续观察」", "trend_type": "单点推演", "next_watch": ["观察指标1", "指标2"]}
   ]
 }
 说明：trend_type 只能从「合流 / 对比 / 单点推演」中选一个；next_watch 为该板块的 1~3 条可核对证伪指标（可兼作接下来盯的信号）。
@@ -401,10 +401,15 @@ __COMMON_SENSE_ANCHORS__
      - 原事件地名可作事实保留，但不得写死为唯一动作对象；本类不强制套用宏观政策的「本地10分钟核对清单」。
   ③【弱信号/个案】（热榜议题、未核实来源、单一门店个案）：只进 insights 的「异动与弱信号」或 hot 数组，不得进 headline 与 signals。
   ④【类型不确定】拿不准属于哪一类时按普通新闻处理，不强制套用清单/迁移句，照【ACT 铁律】写具体可核对动作即可。
-- 【研判三要素铁律】insights 五块每块第 2 行（影响/判断行）必须显式写全三要素：
-  「倾向判断（老许判断…）+ 成立条件（满足什么条件该判断才成立）+ 证伪指标（若出现什么可核对信号则本判断不成立）」；
-  第 3 行写接下来可核对的观察信号；next_watch 只作补充，不能代替正文里的成立条件与证伪指标；
-  禁止只写「后续观察 / 继续观察 / 值得关注」，也禁止仅把「接下来盯」换个标签充当证伪指标。
+- 【类别边界】以全国性政策、部委部署或全行业监管为主旨的条目，只按①写核对清单，不套②的「其他城市老板可替换为」迁移句；
+  只有单一城市、具体商场、地方调查、地方执法或区域基建/交通（线路、站点、通车、拿地、开业等）才按②写迁移句，
+  区域基建/交通属于区域案例，必须带迁移句，不能只写该地动作。
+- 【研判三要素正文铁律】（倾向判断 + 成立条件 + 证伪指标）insights 五块每块正文第 2 行（影响/判断行）必须逐字套用下面这句话骨架，三段一段都不能省、也不能拆到第 3 行：
+  「老许判断：……；该判断成立的条件是……；若……则判断不成立，需回退。」
+  第 1 行写本期事实，第 3 行才写接下来盯什么可核对信号；
+  末尾标签「证伪指标」和第 3 行「接下来看 / 接下来盯 / 后续观察 / 值得关注」一律不算交差，不得用它代替第 2 行骨架；
+  「核心热点态势」「舆论风向争议」「异动与弱信号」「研判策略建议」「独立源点速览」五个模板固有小标题下的块，每块都要套同一骨架，禁止退化成只给观察项；
+  next_watch 只作补充，不能代替正文三要素。
 - 【新闻与热点分开】stories 只写【新闻清单】条目（有报道主体的新闻，三段式 FACT/READ/ACT），
   按新闻在清单中的出现顺序逐条写，条数 = 新闻条数，热点不在 stories 中占位；
   【热点观察清单】的条目单独进 hot 数组，写「为什么火 / 关注点 / 演化追踪」，
@@ -592,15 +597,18 @@ def _editorial_kind(item: dict) -> str:
 # 第一轮修复：通用新闻类型识别（只用于提示词前置路由，不渲染标签、不做校验拦截）
 # 规则一律按「内容类型」触发，不含任何具体新闻、城市或品牌。
 _MACRO_BODY_WORDS = (
-    "国务院", "中共中央", "中央", "部委", "全国", "国家", "央行", "发改委",
+    "国务院", "中共中央", "中央", "部委", "全国", "全国性", "我国", "国家", "央行", "发改委",
     "财政部", "商务部", "工信部", "市场监管总局", "税务总局", "住建部",
     "农业农村部", "人社部", "金融监管", "证监会", "医保局", "海关总署",
     "统计局", "政策", "宏观", "民营经济", "金融", "房地产", "楼市",
-    "消费促进", "行业标准", "监管", "条例", "办法", "指导意见",
+    "消费促进", "行业标准", "监管", "条例", "办法", "指导意见", "全行业",
 )
 _MACRO_ACTION_WORDS = (
     "印发", "出台", "部署", "会议", "通知", "意见", "方案", "试点",
     "整治", "专项行动", "座谈会", "定调", "统筹", "推进", "规划",
+    "要求", "严惩", "严查", "严处", "优化", "完善", "健全", "规范",
+    "实施机制", "实施细则", "监管部署", "督导", "检查", "公示",
+    "推动", "培育", "引导", "支持", "促进", "发力", "打击",
 )
 _LOCAL_SCENE_WORDS = (
     "商场", "商圈", "购物中心", "步行街", "本地", "当地", "地方",
@@ -609,7 +617,12 @@ _LOCAL_SCENE_WORDS = (
 # 行政区划 + 后续动作/场景，避免把「市场」「城市」这类普通词误判为地方
 _LOCAL_AREA_RE = re.compile(
     r"[\u4e00-\u9fa5]{1,8}(?:省|市|自治区|区|县)"
-    r"(?=[\s，,、。：:]|出台|发布|通报|调查|查处|整治|试点|商场|商圈|门店|辖区|本地)"
+    r"(?=[\s，,、。：:]|出台|发布|通报|调查|查处|整治|试点|商场|商圈|门店|辖区|本地|"
+    r"拿地|通车|开业|线路|站点|地铁|开工|挂牌|出让|处罚|罚款|打击|回应)"
+)
+# 地名/区域 + 区域基建与地方事件通用动作（如「上海徐汇再拿地」「北京地铁22号线通车」）
+_LOCAL_PROJECT_RE = re.compile(
+    r"[\u4e00-\u9fa5]{2,8}(?:拿地|通车|开业|线路|站点|地铁|开工|挂牌|出让|调查|查处|整治|商场|商圈|辖区|打击)"
 )
 
 
@@ -617,9 +630,10 @@ def _content_type(item: dict) -> str:
     """按内容类型返回 macro / local / weak / general，仅供 build_ai_prompt 触发通用写作规则。
 
     macro  = 全国政策、部委会议、宏观部署、行业监管、民营经济/金融/房地产等宏观信号
-    local  = 单一城市、区域、具体商场、地方调查、地方品牌事件
+    local  = 单一城市、区域、具体商场、地方调查、地方品牌事件、区域基建/交通
     weak   = 热榜议题与未验证来源（属弱信号/个案，只进异动/观察区或热议话题）
     general= 其余常规新闻
+    先判 macro 再判 local：全国性监管/政策不落入区域案例，不套区域迁移句。
     """
     if _editorial_kind(item) == "hot":
         return "weak"
@@ -628,7 +642,11 @@ def _content_type(item: dict) -> str:
     has_macro_action = any(w in title for w in _MACRO_ACTION_WORDS)
     if has_macro_body and (has_macro_action or item.get("source_type") == "official"):
         return "macro"
-    if _LOCAL_AREA_RE.search(title) or any(w in title for w in _LOCAL_SCENE_WORDS):
+    if any(w in title for w in ("全国统一", "全国性", "全行业")) and any(
+            w in title for w in ("监管", "政策", "标准", "办法", "许可")):
+        return "macro"
+    if (_LOCAL_AREA_RE.search(title) or _LOCAL_PROJECT_RE.search(title)
+            or any(w in title for w in _LOCAL_SCENE_WORDS)):
         return "local"
     return "general"
 
@@ -1328,6 +1346,8 @@ def enrich_briefs(data: dict, enable_fetch: bool = True) -> dict:
 
 _INSIGHT_TITLES = ("核心热点态势", "舆论风向争议", "异动与弱信号",
                    "研判策略建议", "独立源点速览")
+# 第一轮收尾最小确定性补丁：研判三要素局部重生仍不达标时的显式降级标注
+_INSIGHT_TRIAD_DEGRADE_NOTE = "三要素未达发布门槛，仅保留已核实事实与观察指标"
 
 # "在 A、B、C 三平台同步登顶 / 交叉发酵" 类平台归因。
 # 平台名锚定在"在"之后、紧邻"平台"之前的一次顿号列表，不含「」事件名与动词前缀。
@@ -1419,6 +1439,16 @@ def sanitize_insight_blocks(data: dict, blocks: list = None,
                 s = sent.strip()
                 if not s:
                     continue
+                # ⓪ 显式降级标注与三要素条件/证伪句属判断语句而非事实句，豁免正文支撑校验，
+                #    否则补丁重生成的达标正文会在渲染前被旧护栏误删
+                _is_triad_sentence = (
+                    "成立条件" in s or "成立的条件是" in s
+                    or (("判断不成立" in s or "需回退" in s)
+                        and ("若" in s or "如果" in s or "一旦" in s))
+                )
+                if _INSIGHT_TRIAD_DEGRADE_NOTE in s or _is_triad_sentence:
+                    out_sentences.append(s)
+                    continue
                 # ① 事件锚点零命中 → 该事实句正文无支撑，删
                 if not _sentence_supported(s, corpus):
                     stat["dropped_sentences"].append(s[:60])
@@ -1487,8 +1517,10 @@ def expand_short_insights(data: dict, ai: dict, api_key: str, model: str) -> dic
     stat = {"expanded": 0, "skipped": 0, "failed": 0}
 
     sys_prompt = (
-        "你是「老许聊实体」的主笔。任务：把给定的一段研判扩写成 180~220 字，"
-        "用换行符 \\n 分成三行：第1行事实、第2行影响谁、第3行接下来看什么信号，"
+        "你是「老许聊实体」的主笔。任务：把给定的一段研判扩写成 200~260 字，第2行留足 90~140 字写三要素，"
+        "用换行符 \\n 分成三行：第1行事实、第2行逐字套用骨架「老许判断：……；该判断成立的条件是……；"
+        "若……则判断不成立，需回退。」（三段缺一不可，末尾「证伪指标」标签不算交差，禁止只写「接下来看/后续观察」）、"
+        "第3行接下来看什么可核对信号，"
         "每行直接写内容，不要加'事实层面/影响层面/信号层面'标签前缀，开头要有信息量、别用固定套话。"
         "严格约束：① 只能使用下面新闻清单里真实存在的事件，用「」标注事件名；"
         "② 不得写清单外事件、不得编造数字；编号（字母+数字混合、长度≥6）必须能在清单正文里逐字找到——"
@@ -1508,8 +1540,9 @@ def expand_short_insights(data: dict, ai: dict, api_key: str, model: str) -> dic
         user = (f"【研判板块】{title}\n"
                 f"【现有内容（太短，需扩写）】{content}\n\n"
                 f"【今日新闻清单（唯一事实来源）】\n{news_corpus}\n\n"
-                f"请把上面内容扩写成 180~220 字，用换行符 \\n 分成三行"
-                f"（事实/影响谁/接下来看什么信号），开头要有信息量别用固定套话，只输出 JSON。")
+                f"请把上面内容扩写成 200~260 字（第2行留足 90~140 字写三要素），用换行符 \\n 分成三行"
+                f"（事实/第2行逐字套用骨架「老许判断：……；该判断成立的条件是……；若……则判断不成立，需回退。」/接下来看什么信号），"
+                f"开头要有信息量别用固定套话，只输出 JSON。")
         try:
             res = call_ai(api_key, model, user, max_tokens=1500,
                           system_prompt=sys_prompt, retries=1)
@@ -1523,6 +1556,67 @@ def expand_short_insights(data: dict, ai: dict, api_key: str, model: str) -> dic
         except Exception as e:
             stat["failed"] += 1
             print(f"[warn] 扩写失败({title}): {e}", file=sys.stderr)
+    return stat
+
+
+def _insight_triad_ok(text: str) -> bool:
+    """只看正文（不含 next_watch 末尾标签）：成立条件 + 若…则判断不成立/需回退。"""
+    t = str(text or "")
+    cond = ("成立条件" in t) or ("成立的条件是" in t)
+    falsify = ("判断不成立" in t or "需回退" in t) and ("若" in t or "如果" in t or "一旦" in t)
+    return cond and falsify
+
+
+def repair_insight_triad(data: dict, ai: dict, api_key: str, model: str) -> dict:
+    """第一轮收尾最小确定性补丁：仅对 insights 五块做正文三要素检查与缺块局部重生一次。
+
+    不接通用后置校验器、不改其他板块、不改 JSON Schema；重生仍不达标则保留已核实事实与
+    观察指标并显式标注降级，不硬编条件或证伪、不留空白破坏结构。
+    """
+    insights = ai.get("insights") or []
+    if not insights or not api_key:
+        return {"checked": 0, "repaired": 0, "degraded": 0}
+    news_lines = []
+    idx = 1
+    for g in data.get("groups", []):
+        for it in g.get("items", []):
+            news_lines.append(f"{idx}. [{g['name']}] {it['title']} —— {it.get('source', '')}")
+            idx += 1
+    news_corpus = "\n".join(news_lines)
+    sys_prompt = (
+        "你是「老许聊实体」的主笔。任务：只重写一个研判板块的正文，禁止改动其他板块。"
+        "必须输出 200~260 字，用换行符 \\n 分成三行：第1行事实、第2行逐字套用骨架"
+        "「老许判断：……；该判断成立的条件是……；若……则判断不成立，需回退。」"
+        "（三段缺一不可，末尾「证伪指标」标签不算交差）、第3行接下来看什么可核对信号。"
+        "严格约束：① 只能使用下面新闻清单里真实存在的事件，用「」标注事件名；"
+        "② 不得写清单外事件、不得编造数字；③ 不得输出乱码/替换字符；"
+        "④ 只输出 JSON：{\"content\": \"重写后的正文\"}，不要 markdown 代码块。"
+    )
+    stat = {"checked": len(insights), "repaired": 0, "degraded": 0}
+    for b in insights:
+        content = str(b.get("content") or "").strip()
+        if _insight_triad_ok(content):
+            continue
+        title = b.get("title", "")
+        user = (f"【研判板块】{title}\n【现有正文（缺成立条件或证伪句，需重写）】{content}\n\n"
+                f"【今日新闻清单（唯一事实来源）】\n{news_corpus}\n\n"
+                f"请只重写这一块正文，第2行必须逐字含「老许判断：」「该判断成立的条件是」"
+                f"「若……则判断不成立，需回退」，只输出 JSON。")
+        try:
+            res = call_ai(api_key, model, user, max_tokens=1500,
+                          system_prompt=sys_prompt, retries=1)
+            new = (res.get("content") or "").strip() if isinstance(res, dict) else ""
+        except Exception:
+            new = ""
+        if new and _insight_triad_ok(new):
+            b["content"] = new
+            stat["repaired"] += 1
+            print(f"[triad] 局部重生达标: {title}", file=sys.stderr)
+        else:
+            b["content"] = ((content + "\n" + _INSIGHT_TRIAD_DEGRADE_NOTE) if content
+                            else _INSIGHT_TRIAD_DEGRADE_NOTE)
+            stat["degraded"] += 1
+            print(f"[triad] 局部重生未达标，显式降级: {title}", file=sys.stderr)
     return stat
 
 
@@ -1710,6 +1804,9 @@ def build_ai_prompt(data: dict) -> str:
     lines.append("insights 的 5 个板块只写本清单里真实存在的事件（用「」标注），"
                  "不得写清单外的跨平台登顶/发酵归因，口径须与 stories 一致；"
                  "文中编号必须逐字取自本清单，清单里没有的编号一律不写。")
+    lines.append("【最后一遍自检】insights 五块正文只用两个 \\n 分成恰好 3 行、第 2 行内部不换行，"
+                 "第 2 行必须逐字含「老许判断：」「该判断成立的条件是」「若……则判断不成立，需回退」三段，"
+                 "末尾「证伪指标」标签不算交差；全国性政策/行业监管不套区域迁移句，区域基建/交通必须带迁移句。")
     lines.append("【通用结构规则·跨期生效】上面每条的「写作类型」按内容自动判定，"
                  "宏观政策类/区域案例类/弱信号个案分别触发 system 对应条款；"
                  "stories[0].act 写本期今日最该先做的那一件事；"
@@ -4277,6 +4374,10 @@ def main() -> int:
             if not args.no_expand and ai.get("insights"):
                 es = expand_short_insights(data, ai, args.ai_key, args.ai_model)
                 print(f"[ok] 研判扩写: 扩写{es['expanded']}块 / 跳过{es['skipped']}块 / 失败{es['failed']}块")
+            # 第一轮收尾最小确定性补丁：仅对 insights 五块做正文三要素检查与缺块局部重生一次
+            if ai.get("insights"):
+                ts = repair_insight_triad(data, ai, args.ai_key, args.ai_model)
+                print(f"[ok] 研判三要素: 检查{ts['checked']}块 / 局部重生达标{ts['repaired']}块 / 显式降级{ts['degraded']}块")
         else:
             # 降级必须显式标记：页面横幅 + 机器可读标记文件，避免半成品当成品发出去
             data["degraded"] = True
