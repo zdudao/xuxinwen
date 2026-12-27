@@ -1,0 +1,944 @@
+{
+  "date": "2026-12-27",
+  "hh_mm": "16-01",
+  "period": 187,
+  "items": [
+    {
+      "item_id": "it-8cdff735483c",
+      "event_id": "ev-a45130c1ea16",
+      "group_id": "g-7348a69b",
+      "final_html_anchor": "#s01",
+      "title": "全球房地产都在崩盘",
+      "source_type": "media",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "华尔街见闻",
+          "source_type": "media",
+          "url": "https://wallstreetcn.com/articles/3788987",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:01",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:01",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-01"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：全球房地产都在崩盘｜来源：华尔街见闻（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-a6e28c4c6568",
+      "event_id": "ev-4d9e1df55943",
+      "group_id": "g-de864caf",
+      "final_html_anchor": "#h01",
+      "title": "一人公司与传统个体户有何不同",
+      "source_type": "unverified",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "bilibili 热搜",
+          "source_type": "unverified",
+          "url": "https://search.bilibili.com/all?keyword=%E4%B8%80%E4%BA%BA%E5%85%AC%E5%8F%B8%E4%B8%8E%E4%BC%A0%E7%BB%9F%E4%B8%AA%E4%BD%93%E6%88%B7%E6%9C%89%E4%BD%95%E4%B8%8D%E5%90%8C",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:01",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:01",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-01"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：一人公司与传统个体户有何不同｜来源：bilibili 热搜（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-3666065172d3",
+      "event_id": "ev-03c2e46fd84b",
+      "group_id": "g-6becfdb0",
+      "final_html_anchor": "#h02",
+      "title": "进价381元的羽绒服胖东来仅售399元",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "百度热搜",
+          "source_type": "topic",
+          "url": "https://www.baidu.com/s?wd=%E8%BF%9B%E4%BB%B7381%E5%85%83%E7%9A%84%E7%BE%BD%E7%BB%92%E6%9C%8D%E8%83%96%E4%B8%9C%E6%9D%A5%E4%BB%85%E5%94%AE399%E5%85%83",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "胖东来羽绒服“3毛利润”引争议！每件都标进价，这才是客户体验",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=b8422c585468bcebf29e8fd72d0e5481dd1d06ab8628312927644cf8d77c0eb3JmltdHM9MTc5ODMyOTYwMA&ptn=3&ver=2&hsh=4&fclid=3836421b-8cc8-6bc1-1954-5a278da06a4d&u=a1aHR0cHM6Ly9iYWlqaWFoYW8uYmFpZHUuY29tL3M_aWQ9MTgxNzI5Nzk3OTQzODM2MDM1NA&ntb=1",
+          "published_at": {
+            "value": "2024年12月8日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "顾客称胖东来羽绒服已卖断货，每件都标有进货价，有的让利只赚3毛钱",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=03f99cb503b6b8ef9d569b804cf6a088c8ce344bfa34550dee7952e9fb5762a5JmltdHM9MTc5ODMyOTYwMA&ptn=3&ver=2&hsh=4&fclid=3836421b-8cc8-6bc1-1954-5a278da06a4d&u=a1aHR0cHM6Ly9iYWlqaWFoYW8uYmFpZHUuY29tL3M_aWQ9MTgxNzA0MzMwODA5OTQ2NDQ3OQ&ntb=1",
+          "published_at": {
+            "value": "2024年11月29日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "胖东来一件羽绒服仅赚3分钱？回应：属实，让利促销",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=3ca6a8e0e51d690d84ff768adb1ae33e2404327db2a3fa46a365ca4c9bbd7f87JmltdHM9MTc5ODMyOTYwMA&ptn=3&ver=2&hsh=4&fclid=3836421b-8cc8-6bc1-1954-5a278da06a4d&u=a1aHR0cHM6Ly9iYWlqaWFoYW8uYmFpZHUuY29tL3M_aWQ9MTc5MDExODE1MjQxMjA3NDg1NA&ntb=1",
+          "published_at": {
+            "value": "2024年2月6日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "“胖东来”一件羽绒服仅能赚3毛钱？胖东来回应：属实，让利促销",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=93d80d67ff49cc4f6b2b7009b0b32a81033052e971301c0202f1c293618e7d69JmltdHM9MTc5ODMyOTYwMA&ptn=3&ver=2&hsh=4&fclid=3836421b-8cc8-6bc1-1954-5a278da06a4d&u=a1aHR0cHM6Ly9iYWlqaWFoYW8uYmFpZHUuY29tL3M_aWQ9MTc4OTc1NjI2MzY0NDM2ODg2Mg&ntb=1",
+          "published_at": {
+            "value": "2024年2月2日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "胖东来回应一件羽绒服仅赚3毛；lululemon中国大陆或将整体涨价……",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=98d8c45624e97eddc64a27244127aa88adc3cd03af83b90c25e53451f51d422fJmltdHM9MTc5ODMyOTYwMA&ptn=3&ver=2&hsh=4&fclid=3836421b-8cc8-6bc1-1954-5a278da06a4d&u=a1aHR0cHM6Ly9iYWlqaWFoYW8uYmFpZHUuY29tL3M_aWQ9MTc5MTMwNzYwMjQyNzYzODA5NQ&ntb=1",
+          "published_at": {
+            "value": "2024年2月19日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "胖东来1件针织衫只赚1块1！进价147.9元，售价149元，产地、面料等明码标价！顾客：衣服质量好售后好，之前买的羽绒服 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=3dafdafc951c6ae234372009fcacf6e8810a97e9f426092dd02cd7699e783ce1JmltdHM9MTc5ODMyOTYwMA&ptn=3&ver=2&hsh=4&fclid=3836421b-8cc8-6bc1-1954-5a278da06a4d&u=a1aHR0cHM6Ly9iYWlqaWFoYW8uYmFpZHUuY29tL3M_aWQ9MTg1ODE2NDIzNTg5MTM3NzA5Nw&ntb=1",
+          "published_at": {
+            "value": "2026年2月26日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:01",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:01",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-01"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：进价381元的羽绒服胖东来仅售399元｜来源：百度热搜（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-3230a7fa1b86",
+      "event_id": "ev-e6d47474c3dd",
+      "group_id": "g-4e34c2b5",
+      "final_html_anchor": "#h03",
+      "title": "胖东来足金小羊吊坠卖爆了",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "今日头条",
+          "source_type": "topic",
+          "url": "https://www.toutiao.com/trending/7723797032611922470/",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "169元“小方糖”返场，胖东来限量开抢 - 百家号",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=64a9debe204a26e5c2bd4555f4e60e1728a6e85fcce40f205c4f9ba7317a46b1JmltdHM9MTc5ODMyOTYwMA&ptn=3&ver=2&hsh=4&fclid=1a516dad-b1e5-687b-3d22-7591b08d692d&u=a1aHR0cHM6Ly9iYWlqaWFoYW8uYmFpZHUuY29tL3M_aWQ9MTg2MDMxMTg1MjkzMTAxNzQ1Ng&ntb=1",
+          "published_at": {
+            "value": "2026年3月17日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "胖东来取消黄金购买预约，工作人员称到柜台排队即可，排队时长1-2 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=4e8e576d69d18e0ded9ef42901d6998826496da678e41f1e6f8dc4e95cece57fJmltdHM9MTc5ODMyOTYwMA&ptn=3&ver=2&hsh=4&fclid=1a516dad-b1e5-687b-3d22-7591b08d692d&u=a1aHR0cHM6Ly9iYWlqaWFoYW8uYmFpZHUuY29tL3M_aWQ9MTg2MDE3MDM3MzQ5MzU5NjkyNQ&ntb=1",
+          "published_at": {
+            "value": "2026年3月20日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "恢复销售两天半，胖东来“小方糖”戒指再次断货",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=4f07fdc931633480db92b2d7699d70dd5de616ddeefabf4ff1bfac6e8f34ab21JmltdHM9MTc5ODMyOTYwMA&ptn=3&ver=2&hsh=4&fclid=1a516dad-b1e5-687b-3d22-7591b08d692d&u=a1aHR0cHM6Ly9iYWlqaWFoYW8uYmFpZHUuY29tL3M_aWQ9MTg1OTk3MjUzNTM4MTYwNzY2Ng&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "解码胖东来：何以“出圈”又“出彩”",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=bb92bd6756e77172cde662a00d27466ed0ace8acb14a845c7b2f6f294253892eJmltdHM9MTc5ODMyOTYwMA&ptn=3&ver=2&hsh=4&fclid=1a516dad-b1e5-687b-3d22-7591b08d692d&u=a1aHR0cHM6Ly9iYWlqaWFoYW8uYmFpZHUuY29tL3M_aWQ9MTc5MzkxMjc1MTUzODc2NzI2NA&ntb=1",
+          "published_at": {
+            "value": "2024年3月19日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "胖东来“爆改”永辉与步步高，实效如何？",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=6923dbb282027f21d89af5605ee4c38e453c852cc432088a6360c4aa4663189fJmltdHM9MTc5ODMyOTYwMA&ptn=3&ver=2&hsh=4&fclid=1a516dad-b1e5-687b-3d22-7591b08d692d&u=a1aHR0cHM6Ly9iYWlqaWFoYW8uYmFpZHUuY29tL3M_aWQ9MTgwMjA5OTU0NzkwMTk2MTM4Nw&ntb=1",
+          "published_at": {
+            "value": "2024年6月17日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "荒诞又好哭！今年315彻底反转：胖东来被点名，全网却拼命护着",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=a398f928c10f64fb5577bf1e9361395746089fadbb78f1ed65bbc10f91c50d50JmltdHM9MTc5ODMyOTYwMA&ptn=3&ver=2&hsh=4&fclid=1a516dad-b1e5-687b-3d22-7591b08d692d&u=a1aHR0cHM6Ly9iYWlqaWFoYW8uYmFpZHUuY29tL3M_aWQ9MTg1OTk2MTA4NjQzNDY4MjAyNA&ntb=1",
+          "published_at": {
+            "value": "2026年3月18日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:01",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:01",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-01"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：胖东来足金小羊吊坠卖爆了｜来源：今日头条（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-364b088b0676",
+      "event_id": "ev-e89c1ac310aa",
+      "group_id": "g-4e34c2b5",
+      "final_html_anchor": "#h04",
+      "title": "“我不敢花1000却敢花100个9块9”",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "百度热搜",
+          "source_type": "topic",
+          "url": "https://www.baidu.com/s?wd=%E2%80%9C%E6%88%91%E4%B8%8D%E6%95%A2%E8%8A%B11000%E5%8D%B4%E6%95%A2%E8%8A%B1100%E4%B8%AA9%E5%9D%979%E2%80%9D",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "我不敢花1000却敢花100个9块9：穷鬼式挥霍背后的真相",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=458e45370364fa65d6e9dcebff943efceb6c0f4cd72c0b0136c2312527f21138JmltdHM9MTc5ODMyOTYwMA&ptn=3&ver=2&hsh=4&fclid=1fd47cc8-ab4d-62f5-2b8c-64f4aa256325&u=a1aHR0cHM6Ly9uZXdzLmNoaW5hLmNvbS9zb2NpYWxnZC8xMDAwMDE2OS8yMDI2MTIyNy81MDA5MDcwOS5odG1s&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "不敢花1000，却敢花100个9块9：不是你不心疼钱，是9块9让你“来不 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=6ce3563e29e2c03bb299f937f79855e447354a27ef794361f67913cb883024d1JmltdHM9MTc5ODMyOTYwMA&ptn=3&ver=2&hsh=4&fclid=1fd47cc8-ab4d-62f5-2b8c-64f4aa256325&u=a1aHR0cHM6Ly93d3cuc29odS5jb20vYS8xMTIwNDg5MzY1XzQ0MDI3Mg&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "“我不敢花1000，却敢花100个9块9”，女子分享花钱经历，网友：仿佛 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=ce08bfc9a7d6257dfba0bf0602a951163e7de0983f6f1c93ff5f3d0449d161fcJmltdHM9MTc5ODMyOTYwMA&ptn=3&ver=2&hsh=4&fclid=1fd47cc8-ab4d-62f5-2b8c-64f4aa256325&u=a1aHR0cHM6Ly9uZXdzLnFxLmNvbS9yYWluL2EvMjAyNjEyMjdWMDhXMFUwMA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "“我不敢花1000却敢花100个9块9”，网友：5年前花500眼睛不眨，现在花100 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=42957959753bb254a1836015d254392b2d63eed7262fb2f2ac82518c7ccf2d8dJmltdHM9MTc5ODMyOTYwMA&ptn=3&ver=2&hsh=4&fclid=1fd47cc8-ab4d-62f5-2b8c-64f4aa256325&u=a1aHR0cHM6Ly93d3cuMTYzLmNvbS9keS9hcnRpY2xlL0xGNU1MN1U3MDUxNVRETzEuaHRtbA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "\"我不敢花1000却敢花100个9块9\"!当代网友消费观引共鸣",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=ef8fddf1f9ac8a179a7d168d773707a03e151e104b74608c91fd804842a3abb4JmltdHM9MTc5ODMyOTYwMA&ptn=3&ver=2&hsh=4&fclid=1fd47cc8-ab4d-62f5-2b8c-64f4aa256325&u=a1aHR0cHM6Ly93d3cuYWxpMjEzLm5ldC9uZXdzL2h0bWwvMjAyNi0xMi8xMDY0ODU3Lmh0bWw&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "“不敢花1000 敢花100个9.9”女子：抠抠搜搜花了很多钱，“太真实了！ …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=cafb096c9f2f2155c3e6954d3d4cb059a787cc28343b3cfc3a1e82fa59852723JmltdHM9MTc5ODMyOTYwMA&ptn=3&ver=2&hsh=4&fclid=1fd47cc8-ab4d-62f5-2b8c-64f4aa256325&u=a1aHR0cHM6Ly93d3cuYmlsaWJpbGkuY29tL3ZpZGVvL0JWMWhOU2d6V0VLYi8&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:01",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:01",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-01"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：“我不敢花1000却敢花100个9块9”｜来源：百度热搜（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-c6479bbd3f87",
+      "event_id": "ev-f7461d9d65a4",
+      "group_id": "g-4e34c2b5",
+      "final_html_anchor": "#s02",
+      "title": "金饰价格跌了约35% 水贝市场岁末迎“添金热”",
+      "source_type": "media",
+      "evidence_status": "verified",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "金十数据",
+          "source_type": "media",
+          "url": "https://flash.jin10.com/detail/20261227153942566800",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only",
+          "selected": true
+        },
+        {
+          "role": "evidence",
+          "source_name": "金十数据",
+          "source_type": "media",
+          "url": "https://flash.jin10.com/detail/20261227153942566800",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "media_domain",
+          "body_fetched": true,
+          "source_verified": true,
+          "selected": true
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "12月27日",
+          "source": "full_text",
+          "verification_status": "auto_extracted"
+        },
+        "published_at": {
+          "value": "12月27日",
+          "source": "full_text",
+          "verification_status": "auto_extracted"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:01",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:01",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-01"
+      },
+      "key_facts": {
+        "cause": null,
+        "finding": null,
+        "penalty": null,
+        "rectification": null,
+        "result": null,
+        "impact": null,
+        "dates": [
+          {
+            "text": "12月27日",
+            "source_span": "12月27日",
+            "span_verified": true
+          }
+        ]
+      },
+      "brief": "【金饰价格跌了约35% 水贝市场岁末迎“添金热”】金十数据12月27日讯，据央视财经，广东深圳水贝市场是我国最大的黄金珠宝集散地。元旦、春节双节临近，婚庆、礼赠等需求集中释放，叠加金价从高位回落，这里的金饰柜台前人气旺盛。有商户表示，忙起来时早餐和午餐都没时间吃。数据统计，12月中旬，国内品牌足金饰品价格较年内高点降幅已达约35%。此外，临近春节，返乡送礼、婚庆置办等需求，也激发了购金热潮。其中，部分商户的羊年生肖挂件销量，相比上个月就上涨了两到三成。",
+      "full_text_len": 228
+    },
+    {
+      "item_id": "it-c1303b225dee",
+      "event_id": "ev-b5902c98e9fc",
+      "group_id": "g-4e34c2b5",
+      "final_html_anchor": "#h05",
+      "title": "金价几乎拦腰一砍",
+      "source_type": "topic",
+      "evidence_status": "no_candidate",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "微博",
+          "source_type": "topic",
+          "url": "https://s.weibo.com/weibo?q=%23%E9%87%91%E4%BB%B7%E5%87%A0%E4%B9%8E%E6%8B%A6%E8%85%B0%E4%B8%80%E7%A0%8D%23",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:01",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:01",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-01"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：金价几乎拦腰一砍｜来源：微博（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-ad73e6e9f41b",
+      "event_id": "ev-ecedf416b046",
+      "group_id": "g-478ac4e1",
+      "final_html_anchor": "#s03",
+      "title": "高盛：今年存储芯片价格暴涨300%，明年电脑价格再涨10%",
+      "source_type": "media",
+      "evidence_status": "verified",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "澎湃新闻",
+          "source_type": "media",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34795608",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only",
+          "selected": true
+        },
+        {
+          "role": "evidence",
+          "source_name": "澎湃新闻",
+          "source_type": "media",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34795608",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "media_domain",
+          "body_fetched": true,
+          "source_verified": true,
+          "selected": true
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:01",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:01",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-01"
+      },
+      "key_facts": {
+        "cause": null,
+        "finding": null,
+        "penalty": null,
+        "rectification": null,
+        "result": null,
+        "impact": {
+          "text": "美国知名投行高盛最新发布报告说，今年强劲的市场需求推动全球存储芯片价格上涨约300%，到2028年，芯片价格将迎来周期性下跌，对通胀的影响也将减弱。",
+          "source_span": "美国知名投行高盛最新发布报告说，今年强劲的市场需求推动全球存储芯片价格上涨约300%，到2028年，芯片价格将迎来周期性下跌，对通胀的影响也将减弱。",
+          "span_verified": true
+        },
+        "dates": []
+      },
+      "brief": "梅里克团队指出，受人工智能数据中心的爆发式需求推动，今年全球存储芯片价格涨幅达到约300%。涨价潮还持续向消费电子终端传导，受存储成本飙升推动，预计到2027年底，电脑和智能手机价格仍将分别上涨10%和5%。电脑价格则有望自2027年高点回落约3%。梅里克团队指出，当前人工智能扩张带来的价格压力、对美国核心个人消费支出（PCE价格指数）的拉动约为0.5个百分点，到2027年底，这一贡献将降至0.15个百分点，并在2028年转负，降至-0.05个百分点。",
+      "full_text_len": 548
+    },
+    {
+      "item_id": "it-47f94cfcdf5d",
+      "event_id": "ev-8f93709b0bad",
+      "group_id": "g-478ac4e1",
+      "final_html_anchor": "#h06",
+      "title": "高端食材普及背后的农业逻辑",
+      "source_type": "unverified",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "bilibili 热搜",
+          "source_type": "unverified",
+          "url": "https://search.bilibili.com/all?keyword=%E9%AB%98%E7%AB%AF%E9%A3%9F%E6%9D%90%E6%99%AE%E5%8F%8A%E8%83%8C%E5%90%8E%E7%9A%84%E5%86%9C%E4%B8%9A%E9%80%BB%E8%BE%91",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:01",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:01",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-01"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：高端食材普及背后的农业逻辑｜来源：bilibili 热搜（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-dba0daed2011",
+      "event_id": "ev-936094498c90",
+      "group_id": "g-98026af7",
+      "final_html_anchor": "#h07",
+      "title": "麦当劳粉丝大会",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "微博",
+          "source_type": "topic",
+          "url": "https://s.weibo.com/weibo?q=%23%E9%BA%A6%E5%BD%93%E5%8A%B3%E7%B2%89%E4%B8%9D%E5%A4%A7%E4%BC%9A%23",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "麦当劳官网",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=730564543fc2beb03177cfbb911db7cc6d86d326457086a5c7138c7a4c61b680JmltdHM9MTc5ODMyOTYwMA&ptn=3&ver=2&hsh=4&fclid=0cc3ac03-8fbd-648f-1782-b43f8ead65f0&u=a1aHR0cHM6Ly93d3cubWNkb25hbGRzLmNvbS5jbi8&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "麦当劳（上市连锁快餐企业）_百度百科",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=18d2e4912c095792b19b514db09ae00718f4154e1561930903130703440ed004JmltdHM9MTc5ODMyOTYwMA&ptn=3&ver=2&hsh=4&fclid=0cc3ac03-8fbd-648f-1782-b43f8ead65f0&u=a1aHR0cHM6Ly9iYWlrZS5iYWlkdS5jb20vaXRlbS8lRTklQkElQTYlRTUlQkQlOTMlRTUlOEElQjMvMTYzMDMz&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "麦当劳 - 维基百科，自由的百科全书",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=207b3fe5763265f452afc5add1be6f43dc2006c7303363ba78f64a081d6e9e57JmltdHM9MTc5ODMyOTYwMA&ptn=3&ver=2&hsh=4&fclid=0cc3ac03-8fbd-648f-1782-b43f8ead65f0&u=a1aHR0cHM6Ly96aC53aWtpcGVkaWEub3JnL3dpa2kvJUU5JUJBJUE2JUU1JUJEJTkzJUU1JThBJUIz&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "官方渠道 - 麦当劳官网",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=6727c09013f8fa4258b0906aa49f1dd1342a26e4553318e4a1a9a3d50d999720JmltdHM9MTc5ODMyOTYwMA&ptn=3&ver=2&hsh=4&fclid=0cc3ac03-8fbd-648f-1782-b43f8ead65f0&u=a1aHR0cHM6Ly93d3cubWNkb25hbGRzLmNvbS5jbi9wYWdlL29mZmljYWwtY2hhbm5lbHMv&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "McD - 首页-麦当劳网上订餐",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=c25f24085527ae1db26f5bd4a1f2b9d14a2c605530123c50424b897fe5c793d0JmltdHM9MTc5ODMyOTYwMA&ptn=3&ver=2&hsh=4&fclid=0cc3ac03-8fbd-648f-1782-b43f8ead65f0&u=a1aHR0cHM6Ly9tY2QuY24v&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "麦当劳 - 维基百科，自由的百科全书",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=2fec09349c4b11f98a9e55b6f71cecf2f018beb19087c6e2cd4ca72803920da3JmltdHM9MTc5ODMyOTYwMA&ptn=3&ver=2&hsh=4&fclid=0cc3ac03-8fbd-648f-1782-b43f8ead65f0&u=a1aHR0cHM6Ly96aC53aWtpcGVkaWEub3JnL3poLWNuLyVFOSVCQSVBNiVFNSVCRCU5MyVFNSU4QSVCMw&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:01",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:01",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-01"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：麦当劳粉丝大会｜来源：微博（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    }
+  ],
+  "qa": {
+    "passed": false,
+    "summary": "待人工确认",
+    "evidence": {
+      "high_risk_total": 0,
+      "high_risk_unverified": [],
+      "high_risk_candidate": [],
+      "fields": {
+        "total": 10,
+        "verified": 2,
+        "candidate_only": 0,
+        "no_candidate": 1,
+        "fetch_failed": 7,
+        "body_empty": 0,
+        "title_only": 0,
+        "with_full_text": 2,
+        "time_complete": 0,
+        "source_types": {
+          "media": 3,
+          "unverified": 2,
+          "topic": 5
+        },
+        "key_facts_total": 1,
+        "key_facts_verified": 1,
+        "event_id_coverage": 10,
+        "with_evidence_sources": 10,
+        "with_candidates": 4,
+        "with_selected": 2,
+        "source_roles": {
+          "discovery": 10,
+          "evidence": 26
+        },
+        "time_auto_extracted": 2,
+        "time_verified": 20,
+        "time_unknown": 28
+      },
+      "fact_repeat": [],
+      "act_blacklist_hits": []
+    }
+  },
+  "insight_placeholder_titles": []
+}
