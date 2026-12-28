@@ -1,0 +1,1294 @@
+{
+  "date": "2026-12-28",
+  "hh_mm": "17-06",
+  "period": 188,
+  "items": [
+    {
+      "item_id": "it-9f18f5750c2d",
+      "event_id": "ev-054ff6876c3a",
+      "group_id": "g-cdc0bde1",
+      "final_html_anchor": "#h01",
+      "title": "官方通报企业1.8亿盘活烂尾楼被卡",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "今日头条",
+          "source_type": "topic",
+          "url": "https://www.toutiao.com/trending/7724190532520362547/",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "新黄河报道“宁夏一烂尾楼盘活项目‘审批迷局’”有回应 当地已成立联合 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=e8b220e79ff827fab530d40883613da3fc81a435440ca340ab19fd13959676d4JmltdHM9MTc5ODQxNjAwMA&ptn=3&ver=2&hsh=4&fclid=04dd2c3c-4f3a-6535-2f06-34014e1c64da&u=a1aHR0cHM6Ly9uZXdzLnFxLmNvbS9yYWluL2EvMjAyNjEyMDFBMEREVUQwMA&ntb=1",
+          "published_at": {
+            "value": "2026年12月1日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "开发商投1.8亿元盘活烂尾楼，收尾阶段因手续审批被叫停！负责人称 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=2692cf7469ae900cfcf66c05ccfb37084f45dc5a69aff2221fde017005b5ab2bJmltdHM9MTc5ODQxNjAwMA&ptn=3&ver=2&hsh=4&fclid=04dd2c3c-4f3a-6535-2f06-34014e1c64da&u=a1aHR0cHM6Ly93d3cuc29odS5jb20vYS8xMTA4OTM1ODMyXzEyMTk5NzY2OA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "1.8亿救活烂尾楼，却被审批卡死？举报局长后，调查组来了_企业_部 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=54fc13b82e184b3a3507bef4a49e2336f1a19e126bd6c10bf90da7171158f4c6JmltdHM9MTc5ODQxNjAwMA&ptn=3&ver=2&hsh=4&fclid=04dd2c3c-4f3a-6535-2f06-34014e1c64da&u=a1aHR0cHM6Ly93d3cuc29odS5jb20vYS8xMTEwNjM1Mzc1XzEyMjQwNjY0Mg&ntb=1",
+          "published_at": {
+            "value": "2026年12月5日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "12月2日 企业投入1.8亿盘活38幢烂尾楼，项目收官之际，跑了数月的消防手续却“卡”在最后一关，企业负责人认为是被 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=cc9c343602ed1915cb4af0c7ce67b05ca4610137fe78c8c788fda97950ae5dedJmltdHM9MTc5ODQxNjAwMA&ptn=3&ver=2&hsh=4&fclid=04dd2c3c-4f3a-6535-2f06-34014e1c64da&u=a1aHR0cHM6Ly9uZXdzLnFxLmNvbS9yYWluL2EvMjAyNjEyMDJWMERGM1UwMA&ntb=1",
+          "published_at": {
+            "value": "2026年12月2日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "官方通报“企业盘活烂尾楼后手续被卡”_新浪财经_新浪网",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=fd754e9b25f59f5ff1719f30870e164a9273f3829d46df4ef3402043420de2c5JmltdHM9MTc5ODQxNjAwMA&ptn=3&ver=2&hsh=4&fclid=04dd2c3c-4f3a-6535-2f06-34014e1c64da&u=a1aHR0cHM6Ly9maW5hbmNlLnNpbmEuY29tLmNuL3dtLzIwMjYtMTItMDEvZG9jLWlua2Fyc3djMjkzMjM3NC5zaHRtbA&ntb=1",
+          "published_at": {
+            "value": "2026年12月1日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "拿地1.8亿盘活烂尾楼，收官却被“卡”住：宁夏一企业举报住建局长低价 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=beccf3d642eab5be978c6a1df5598529f4ebd90b8ecf91c3a268eb887fa69006JmltdHM9MTc5ODQxNjAwMA&ptn=3&ver=2&hsh=4&fclid=04dd2c3c-4f3a-6535-2f06-34014e1c64da&u=a1aHR0cHM6Ly93d3cudG91dGlhby5jb20vYXJ0aWNsZS83NzE0MjU1ODQxMzMwNzQxODAzLw&ntb=1",
+          "published_at": {
+            "value": "2026年12月1日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "17:05",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "17:05",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "17-06"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：官方通报企业1.8亿盘活烂尾楼被卡｜来源：今日头条（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-6273d9b1980c",
+      "event_id": "ev-ac35095374a4",
+      "group_id": "g-de864caf",
+      "final_html_anchor": "#h02",
+      "title": "儿子瞒父母攒五年买45平二手房",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "微博",
+          "source_type": "topic",
+          "url": "https://s.weibo.com/weibo?q=%E5%84%BF%E5%AD%90%E7%9E%92%E7%88%B6%E6%AF%8D%E6%94%92%E4%BA%94%E5%B9%B4%E4%B9%B045%E5%B9%B3%E4%BA%8C%E6%89%8B%E6%88%BF",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "儿子瞒父母攒五年买45平二手房 追求独立生活_新闻频道_中华网",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=c3ec593b16d5bf94bc95b8bd5d9d28d0a1e05723f6626410843be3dc3df196c9JmltdHM9MTc5ODQxNjAwMA&ptn=3&ver=2&hsh=4&fclid=1babe9e1-fdcb-604b-1636-f1dcfcfd6171&u=a1aHR0cHM6Ly9uZXdzLmNoaW5hLmNvbS9zb2NpYWxnZC8xMDAwMDE2OS8yMDI2MTIyOC81MDA5NTExNi5odG1s&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "儿子背着我们攒了五年钱，买了个45平二手小房！他爸气得摔茶杯，我却心疼得说不出话_翅膀_亲戚_父母",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=a5cd36db4542881aeaf4d419134f16193f65e81469c148797f73ad7cebc2301dJmltdHM9MTc5ODQxNjAwMA&ptn=3&ver=2&hsh=4&fclid=1babe9e1-fdcb-604b-1636-f1dcfcfd6171&u=a1aHR0cHM6Ly93d3cuc29odS5jb20vYS8xMTIwODcyNDQwXzEyMTI0NDY3Mg&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "我儿子闷声干了件大事，全家都震惊了。他背着我们攒了五年钱，买",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=5dac8ab9144a822ac798471a5378fe54bcfa58f457bee92968ee60296fb11935JmltdHM9MTc5ODQxNjAwMA&ptn=3&ver=2&hsh=4&fclid=1babe9e1-fdcb-604b-1636-f1dcfcfd6171&u=a1aHR0cHM6Ly93d3cuZG91eWluLmNvbS9ub3RlLzc3MjQyMjY5NTk1MzAxMDY3NTI&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "儿子瞒着我们买了楼上楼下两套房，兴高采烈去看房发现是自作多情",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=d65989de3a070321e247852a213042a3f4b73b3f25737a7c4338eea7f030e4cfJmltdHM9MTc5ODQxNjAwMA&ptn=3&ver=2&hsh=4&fclid=1babe9e1-fdcb-604b-1636-f1dcfcfd6171&u=a1aHR0cHM6Ly93d3cudG91dGlhby5jb20vYXJ0aWNsZS83Mjk4MzIzNDE3MTQxNzU4NTkwLw&ntb=1",
+          "published_at": {
+            "value": "2024年1月2日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "儿子瞒着我们买了楼上楼下两套房，兴高采烈去看房发现是自作多情",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=ee565c71566360722acbc27b5c9a6d04a1b512884044150b4f0538c3793aa55aJmltdHM9MTc5ODQxNjAwMA&ptn=3&ver=2&hsh=4&fclid=1babe9e1-fdcb-604b-1636-f1dcfcfd6171&u=a1aHR0cHM6Ly93d3cudG91dGlhby5jb20vYXJ0aWNsZS83NTgyMDczMjg3NTY5MzkyMTM0Lw&ntb=1",
+          "published_at": {
+            "value": "2025年12月10日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "儿子瞒着我们买了楼上楼下两套房，兴高采烈去看房发现是自作多情|丽姐|结婚|父母…",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=15d1d42d61466a99545c36ed32ae0639a8602e5fe509458668d9569715b2fa31JmltdHM9MTc5ODQxNjAwMA&ptn=3&ver=2&hsh=4&fclid=1babe9e1-fdcb-604b-1636-f1dcfcfd6171&u=a1aHR0cHM6Ly93d3cuMTYzLmNvbS9keS9hcnRpY2xlL0kySFRBOU5UMDU0NkJCME4uaHRtbA&ntb=1",
+          "published_at": {
+            "value": "2023年4月18日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "17:05",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "17:05",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "17-06"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：儿子瞒父母攒五年买45平二手房｜来源：微博（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-db59fb1a0f0a",
+      "event_id": "ev-e7c18788bcc7",
+      "group_id": "g-bd81d422",
+      "final_html_anchor": "#h03",
+      "title": "399元1个的苹果是“皇帝的新衣”吗",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "今日头条",
+          "source_type": "topic",
+          "url": "https://www.toutiao.com/trending/7724160133484151306/",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "399元1个的苹果是“皇帝的新衣”吗 高价背后的秘密",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=5db65259c75cf50123f4475fd30daa942a006ecd3f7e0e2ea86d6da8517355fbJmltdHM9MTc5ODQxNjAwMA&ptn=3&ver=2&hsh=4&fclid=3ecc0815-f121-6564-1608-1028f037643f&u=a1aHR0cHM6Ly9uZXdzLmNoaW5hLmNvbS9zb2NpYWxnZC8xMDAwMDE2OS8yMDI2MTIyOC81MDA5NTI1NS5odG1s&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "399元1个的苹果是“皇帝的新衣”还是透支的信任？丨新闻两点论",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=24556085542b7783b98046d830969470188ce913c5be7c063f003356f7df4d1eJmltdHM9MTc5ODQxNjAwMA&ptn=3&ver=2&hsh=4&fclid=3ecc0815-f121-6564-1608-1028f037643f&u=a1aHR0cHM6Ly9maW5hbmNlLnNpbmEuY29tLmNuL2pqeHcvMjAyNi0xMi0yOC9kb2MtaW5rZnNucWM0NTU5MTM5LnNodG1s&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "399元1个的苹果是“皇帝的新衣”还是透支的信任？丨新闻两点论|四川日 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=ca828e1d21af5258f290f0ef22582e2029bcc33c8912240b181e920165a3ae30JmltdHM9MTc5ODQxNjAwMA&ptn=3&ver=2&hsh=4&fclid=3ecc0815-f121-6564-1608-1028f037643f&u=a1aHR0cHM6Ly9maW5hbmNlLnNpbmEuY24vMjAyNi0xMi0yOC9kZXRhaWwtaW5rZnNucWM0NTU5MTM5LmQuaHRtbD92dD00&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "后续！演员张磊称399元苹果与4元的味道一样，店家：主要是稀缺",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=c57aef21f238d84daadf7544f186c258091a0f8a5fb63bc8f48e0b28c4d94a2bJmltdHM9MTc5ODQxNjAwMA&ptn=3&ver=2&hsh=4&fclid=3ecc0815-f121-6564-1608-1028f037643f&u=a1aHR0cHM6Ly93d3cuc29odS5jb20vYS8xMTIwNzA5NTczXzEyMTkzNDc1Ng&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "399元1个的苹果是“皇帝的新衣”吗？还是透支的信任？",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=d36e0bb37b6c1b59b1e201d1ac3ede0b09e4453421e9b92b7a469262abca64ceJmltdHM9MTc5ODQxNjAwMA&ptn=3&ver=2&hsh=4&fclid=3ecc0815-f121-6564-1608-1028f037643f&u=a1aHR0cHM6Ly9rYW4uY2hpbmEuY29tL2FydGljbGUvNTMwNjM5OS5odG1s&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "演员张磊花399元买了一个“荔枝味”苹果，调侃与4元的苹果“味道一模一样”；门店：最贵599元一个，有玫瑰味道，是 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=4b34e0b9941185a09fbc7083aec433f08a1639e7d9250d0e56b5251fa5e283e3JmltdHM9MTc5ODQxNjAwMA&ptn=3&ver=2&hsh=4&fclid=3ecc0815-f121-6564-1608-1028f037643f&u=a1aHR0cHM6Ly9uZXdzLnFxLmNvbS9yYWluL2EvMjAyNjEyMjdBMEVIN0swMA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "17:05",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "17:05",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "17-06"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：399元1个的苹果是“皇帝的新衣”吗｜来源：今日头条（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-27f8189fa08e",
+      "event_id": "ev-54ceeab71955",
+      "group_id": "g-bd81d422",
+      "final_html_anchor": "#h04",
+      "title": "上海一家水果店一盒 6 个苹果售价 2178 元，单个最高卖到 599 元，贵价苹果究竟是啥品种？定价合理吗？",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "知乎",
+          "source_type": "topic",
+          "url": "https://www.zhihu.com/question/2120630377958085345",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "上海一水果店6个苹果卖2178元，门店回应：也有几元一个，最贵599元 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=61360f8c0c3c65b6a284de84068260e5a3abaea68914e42b2fe7b399e4e38909JmltdHM9MTc5ODQxNjAwMA&ptn=3&ver=2&hsh=4&fclid=2dba4069-0644-61dc-300f-585407bb60e3&u=a1aHR0cHM6Ly9uZXdzLnFxLmNvbS9yYWluL2EvMjAyNjEyMjhBMDVBN0YwMA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "上海一家水果店一盒6个苹果售价2178元，单个最高卖到599元，贵价苹果究竟是啥品种？定价合理吗…",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=081e8d7f4baace0d3d9b84ae8efc5a39f2a5039f4b3a5cd15898c83bcb2a59eeJmltdHM9MTc5ODQxNjAwMA&ptn=3&ver=2&hsh=4&fclid=2dba4069-0644-61dc-300f-585407bb60e3&u=a1aHR0cHM6Ly93d3cuemhpaHUuY29tL3F1ZXN0aW9uLzIxMjA2MzAzNzc5NTgwODUzNDU&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "水果店6个苹果2178元？店方：有玫瑰味 高价苹果引发热议",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=8584b590c4fb2a19d394c40d8df3d087552cfec4d08fee02fae7db318bc63934JmltdHM9MTc5ODQxNjAwMA&ptn=3&ver=2&hsh=4&fclid=2dba4069-0644-61dc-300f-585407bb60e3&u=a1aHR0cHM6Ly8zZy5jaGluYS5jb20vYWN0L25ld3MvMTAwMDAxNjkvMjAyNjEyMjgvNTAwOTE4MzkuaHRtbA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "水果店6个苹果2178元？店方：有玫瑰味，网友：要咋说人傻钱多呢|礼 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=ea3131d76d52c50cd95c0c5b2f2715d3d3b96afaffd142336160c16e20c3ac4eJmltdHM9MTc5ODQxNjAwMA&ptn=3&ver=2&hsh=4&fclid=2dba4069-0644-61dc-300f-585407bb60e3&u=a1aHR0cHM6Ly93d3cuMTYzLmNvbS9keS9hcnRpY2xlL0xGN05CUDgxMDUxNVRETzEuaHRtbA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "上海一水果店6个苹果卖2178元，“399元苹果和4元苹果味道一样”",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=d910c8bf90e4354607349216a384988e9438c33c6ec94646bd7079e125d94090JmltdHM9MTc5ODQxNjAwMA&ptn=3&ver=2&hsh=4&fclid=2dba4069-0644-61dc-300f-585407bb60e3&u=a1aHR0cHM6Ly93d3cudG91dGlhby5jb20vYXJ0aWNsZS83NzI0MTYwMzQyMzgxMzQ3MzQzLw&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "6个苹果要价2178元？张磊当场实测贵价与平价口感_新浪财经",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=c609bcf3ad82742c4de4da40e643252e5d81668b19f1b486164da5af2564fa4eJmltdHM9MTc5ODQxNjAwMA&ptn=3&ver=2&hsh=4&fclid=2dba4069-0644-61dc-300f-585407bb60e3&u=a1aHR0cHM6Ly9jai5zaW5hLmNvbS5jbi9hcnRpY2xlcy92aWV3Lzc4Nzk5OTU5NDQvMWQ1YWYzMjI4MDY4MDNic2g1&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "17:05",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "17:05",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "17-06"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：上海一家水果店一盒 6 个苹果售价 2178 元，单个最高卖到 599 元，贵价苹果究竟是啥品种？定价合理吗？｜来源：知乎（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-7546238c821b",
+      "event_id": "ev-a2f756548a1a",
+      "group_id": "g-4a7f0aa0",
+      "final_html_anchor": "#h05",
+      "title": "瑞幸在香港招牌惹争议连夜拆除",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "百度热搜",
+          "source_type": "topic",
+          "url": "https://www.baidu.com/s?wd=%E7%91%9E%E5%B9%B8%E5%9C%A8%E9%A6%99%E6%B8%AF%E6%8B%9B%E7%89%8C%E6%83%B9%E4%BA%89%E8%AE%AE%E8%BF%9E%E5%A4%9C%E6%8B%86%E9%99%A4",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "瑞幸在香港招牌惹争议连夜拆除 文化误读引风波_新闻频道_中华网",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=da134fee726e9424666b0ef6c1129f0be674145e2c6d07a469843f98e5747f00JmltdHM9MTc5ODQxNjAwMA&ptn=3&ver=2&hsh=4&fclid=0f433810-2152-6e8b-2f3f-202d20e06f20&u=a1aHR0cHM6Ly9uZXdzLmNoaW5hLmNvbS9zb2NpYWxnZC8xMDAwMDE2OS8yMDI2MTIyOC81MDA5Mzk5NC5odG1s&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "瑞幸在香港招牌惹争议连夜拆除 文化误读引风波_中华网",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=b862f58df98b5b46c785fea5d4482f06df5b28218ba641b536bf880a585a1f2cJmltdHM9MTc5ODQxNjAwMA&ptn=3&ver=2&hsh=4&fclid=0f433810-2152-6e8b-2f3f-202d20e06f20&u=a1aHR0cHM6Ly8zZy5jaGluYS5jb20vYWN0L25ld3MvMTAwMDAxNjkvMjAyNjEyMjgvNTAwOTM5OTQuaHRtbA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "被嘲“殡仪风”？瑞幸咖啡在香港的新招牌惹争议_腾讯新闻",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=0deb6e80e17d990521580f5bb8442eb9924e15abe752c299eb5c207d1b30742fJmltdHM9MTc5ODQxNjAwMA&ptn=3&ver=2&hsh=4&fclid=0f433810-2152-6e8b-2f3f-202d20e06f20&u=a1aHR0cHM6Ly9uZXdzLnFxLmNvbS9yYWluL2EvMjAyNjEyMjdBMDlZTTAwMA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "“殡仪风？太晦气了吧！” 瑞幸香港新门店招牌惹怒当地网友，连夜用红 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=54e946d26e09464e4ebf63913fbca484ddef46d00460ed52d09be0b1a2a88123JmltdHM9MTc5ODQxNjAwMA&ptn=3&ver=2&hsh=4&fclid=0f433810-2152-6e8b-2f3f-202d20e06f20&u=a1aHR0cHM6Ly9maW5hbmNlLnNpbmEuY29tLmNuL3JvbGwvMjAyNi0xMi0yNy9kb2MtaW5rZnFpcXc1OTAyODc0LnNodG1s&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "瑞幸香港新门店蓝白招牌引争议，被吐槽像殡葬招牌“不吉利”；工人已连夜 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=affbdb809f0bd17e2906c8d2ead2942f5aae5a7fe37f72bcc85c34a1ab545466JmltdHM9MTc5ODQxNjAwMA&ptn=3&ver=2&hsh=4&fclid=0f433810-2152-6e8b-2f3f-202d20e06f20&u=a1aHR0cHM6Ly93d3cudGhlcGFwZXIuY24vbmV3c0RldGFpbF9mb3J3YXJkXzM0Nzk4NDY3&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "瑞幸香港新门店蓝白招牌引争议，被吐槽像殡葬招牌“不吉利”；工人已连夜 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=35047959f856deced5e75ae77b9b5a2a7d0d5a939a235426c1078a25599f1ef6JmltdHM9MTc5ODQxNjAwMA&ptn=3&ver=2&hsh=4&fclid=0f433810-2152-6e8b-2f3f-202d20e06f20&u=a1aHR0cHM6Ly9mZW5nLmlmZW5nLmNvbS9jLzh6Q2RFa0Rxb21J&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "17:05",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "17:05",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "17-06"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：瑞幸在香港招牌惹争议连夜拆除｜来源：百度热搜（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-fd148003587b",
+      "event_id": "ev-d3770f9f2584",
+      "group_id": "g-4fbbf34c",
+      "final_html_anchor": "#h06",
+      "title": "茶室称借用卫生间1次50元不上就滚",
+      "source_type": "topic",
+      "evidence_status": "no_candidate",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "百度热搜",
+          "source_type": "topic",
+          "url": "https://www.baidu.com/s?wd=%E8%8C%B6%E5%AE%A4%E7%A7%B0%E5%80%9F%E7%94%A8%E5%8D%AB%E7%94%9F%E9%97%B41%E6%AC%A150%E5%85%83%E4%B8%8D%E4%B8%8A%E5%B0%B1%E6%BB%9A",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "17:05",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "17:05",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "17-06"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：茶室称借用卫生间1次50元不上就滚｜来源：百度热搜（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-88efe35ff334",
+      "event_id": "ev-19ee003eb5c1",
+      "group_id": "g-4fbbf34c",
+      "final_html_anchor": "#h07",
+      "title": "华山为什么会负债80亿",
+      "source_type": "unverified",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "bilibili 热搜",
+          "source_type": "unverified",
+          "url": "https://search.bilibili.com/all?keyword=%E5%8D%8E%E5%B1%B1%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BC%9A%E8%B4%9F%E5%80%BA80%E4%BA%BF",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "17:05",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "17:05",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "17-06"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：华山为什么会负债80亿｜来源：bilibili 热搜（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-14bc11f7e1c8",
+      "event_id": "ev-e40224152c25",
+      "group_id": "g-4fbbf34c",
+      "final_html_anchor": "#h08",
+      "title": "女子3个月不交物业费怼哑物业",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "微博",
+          "source_type": "topic",
+          "url": "https://s.weibo.com/weibo?q=%E5%A5%B3%E5%AD%903%E4%B8%AA%E6%9C%88%E4%B8%8D%E4%BA%A4%E7%89%A9%E4%B8%9A%E8%B4%B9%E6%80%BC%E5%93%91%E7%89%A9%E4%B8%9A",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "女子三个月不交物业费，被起诉后一番话怼的物业哑口无言",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=209f81d953e1e8a8d94ec5b55fd2f88d119b815cc94fd2737c8f38339c618e2aJmltdHM9MTc5ODQxNjAwMA&ptn=3&ver=2&hsh=4&fclid=1b94505e-ff94-631b-0071-4863fea262e0&u=a1aHR0cHM6Ly93d3cuYmlsaWJpbGkuY29tL3ZpZGVvL0JWMW9Tc3o2QkU1cC8&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "女子3个月不交物业费，被起诉后一番话怼得物业哑口无言_哔哩哔哩_b…",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=fff59cfd281fd7c4a4faeea1b162f00dd53c44b6ac25a286025cf051b133b120JmltdHM9MTc5ODQxNjAwMA&ptn=3&ver=2&hsh=4&fclid=1b94505e-ff94-631b-0071-4863fea262e0&u=a1aHR0cHM6Ly93d3cuYmlsaWJpbGkuY29tL3ZpZGVvL0JWMXBOeGY2TkVGUi8&ntb=1",
+          "published_at": {
+            "value": "2026年11月4日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "女子3个月不交物业费，被起诉后一番话怼得物业哑口无言 - 今日头条",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=799fc8c94dc93fac175a45aaa206867e04ac75ad1150e43fe7a002c02c65a984JmltdHM9MTc5ODQxNjAwMA&ptn=3&ver=2&hsh=4&fclid=1b94505e-ff94-631b-0071-4863fea262e0&u=a1aHR0cHM6Ly93d3cudG91dGlhby5jb20vdmlkZW8vNzY5MDk1NzA5MzQxODk0MzAzMS8&ntb=1",
+          "published_at": {
+            "value": "2026年9月29日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "女子3个月不交物业费，物业要起诉她，她一... 来自犇垚森1981 - 微博",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=87df04d7997c22656ff5f5f133f54bdb2064f9a1e5aa78b9afe3e16354217291JmltdHM9MTc5ODQxNjAwMA&ptn=3&ver=2&hsh=4&fclid=1b94505e-ff94-631b-0071-4863fea262e0&u=a1aHR0cHM6Ly93d3cud2VpYm8uY29tLzE4NDk5OTI1MDMvUng5ZDBkZDJz&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "女子三个月不交物业费怼哑物业-热点资讯 - 爱奇艺",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=465329994fd9e4c88ca4eef25bac44b80a42bba811dd983a72ced22001d071b1JmltdHM9MTc5ODQxNjAwMA&ptn=3&ver=2&hsh=4&fclid=1b94505e-ff94-631b-0071-4863fea262e0&u=a1aHR0cHM6Ly93d3cuaXFpeWkuY29tL3Zfanl4aDM1NnQ4MC5odG1s&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "女子3个月不交物业费，被起诉后一番话怼得物业哑口无言|市井纠纷_ …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=62ba0dd5d3d84965959015587b11ad3e5b8cac48202beb5099b923fea0fb608aJmltdHM9MTc5ODQxNjAwMA&ptn=3&ver=2&hsh=4&fclid=1b94505e-ff94-631b-0071-4863fea262e0&u=a1aHR0cHM6Ly93d3cuMTYzLmNvbS92L3ZpZGVvL1ZGNzRMRVVBRy5odG1s&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "17:05",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "17:05",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "17-06"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：女子3个月不交物业费怼哑物业｜来源：微博（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-c135c3eb645c",
+      "event_id": "ev-599a7f2860bb",
+      "group_id": "g-9b1f8d0e",
+      "final_html_anchor": "#s01",
+      "title": "官方通报“一企业员工踩踏胡萝卜”：涉事批次已无害化处理",
+      "source_type": "media",
+      "evidence_status": "verified",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "澎湃新闻",
+          "source_type": "media",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34798333",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only",
+          "selected": true
+        },
+        {
+          "role": "evidence",
+          "source_name": "澎湃新闻",
+          "source_type": "media",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34798333",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "media_domain",
+          "body_fetched": true,
+          "source_verified": true,
+          "selected": true
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "12月27日",
+          "source": "full_text",
+          "verification_status": "auto_extracted"
+        },
+        "published_at": {
+          "value": "12月27日",
+          "source": "full_text",
+          "verification_status": "auto_extracted"
+        },
+        "announced_at": {
+          "value": "12月27日",
+          "source": "full_text",
+          "verification_status": "auto_extracted"
+        },
+        "discovery_time": {
+          "value": "17:05",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "17:05",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "17-06"
+      },
+      "key_facts": {
+        "cause": {
+          "text": "12月27日，河南开封孙营乡人民政府发布情况通报：27日，媒体报道我乡一农产品收购储存车间内员工踩踏胡萝卜视频，引发社会关注。",
+          "source_span": "12月27日，河南开封孙营乡人民政府发布情况通报：27日，媒体报道我乡一农产品收购储存车间内员工踩踏胡萝卜视频，引发社会关注。",
+          "span_verified": true
+        },
+        "finding": {
+          "text": "12月27日，河南开封孙营乡人民政府发布情况通报：27日，媒体报道我乡一农产品收购储存车间内员工踩踏胡萝卜视频，引发社会关注。",
+          "source_span": "12月27日，河南开封孙营乡人民政府发布情况通报：27日，媒体报道我乡一农产品收购储存车间内员工踩踏胡萝卜视频，引发社会关注。",
+          "span_verified": true
+        },
+        "penalty": {
+          "text": "我乡高度重视，第一时间赴现场开展调查处置。",
+          "source_span": "我乡高度重视，第一时间赴现场开展调查处置。",
+          "span_verified": true
+        },
+        "rectification": null,
+        "result": null,
+        "impact": null,
+        "dates": [
+          {
+            "text": "12月27日",
+            "source_span": "12月27日",
+            "span_verified": true
+          }
+        ]
+      },
+      "brief": "12月27日，河南开封孙营乡人民政府发布情况通报：27日，媒体报道我乡一农产品收购储存车间内员工踩踏胡萝卜视频，引发社会关注。我乡高度重视，第一时间赴现场开展调查处置。",
+      "full_text_len": 309
+    },
+    {
+      "item_id": "it-99744fc4904a",
+      "event_id": "ev-bdc31fef8b16",
+      "group_id": "g-9b1f8d0e",
+      "final_html_anchor": "#s02",
+      "title": "央视曝光多家酒厂偷排废水：有农田发黑撂荒，村民“臭到不敢开窗”",
+      "source_type": "media",
+      "evidence_status": "verified",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "澎湃新闻",
+          "source_type": "media",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34798293",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only",
+          "selected": true
+        },
+        {
+          "role": "evidence",
+          "source_name": "澎湃新闻",
+          "source_type": "media",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34798293",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "media_domain",
+          "body_fetched": true,
+          "source_verified": true,
+          "selected": true
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "17:05",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "17:05",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "17-06"
+      },
+      "key_facts": {
+        "cause": null,
+        "finding": {
+          "text": "近期，《财经调查》栏目陆续接到四川、重庆、湖南等地群众反映：个别白酒生产企业仍在直排污水，污染环境、影响居民生产生活。",
+          "source_span": "近期，《财经调查》栏目陆续接到四川、重庆、湖南等地群众反映：个别白酒生产企业仍在直排污水，污染环境、影响居民生产生活。",
+          "span_verified": true
+        },
+        "penalty": {
+          "text": "开江县八庙镇人民政府当时核实污染基本属实，责令企业一周内完成整改，并承诺持续巡查监管。",
+          "source_span": "开江县八庙镇人民政府当时核实污染基本属实，责令企业一周内完成整改，并承诺持续巡查监管。",
+          "span_verified": true
+        },
+        "rectification": {
+          "text": "记者前往属地街道办核实，工作人员表示此前排查中已发现并知晓该企业窖池渗漏、废水外排的问题，但企业一直没有整改。",
+          "source_span": "记者前往属地街道办核实，工作人员表示此前排查中已发现并知晓该企业窖池渗漏、废水外排的问题，但企业一直没有整改。",
+          "span_verified": true
+        },
+        "result": {
+          "text": "生态环境部《酿造工业废水治理工程技术规范》明确，酿造白酒过程中，产生的锅底水、黄水、一次洗锅水是需单独收集、回收处理或预处理的高浓度工艺废水，直排沟渠会大量消耗水中溶解氧，导致水体缺氧、发黑发臭。",
+          "source_span": "生态环境部《酿造工业废水治理工程技术规范》明确，酿造白酒过程中，产生的锅底水、黄水、一次洗锅水是需单独收集、回收处理或预处理的高浓度工艺废水，直排沟渠会大量消耗水中溶解氧，导致水体缺氧、发黑发臭。",
+          "span_verified": true
+        },
+        "impact": {
+          "text": "未经处理直排沟渠，会污染环境，影响居民正常生活。",
+          "source_span": "未经处理直排沟渠，会污染环境，影响居民正常生活。",
+          "span_verified": true
+        },
+        "dates": [
+          {
+            "text": "2012年1月1日",
+            "source_span": "2012年1月1日",
+            "span_verified": true
+          }
+        ]
+      },
+      "brief": "近期，《财经调查》栏目陆续接到四川、重庆、湖南等地群众反映：个别白酒生产企业仍在直排污水，污染环境、影响居民生产生活。开江县八庙镇人民政府当时核实污染基本属实，责令企业一周内完成整改，并承诺持续巡查监管。生态环境部《酿造工业废水治理工程技术规范》明确，酿造白酒过程中，产生的锅底水、黄水、一次洗锅水是需单独收集、回收处理或预处理的高浓度工艺废水，直排沟渠会大量消耗水中溶解氧，导致水体缺氧、发黑发臭。",
+      "full_text_len": 2412
+    },
+    {
+      "item_id": "it-f5423b8eae33",
+      "event_id": "ev-ac6f1a83b46d",
+      "group_id": "g-9b1f8d0e",
+      "final_html_anchor": "#h09",
+      "title": "热门食品视频真实性鉴定",
+      "source_type": "unverified",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [
+        "食品安全"
+      ],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "bilibili 热搜",
+          "source_type": "unverified",
+          "url": "https://search.bilibili.com/all?keyword=%E7%83%AD%E9%97%A8%E9%A3%9F%E5%93%81%E8%A7%86%E9%A2%91%E7%9C%9F%E5%AE%9E%E6%80%A7%E9%89%B4%E5%AE%9A",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "17:05",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "17:05",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "17-06"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：热门食品视频真实性鉴定｜来源：bilibili 热搜（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-4f62b1f927b2",
+      "event_id": "ev-7a0c349fd292",
+      "group_id": "g-1aa9726f",
+      "final_html_anchor": "#s03",
+      "title": "合肥一外卖配送站2年发生18起事故致2人死亡，负责人被采取刑事强制措施",
+      "source_type": "media",
+      "evidence_status": "verified",
+      "risk_flags": [
+        "公共安全"
+      ],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "澎湃新闻",
+          "source_type": "media",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34799953",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only",
+          "selected": true
+        },
+        {
+          "role": "evidence",
+          "source_name": "澎湃新闻",
+          "source_type": "media",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34799953",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "media_domain",
+          "body_fetched": true,
+          "source_verified": true,
+          "selected": true
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "2026年12月28日",
+          "source": "full_text",
+          "verification_status": "auto_extracted"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "2026年12月28日",
+          "source": "full_text",
+          "verification_status": "auto_extracted"
+        },
+        "discovery_time": {
+          "value": "17:05",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "17:05",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "17-06"
+      },
+      "key_facts": {
+        "cause": null,
+        "finding": {
+          "text": "经调查认定，郑某某负本起事故主要责任。",
+          "source_span": "经调查认定，郑某某负本起事故主要责任。",
+          "span_verified": true
+        },
+        "penalty": null,
+        "rectification": {
+          "text": "合肥市公安局交通管理支队民警在事故调查中发现，该骑手所在站点的负责人张某某作为生产经营单位的负责人，未落实安全生产管理职责，对骑手安全教育培训流于形式，骑手车辆监管失管漏控，未能排查生产安全事故隐患，直至发生亡人事故。",
+          "source_span": "合肥市公安局交通管理支队民警在事故调查中发现，该骑手所在站点的负责人张某某作为生产经营单位的负责人，未落实安全生产管理职责，对骑手安全教育培训流于形式，骑手车辆监管失管漏控，未能排查生产安全事故隐患，直至发生亡人事故。",
+          "span_verified": true
+        },
+        "result": {
+          "text": "经调查，2025年以来，该站点管理的骑手共发生伤人交通事故18起，造成2人死亡，多人受伤。",
+          "source_span": "经调查，2025年以来，该站点管理的骑手共发生伤人交通事故18起，造成2人死亡，多人受伤。",
+          "span_verified": true
+        },
+        "impact": null,
+        "dates": [
+          {
+            "text": "2026年12月28日",
+            "source_span": "2026年12月28日",
+            "span_verified": true
+          },
+          {
+            "text": "2026年9月25日",
+            "source_span": "2026年9月25日",
+            "span_verified": true
+          }
+        ]
+      },
+      "brief": "经调查认定，郑某某负本起事故主要责任。经调查，2025年以来，该站点管理的骑手共发生伤人交通事故18起，造成2人死亡，多人受伤。合肥市公安局交通管理支队民警在事故调查中发现，该骑手所在站点的负责人张某某作为生产经营单位的负责人，未落实安全生产管理职责，对骑手安全教育培训流于形式，骑手车辆监管失管漏控，未能排查生产安全事故隐患，直至发生亡人事故。",
+      "full_text_len": 538
+    }
+  ],
+  "qa": {
+    "passed": true,
+    "summary": "通过（含材料不足提示）",
+    "evidence": {
+      "high_risk_total": 2,
+      "high_risk_unverified": [
+        {
+          "item_id": "it-f5423b8eae33",
+          "title": "热门食品视频真实性鉴定",
+          "risk_flags": [
+            "食品安全"
+          ],
+          "evidence_status": "fetch_failed",
+          "candidates": 0,
+          "original_link": ""
+        }
+      ],
+      "high_risk_candidate": [],
+      "fields": {
+        "total": 12,
+        "verified": 3,
+        "candidate_only": 0,
+        "no_candidate": 1,
+        "fetch_failed": 8,
+        "body_empty": 0,
+        "title_only": 0,
+        "with_full_text": 3,
+        "time_complete": 1,
+        "source_types": {
+          "topic": 7,
+          "unverified": 2,
+          "media": 3
+        },
+        "key_facts_total": 11,
+        "key_facts_verified": 11,
+        "event_id_coverage": 12,
+        "with_evidence_sources": 12,
+        "with_candidates": 6,
+        "with_selected": 3,
+        "source_roles": {
+          "discovery": 12,
+          "evidence": 39
+        },
+        "time_auto_extracted": 5,
+        "time_verified": 24,
+        "time_unknown": 31
+      },
+      "fact_repeat": [],
+      "act_blacklist_hits": []
+    }
+  },
+  "insight_placeholder_titles": []
+}
