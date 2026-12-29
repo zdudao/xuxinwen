@@ -1,0 +1,810 @@
+{
+  "date": "2026-12-29",
+  "hh_mm": "17-04",
+  "period": 189,
+  "items": [
+    {
+      "item_id": "it-003199398290",
+      "event_id": "ev-b84967c6c9b4",
+      "group_id": "g-de864caf",
+      "final_html_anchor": "#s01",
+      "title": "上海迎春花市将开业，50个点位邀市民就近赏花买花",
+      "source_type": "media",
+      "evidence_status": "verified",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "澎湃新闻",
+          "source_type": "media",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34803422",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only",
+          "selected": true
+        },
+        {
+          "role": "evidence",
+          "source_name": "澎湃新闻",
+          "source_type": "media",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34803422",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "media_domain",
+          "body_fetched": true,
+          "source_verified": true,
+          "selected": true
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "17:02",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "17:02",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "17-04"
+      },
+      "key_facts": {
+        "cause": null,
+        "finding": null,
+        "penalty": null,
+        "rectification": null,
+        "result": null,
+        "impact": null,
+        "dates": [
+          {
+            "text": "12月28日",
+            "source_span": "12月28日",
+            "span_verified": true
+          },
+          {
+            "text": "2026年12月30日",
+            "source_span": "2026年12月30日",
+            "span_verified": true
+          },
+          {
+            "text": "1月15日",
+            "source_span": "1月15日",
+            "span_verified": true
+          },
+          {
+            "text": "1月30日",
+            "source_span": "1月30日",
+            "span_verified": true
+          },
+          {
+            "text": "2月21日",
+            "source_span": "2月21日",
+            "span_verified": true
+          },
+          {
+            "text": "2月6日",
+            "source_span": "2月6日",
+            "span_verified": true
+          },
+          {
+            "text": "2026年12月30日",
+            "source_span": "2026年12月30日",
+            "span_verified": true
+          }
+        ]
+      },
+      "brief": "还记得2026年初上海复兴·思南年宵花市吗？许多市民在复兴公园排队采摘郁金香，18天客流达35万人次……迎接新一年，热闹的花市将再度回归，并在全市铺开。2026年初的复兴·思南年宵花市，市民在复兴公园采摘郁金香。本文图片均为“上海黄浦”微信公众号资料图 12月28日，澎湃新闻记者从上海市绿化市容局获悉，2027上海国际花卉节·迎春花市将于2026年12月30日在静安苏河湾正式开市，持续至2027年2月下旬，跨越元旦、春节，历时约8周。2026年初的复兴·思南年宵花市人气火爆。",
+      "full_text_len": 1710
+    },
+    {
+      "item_id": "it-7c629e9240fe",
+      "event_id": "ev-c9f1a8a4e768",
+      "group_id": "g-de864caf",
+      "final_html_anchor": "#h01",
+      "title": "商家称电蚯蚓半小时赚千元",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "百度热搜",
+          "source_type": "topic",
+          "url": "https://www.baidu.com/s?wd=%E5%95%86%E5%AE%B6%E7%A7%B0%E7%94%B5%E8%9A%AF%E8%9A%93%E5%8D%8A%E5%B0%8F%E6%97%B6%E8%B5%9A%E5%8D%83%E5%85%83",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "商家称电蚯蚓半小时赚千元|地龙|市场价|野生蚯蚓|不法分子|猛犸_手机 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=36ac7b5eec16b7a2f25c47c0d718b0cb49d11b74d981c1119910b44720619cf9JmltdHM9MTc5ODUwMjQwMA&ptn=3&ver=2&hsh=4&fclid=2d1c2d9d-adf7-675a-08f2-35a3ac606620&u=a1aHR0cHM6Ly9maW5hbmNlLnNpbmEuY24vMjAyNi0xMi0yOS9kZXRhaWwtaW5rZnVleG45ODU4MzA1LmQuaHRtbD92dD00&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "商家称电蚯蚓半小时赚千元 买家实测收益低 - 中华网",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=103a4d925795e694e9d6bbc3ba90c4e79bf7415e01089548fea2d9a3cdd25cfaJmltdHM9MTc5ODUwMjQwMA&ptn=3&ver=2&hsh=4&fclid=2d1c2d9d-adf7-675a-08f2-35a3ac606620&u=a1aHR0cHM6Ly8zZy5jaGluYS5jb20vYWN0L25ld3MvMTAwMDAxNjkvMjAyNjEyMjkvNTAwOTgyNDUuaHRtbA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "记者调查电捕蚯蚓黑产：高压电针达上千伏可致人丧命，土地被电击后农作物数月不长，卖家声称30分钟回本，有人辛苦4小时 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=c01faec65991b71da41aba4c1a61079e46002456cfdb7e566ee5efb4b2103a8fJmltdHM9MTc5ODUwMjQwMA&ptn=3&ver=2&hsh=4&fclid=2d1c2d9d-adf7-675a-08f2-35a3ac606620&u=a1aHR0cHM6Ly93d3cudGhlcGFwZXIuY24vbmV3c0RldGFpbF9mb3J3YXJkXzM0ODA2NzQz&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "商家鼓吹电蚯蚓半小时赚千元 记者调查黑产_新浪财经",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=986d3416966ad980e738cf38fa1c76829a56a8e4a36fe21064c5b38e01ca8e65JmltdHM9MTc5ODUwMjQwMA&ptn=3&ver=2&hsh=4&fclid=2d1c2d9d-adf7-675a-08f2-35a3ac606620&u=a1aHR0cHM6Ly9jai5zaW5hLmNvbS5jbi9hcnRpY2xlcy92aWV3Lzc4Nzk5MjM5NDEvbTFkNWFlMThlNTAzMzAxcTAyag&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "“电蚯蚓机”黑产曝光：商家称电蚯蚓半小时赚千元，买家称3小时晒干 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=466a408d7514d4f3af85f97f52355bf1df15e7696b6af0258ac2ec379706915fJmltdHM9MTc5ODUwMjQwMA&ptn=3&ver=2&hsh=4&fclid=2d1c2d9d-adf7-675a-08f2-35a3ac606620&u=a1aHR0cHM6Ly9uZXdzLnFxLmNvbS9yYWluL2EvMjAyNjEyMjlWMEFJWU4wMA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "电蚯蚓半小时赚千元？会有报应的……|庄稼|大象|野生动物|无脊椎动物…",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=a807fadd12aa4a15b73e308b1d940f1cea644bf3d4ac64997364b314619ecf8bJmltdHM9MTc5ODUwMjQwMA&ptn=3&ver=2&hsh=4&fclid=2d1c2d9d-adf7-675a-08f2-35a3ac606620&u=a1aHR0cHM6Ly93d3cuMTYzLmNvbS9keS9hcnRpY2xlL0xGQU1RNU00MDUxNEU0TlIuaHRtbA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "17:02",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "17:02",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "17-04"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：商家称电蚯蚓半小时赚千元｜来源：百度热搜（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-37d6554228d3",
+      "event_id": "ev-4042efb25c9f",
+      "group_id": "g-bd81d422",
+      "final_html_anchor": "#h02",
+      "title": "北面3398元露肚脐羽绒服遭吐槽",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "今日头条",
+          "source_type": "topic",
+          "url": "https://www.toutiao.com/trending/7724594624387744265/",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "北面3398元“露脐羽绒服”遭吐槽，部分门店售罄_腾讯新闻",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=c19128dd9d07930b8018f8de1db4ce83a094da68d4a47bd274da219474dcfbafJmltdHM9MTc5ODUwMjQwMA&ptn=3&ver=2&hsh=4&fclid=1887ef9f-fd58-6aa4-28a6-f7a1fc686bcd&u=a1aHR0cHM6Ly9uZXdzLnFxLmNvbS9yYWluL2EvMjAyNjEyMjlBMDlIT0wwMA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "主打一个反常识？北面露脐羽绒服争议不断！被吐槽 “羞辱人”……",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=ad477cbc9a1348e524bc9399877f2eeb232939f85007efe7cf85266db1ad89e3JmltdHM9MTc5ODUwMjQwMA&ptn=3&ver=2&hsh=4&fclid=1887ef9f-fd58-6aa4-28a6-f7a1fc686bcd&u=a1aHR0cHM6Ly93d3cuc29odS5jb20vYS8xMTE5NjIwMDYzXzEyMTEyNDc5NQ&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "北面3398元“露脐羽绒服”遭吐槽，部分门店售罄 - 今日头条",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=ab27aebaa498804290dffcb002718cb4bba9d37e8d8b1872bf66274b079cca33JmltdHM9MTc5ODUwMjQwMA&ptn=3&ver=2&hsh=4&fclid=1887ef9f-fd58-6aa4-28a6-f7a1fc686bcd&u=a1aHR0cHM6Ly93d3cudG91dGlhby5jb20vYXJ0aWNsZS83NzI0NTcxMTg2NDQwNTY5MzQ0Lw&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "北面“露脐”羽绒服惹争议，网友：震撼我一百年的设计！",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=0d0130517ceb66e9f935e9f1ae6039a0fbc0621060ef866763ea5c310c8c11ebJmltdHM9MTc5ODUwMjQwMA&ptn=3&ver=2&hsh=4&fclid=1887ef9f-fd58-6aa4-28a6-f7a1fc686bcd&u=a1aHR0cHM6Ly93d3cuc29odS5jb20vYS8xMTIwMDg2MzE1XzEyMTEyNDgwNQ&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "北面3398元露脐羽绒服 重新定义户外时尚_娱乐频道_中华网",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=dd78e0a470ebfcce5ca60a347113a4b0e00184db45ad66918bc4f1d863f0363bJmltdHM9MTc5ODUwMjQwMA&ptn=3&ver=2&hsh=4&fclid=1887ef9f-fd58-6aa4-28a6-f7a1fc686bcd&u=a1aHR0cHM6Ly9lbnQuY2hpbmEuY29tL21vdmllL25ld3N6aC8xMTAwNTI4MS8yMDI2MTIyOS81MDA5Nzg0MS5odG1s&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "北面3398元露脐羽绒服北面不再是山寨界模仿顶流了_新浪财经_新浪网",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=2af1a3f2ca668583ba5be8ff3d081247c196986c3a8eb5953299fedee87fb0ceJmltdHM9MTc5ODUwMjQwMA&ptn=3&ver=2&hsh=4&fclid=1887ef9f-fd58-6aa4-28a6-f7a1fc686bcd&u=a1aHR0cHM6Ly9maW5hbmNlLnNpbmEuY29tLmNuL2pqeHcvMjAyNi0xMi0yOC9kb2MtaW5rZnRjbmUxNjczMDMxLnNodG1s&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "alt",
+          "source_name": "百度热搜",
+          "source_type": "topic",
+          "url": "https://www.baidu.com/s?wd=%E5%8C%97%E9%9D%A23398%E5%85%83%E7%BE%BD%E7%BB%92%E6%9C%8D%E9%9C%B2%E8%82%9A%E8%84%90",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "17:02",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "17:02",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "17-04"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：北面3398元露肚脐羽绒服遭吐槽｜来源：今日头条（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-612e220c840b",
+      "event_id": "ev-9fa5fbf77a7e",
+      "group_id": "g-4a7f0aa0",
+      "final_html_anchor": "#h03",
+      "title": "米村拌饭情况说明",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "微博",
+          "source_type": "topic",
+          "url": "https://s.weibo.com/weibo?q=%23%E7%B1%B3%E6%9D%91%E6%8B%8C%E9%A5%AD%E6%83%85%E5%86%B5%E8%AF%B4%E6%98%8E%23",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "米村拌饭就“门店伙伴疑似被罚站”发布情况说明：公司管理层已和当事 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=7c56ced5442350efdb9b5e1035b2abf9f597c405b81a328f3493a2bdea7b2f3eJmltdHM9MTc5ODUwMjQwMA&ptn=3&ver=2&hsh=4&fclid=188ce377-9d80-6949-11a4-fb499c976824&u=a1aHR0cHM6Ly9maW5hbmNlLnNpbmEuY29tLmNuL2pqeHcvMjAyNi0xMi0yOS9kb2MtaW5rZnVtZnExMzQ2NDQzLnNodG1s&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "12·27湖州米村拌饭员工疑似被罚站事件_百度百科",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=2fe5f84611cc33d1895d128435b590b129803e33772665687e0e770990498a92JmltdHM9MTc5ODUwMjQwMA&ptn=3&ver=2&hsh=4&fclid=188ce377-9d80-6949-11a4-fb499c976824&u=a1aHR0cHM6Ly9iYWlrZS5iYWlkdS5jb20vaXRlbS8xMiVDMiVCNzI3JUU2JUI5JTk2JUU1JUI3JTlFJUU3JUIxJUIzJUU2JTlEJTkxJUU2JThCJThDJUU5JUE1JUFEJUU1JTkxJTk4JUU1JUI3JUE1JUU3JTk2JTkxJUU0JUJDJUJDJUU4JUEyJUFCJUU3JUJEJTlBJUU3JUFCJTk5JUU0JUJBJThCJUU0JUJCJUI2LzcwMjkyMzE1&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "米村拌饭情况说明 澄清“罚站”误解_新闻频道_中华网",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=aa48927854bc2d1d1e77a73d2279c740eed772add511a937502b411adfa7210aJmltdHM9MTc5ODUwMjQwMA&ptn=3&ver=2&hsh=4&fclid=188ce377-9d80-6949-11a4-fb499c976824&u=a1aHR0cHM6Ly9uZXdzLmNoaW5hLmNvbS9zb2NpYWxnZC8xMDAwMDE2OS8yMDI2MTIyOS81MDA5ODQ3Ni5odG1s&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "米村拌饭回应网传员工疑似被罚站：低温下店外沟通欠妥，已向员工致 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=b0f811a68d31e9a4fca49abb9bb5b0d8336be6d18ca5f902536cf815fd571fe8JmltdHM9MTc5ODUwMjQwMA&ptn=3&ver=2&hsh=4&fclid=188ce377-9d80-6949-11a4-fb499c976824&u=a1aHR0cHM6Ly93d3cuc29odS5jb20vYS8xMTIxMzAwMjgzXzEyMDg2OQ&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "米村拌饭一店员被要求冬日室外罚站？公司回应：系店长与员工站门外 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=aa2fd79e59ef594cf653646d5a98753dbccd6a135525f5a6e9893659111b1245JmltdHM9MTc5ODUwMjQwMA&ptn=3&ver=2&hsh=4&fclid=188ce377-9d80-6949-11a4-fb499c976824&u=a1aHR0cHM6Ly9uZXdzLnFxLmNvbS9yYWluL2EvMjAyNjEyMjhBMERUVk8wMA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "米村拌饭回应网传员工疑似被罚站：低温下店外沟通欠妥，已向员工致 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=fc539ea6fc5e73eccfa066aabeb18680e6c70e6bee9b1e222874f08c013ea6aaJmltdHM9MTc5ODUwMjQwMA&ptn=3&ver=2&hsh=4&fclid=188ce377-9d80-6949-11a4-fb499c976824&u=a1aHR0cHM6Ly93d3cudG91dGlhby5jb20vYXJ0aWNsZS83NzI0NTY1NjI1MTA3OTcyNjcxLw&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "17:02",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "17:02",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "17-04"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：米村拌饭情况说明｜来源：微博（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-018274478e11",
+      "event_id": "ev-970453cc63fe",
+      "group_id": "g-4fbbf34c",
+      "final_html_anchor": "#h04",
+      "title": "华山旅游集团为何负债 80 多亿？为什么华山索道净利率高达 43.4%，景区经营方却深陷债务压力？",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "知乎",
+          "source_type": "topic",
+          "url": "https://www.zhihu.com/question/2120926158866879177",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "华山旅游集团为何负债 80 多亿？为什么华山索道净利率高达 43.4%，景区经营方却深陷债务压力…",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=d8c0f1a7826b0745f8d3bc875cd40e240acf8455f520f352f14615029079b023JmltdHM9MTc5ODUwMjQwMA&ptn=3&ver=2&hsh=4&fclid=2860477b-9098-63ca-1743-5f459173628e&u=a1aHR0cHM6Ly93d3cuemhpaHUuY29tL3F1ZXN0aW9uLzIxMjA5MjYxNTg4NjY4NzkxNzc&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "从华山旅游负债超80亿看山岳型景区的集体困境_集团_门票_总收入",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=98d4c7b2a4044b99c6cbe584751bd6d8752c3dc443df65669ed61c0890b69919JmltdHM9MTc5ODUwMjQwMA&ptn=3&ver=2&hsh=4&fclid=2860477b-9098-63ca-1743-5f459173628e&u=a1aHR0cHM6Ly93d3cuc29odS5jb20vYS8xMTIxMzkzMTEyXzEyMjk3MzkyNw&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "游客挤破头，企业却负债 88 亿：华山旅游为何亏损？|华山旅游|华旅集团…",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=24c7474d42b0a808920f9eabac34c032cae8c5488741f385b5966214bec588ceJmltdHM9MTc5ODUwMjQwMA&ptn=3&ver=2&hsh=4&fclid=2860477b-9098-63ca-1743-5f459173628e&u=a1aHR0cHM6Ly93d3cuc2luYS5jbi93ZWliby9kZXRhaWwvNTM3MzEzMTE0NTM1MTQxMS5odG1s&ntb=1",
+          "published_at": {
+            "value": "2006年12月26日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "华山年接待365万游客却负债80亿：名山生意为何越做越亏？",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=394361cf7dae203a051bffaf9b07432edd6753767ca985c698ad251f63aacc51JmltdHM9MTc5ODUwMjQwMA&ptn=3&ver=2&hsh=4&fclid=2860477b-9098-63ca-1743-5f459173628e&u=a1aHR0cHM6Ly93d3cudG91dGlhby5jb20vYXJ0aWNsZS83NzIzMTU1MDg4MDEzNjcyOTk0Lw&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "年接待365万游客，却让华山负债80亿！钱到底花去哪了？",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=975c79c1c2277d45159879bfb671c4d1617a2a463a0a64201e775455cef4fd60JmltdHM9MTc5ODUwMjQwMA&ptn=3&ver=2&hsh=4&fclid=2860477b-9098-63ca-1743-5f459173628e&u=a1aHR0cHM6Ly93d3cudG91dGlhby5jb20vYXJ0aWNsZS83NzIzMDcyNjAxNTQ2ODE4MDU4Lw&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "年接待365万游客，却让华山负债80亿！钱到底花去哪了？|北峰|华山|古城|名山|旅游集团|索道…",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=b28a35042995680a891890f89fe61ddb02215ec6f514780da3d4e747c9e9c4eeJmltdHM9MTc5ODUwMjQwMA&ptn=3&ver=2&hsh=4&fclid=2860477b-9098-63ca-1743-5f459173628e&u=a1aHR0cHM6Ly9tLjE2My5jb20vbmV3cy9hcnRpY2xlL0xGMDhKNlNOMDU1NjdNRUIuaHRtbA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "17:02",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "17:02",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "17-04"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：华山旅游集团为何负债 80 多亿？为什么华山索道净利率高达 43.4%，景区经营方却深陷债务压力？｜来源：知乎（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-daa09b8902a8",
+      "event_id": "ev-0692ccf4a390",
+      "group_id": "g-4f3de2ae",
+      "final_html_anchor": "#h05",
+      "title": "年销17亿 李斌妻子盯上中产衣柜",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "百度热搜",
+          "source_type": "topic",
+          "url": "https://www.baidu.com/s?wd=%E5%B9%B4%E9%94%8017%E4%BA%BF+%E6%9D%8E%E6%96%8C%E5%A6%BB%E5%AD%90%E7%9B%AF%E4%B8%8A%E4%B8%AD%E4%BA%A7%E8%A1%A3%E6%9F%9C",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "年销17亿，李斌妻子盯上中产衣柜_腾讯新闻",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=54ab19d5f393c3b774e347e3743671706427d732bdfd63aa9fd243d7e23d3d6aJmltdHM9MTc5ODUwMjQwMA&ptn=3&ver=2&hsh=4&fclid=02244e74-b4cf-693f-09f4-564ab5f468be&u=a1aHR0cHM6Ly9uZXdzLnFxLmNvbS9yYWluL2EvMjAyNjEyMjlBMDVOOFcwMD9hZENoYW5uZWxJZD1maW5hbmNl&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "年销17亿 李斌妻子盯上中产衣柜 设计师品牌扩张之路",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=2c653e74160ded19b4238bcc9d064443ddab7d4783b1e83a230c3d655a7b0befJmltdHM9MTc5ODUwMjQwMA&ptn=3&ver=2&hsh=4&fclid=02244e74-b4cf-693f-09f4-564ab5f468be&u=a1aHR0cHM6Ly9uZXdzLmNoaW5hLmNvbS9zb2NpYWxnZC8xMDAwMDE2OS8yMDI2MTIyOS81MDA5ODE5MC5odG1s&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "年销17亿 李斌妻子盯上中产衣柜：成都太古里新店开业",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=2a9111da3084dd2968496e62f7f974a144a34e4d56826a9b373ad58809ef0161JmltdHM9MTc5ODUwMjQwMA&ptn=3&ver=2&hsh=4&fclid=02244e74-b4cf-693f-09f4-564ab5f468be&u=a1aHR0cHM6Ly93d3cuc29odS5jb20vYS8xMTIxMzQzNTQ0XzExMjU0OQ&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "年销17亿，李斌妻子盯上中产衣柜，靠的不是“李斌”两个字|女装|奢侈 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=3fad7074a3d0ffd0cc53ecb39136a6db8d20474f4cd1ab85187a4521161f94ccJmltdHM9MTc5ODUwMjQwMA&ptn=3&ver=2&hsh=4&fclid=02244e74-b4cf-693f-09f4-564ab5f468be&u=a1aHR0cHM6Ly93d3cuMTYzLmNvbS9keS9hcnRpY2xlL0xGQjFEOEtIMDU1NjlTSDIuaHRtbA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "李斌妻子做女装，一年卖了17亿元_腾讯新闻",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=5c243e72ddb48dfb1e3f9387666ef3acf554e544a9d8f2d06fa997bec0ede7c9JmltdHM9MTc5ODUwMjQwMA&ptn=3&ver=2&hsh=4&fclid=02244e74-b4cf-693f-09f4-564ab5f468be&u=a1aHR0cHM6Ly9uZXdzLnFxLmNvbS9yYWluL2EvMjAyNjEyMDhBMEJIUDYwMA&ntb=1",
+          "published_at": {
+            "value": "2026年12月8日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "李斌夫妇，联手“收割”中产 - 今日头条",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=9de9b436dfca86f842f6f97c9ba04d96711c19da258aa6fd38209aefffddfde4JmltdHM9MTc5ODUwMjQwMA&ptn=3&ver=2&hsh=4&fclid=02244e74-b4cf-693f-09f4-564ab5f468be&u=a1aHR0cHM6Ly93d3cudG91dGlhby5jb20vYXJ0aWNsZS83NzI0NTI3ODcxNzIwNDU2NzMxLw&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "17:02",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "17:02",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "17-04"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：年销17亿 李斌妻子盯上中产衣柜｜来源：百度热搜（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    }
+  ],
+  "qa": {
+    "passed": true,
+    "summary": "通过（含材料不足提示）",
+    "evidence": {
+      "high_risk_total": 0,
+      "high_risk_unverified": [],
+      "high_risk_candidate": [],
+      "fields": {
+        "total": 6,
+        "verified": 1,
+        "candidate_only": 0,
+        "no_candidate": 0,
+        "fetch_failed": 5,
+        "body_empty": 0,
+        "title_only": 0,
+        "with_full_text": 1,
+        "time_complete": 0,
+        "source_types": {
+          "media": 1,
+          "topic": 5
+        },
+        "key_facts_total": 0,
+        "key_facts_verified": 0,
+        "event_id_coverage": 6,
+        "with_evidence_sources": 6,
+        "with_candidates": 5,
+        "with_selected": 1,
+        "source_roles": {
+          "discovery": 6,
+          "evidence": 31,
+          "alt": 1
+        },
+        "time_auto_extracted": 0,
+        "time_verified": 12,
+        "time_unknown": 18
+      },
+      "fact_repeat": [],
+      "act_blacklist_hits": []
+    }
+  },
+  "insight_placeholder_titles": []
+}
