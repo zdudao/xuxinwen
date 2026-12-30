@@ -1,0 +1,1482 @@
+{
+  "date": "2026-12-30",
+  "hh_mm": "16-53",
+  "period": 190,
+  "items": [
+    {
+      "item_id": "it-34319ee06c7e",
+      "event_id": "ev-d21b88063604",
+      "group_id": "g-cf690cff",
+      "final_html_anchor": "#s01",
+      "title": "谭秦东去世消息发出不久，鸿茅药酒多个线上店铺陆续下架商品链接",
+      "source_type": "media",
+      "evidence_status": "verified",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "澎湃新闻",
+          "source_type": "media",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34810284",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only",
+          "selected": true
+        },
+        {
+          "role": "evidence",
+          "source_name": "澎湃新闻",
+          "source_type": "media",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34810284",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "media_domain",
+          "body_fetched": true,
+          "source_verified": true,
+          "selected": true
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "12月29日",
+          "source": "full_text",
+          "verification_status": "auto_extracted"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:52",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:52",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-53"
+      },
+      "key_facts": {
+        "cause": null,
+        "finding": null,
+        "penalty": null,
+        "rectification": {
+          "text": "据蓝鲸新闻报道，在该消息发出不久后，鸿茅多个线上官方店铺紧急下架了商品链接，其中抖音平台的鸿茅官方旗舰店原有鸿茅药酒、鸿茅壮骨膏等4个商品链接，16时30分左右，该店铺突然清空。",
+          "source_span": "据蓝鲸新闻报道，在该消息发出不久后，鸿茅多个线上官方店铺紧急下架了商品链接，其中抖音平台的鸿茅官方旗舰店原有鸿茅药酒、鸿茅壮骨膏等4个商品链接，16时30分左右，该店铺突然清空。",
+          "span_verified": true
+        },
+        "result": null,
+        "impact": null,
+        "dates": [
+          {
+            "text": "12月29日",
+            "source_span": "12月29日",
+            "span_verified": true
+          }
+        ]
+      },
+      "brief": "据蓝鲸新闻报道，在该消息发出不久后，鸿茅多个线上官方店铺紧急下架了商品链接，其中抖音平台的鸿茅官方旗舰店原有鸿茅药酒、鸿茅壮骨膏等4个商品链接，16时30分左右，该店铺突然清空。",
+      "full_text_len": 274
+    },
+    {
+      "item_id": "it-fb754debf5a8",
+      "event_id": "ev-0dfda9a5eea5",
+      "group_id": "g-64ae8b5e",
+      "final_html_anchor": "#h01",
+      "title": "浓眉加盟勇士",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "抖音",
+          "source_type": "topic",
+          "url": "https://www.douyin.com/hot/2844498",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "浓眉加盟勇士！4换1交易达成，告别格林，勇士为库里加码冲冠",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=69213e6dfdbfcc5d834276c0a4493c5e6202fe9365381350ca38d396d2480e2fJmltdHM9MTc5ODU4ODgwMA&ptn=3&ver=2&hsh=4&fclid=0c240782-6b0c-6584-0434-1fbd6a7a6484&u=a1aHR0cHM6Ly9uZXdzLnFxLmNvbS9yYWluL2EvMjAyNjEyMzBBMDM1VzUwMA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "浓眉加盟勇士 - 抖音热榜 - 抖音",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=190d5723ef82ed7824be1f476dff391073df0ae9f0a32ec022c5c59373a40109JmltdHM9MTc5ODU4ODgwMA&ptn=3&ver=2&hsh=4&fclid=0c240782-6b0c-6584-0434-1fbd6a7a6484&u=a1aHR0cHM6Ly93d3cuZG91eWluLmNvbS9ob3QvMjg0NDQ5OA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "专题·浓眉加盟勇士联手库里 - 腾讯新闻",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=57031f77bca085b7703aa61eb8d4c91ec1e00b4d5af2d1b86d03f57013f7b5a6JmltdHM9MTc5ODU4ODgwMA&ptn=3&ver=2&hsh=4&fclid=0c240782-6b0c-6584-0434-1fbd6a7a6484&u=a1aHR0cHM6Ly92aWV3LmluZXdzLnFxLmNvbS9hL1VUUjIwMjYxMjMwMDU3OTI0MDA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "重回争冠行列？浓眉正式加盟金州勇士！_哔哩哔哩_bilibili",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=20992bd420fbd6a0ce5be3fff31c17adea484c657491413489314d560a485809JmltdHM9MTc5ODU4ODgwMA&ptn=3&ver=2&hsh=4&fclid=0c240782-6b0c-6584-0434-1fbd6a7a6484&u=a1aHR0cHM6Ly93d3cuYmlsaWJpbGkuY29tL3ZpZGVvL0JWMWl3Mnp6TUVtNS8&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "重磅交易！浓眉加盟勇士，联手库里_凤凰网",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=6026bdbf7b74a36f81284432b18cbb4f6974a83d0d731128c34ee39f69d95f96JmltdHM9MTc5ODU4ODgwMA&ptn=3&ver=2&hsh=4&fclid=0c240782-6b0c-6584-0434-1fbd6a7a6484&u=a1aHR0cHM6Ly9zcG9ydHMuaWZlbmcuY29tL2MvOHpHUUlLWUNZRUw&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "12月30日：浓眉加盟勇士，格林去奇才，三巨头诞生，这笔交易诞生3 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=c899be0a621dff7265ceceddde16ff032d2284d15fb66dfca2c9b1ce514ce0d5JmltdHM9MTc5ODU4ODgwMA&ptn=3&ver=2&hsh=4&fclid=0c240782-6b0c-6584-0434-1fbd6a7a6484&u=a1aHR0cHM6Ly93d3cuc29odS5jb20vYS8xMTIxNjQwMDE4XzEyMjMxMTIyMQ&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:52",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:52",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-53"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：浓眉加盟勇士｜来源：抖音（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-1598eaa366a6",
+      "event_id": "ev-ac749f420e06",
+      "group_id": "g-de864caf",
+      "final_html_anchor": "#h02",
+      "title": "投喂孤独症老同学的摊主涨粉40余万",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "百度热搜",
+          "source_type": "topic",
+          "url": "https://www.baidu.com/s?wd=%E6%8A%95%E5%96%82%E5%AD%A4%E7%8B%AC%E7%97%87%E8%80%81%E5%90%8C%E5%AD%A6%E7%9A%84%E6%91%8A%E4%B8%BB%E6%B6%A8%E7%B2%8940%E4%BD%99%E4%B8%87",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "后续！投喂孤独症老同学的摊主涨粉40余万，网友：这才是正能量！_ …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=191430b5599eab756ee7b646c2515722ab0a23de110d3d02f016256f62a2b726JmltdHM9MTc5ODU4ODgwMA&ptn=3&ver=2&hsh=4&fclid=26584acf-b27b-619a-0780-52f0b3df602f&u=a1aHR0cHM6Ly93d3cuc29odS5jb20vYS8xMTIxODEyOTU3XzEyMTk3NzgyNw&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "投喂孤独症老同学的摊主温暖全网涨粉40余万_新闻频道_中华网",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=91c13c17f07fa8b61f33747d817e084c3800852613780fb5dff81ecbb8582e1bJmltdHM9MTc5ODU4ODgwMA&ptn=3&ver=2&hsh=4&fclid=26584acf-b27b-619a-0780-52f0b3df602f&u=a1aHR0cHM6Ly9uZXdzLmNoaW5hLmNvbS9zb2NpYWxnZC8xMDAwMDE2OS8yMDI2MTIzMC81MDEwMjg5OC5odG1s&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "河北承德煎饼摊主投喂孤独症老同学，两个月涨粉40余万",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=44e196c2adffb0c71d71bfa49fd0c297e2d48ff3092286e613e3c457dcb725beJmltdHM9MTc5ODU4ODgwMA&ptn=3&ver=2&hsh=4&fclid=26584acf-b27b-619a-0780-52f0b3df602f&u=a1aHR0cHM6Ly9uZXdzLnFxLmNvbS9yYWluL2EvMjAyNjEyMzBWMDZYWFUwMA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "“我给你烙饼吃”，河北煎饼摊主投喂孤独症老同学刷屏全网，摊主拒收 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=2420ccc53ea592608208fab73822000f89c8bdf5ecce47512b1dfe8469e1e3a6JmltdHM9MTc5ODU4ODgwMA&ptn=3&ver=2&hsh=4&fclid=26584acf-b27b-619a-0780-52f0b3df602f&u=a1aHR0cHM6Ly9uZXdzLnFxLmNvbS9yYWluL2EvMjAyNjEyMjdWMEVYNFAwMA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "#媒体原创 河北煎饼摊主投喂孤独症老同学刷屏，风芒新闻对话摊主小言 她回应网上舆论，涨粉40余万 是她与网友的 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=4a737a4d1eeddd7397b245d48f996988786a1a5237b1b11052a66f7a59bc894cJmltdHM9MTc5ODU4ODgwMA&ptn=3&ver=2&hsh=4&fclid=26584acf-b27b-619a-0780-52f0b3df602f&u=a1aHR0cHM6Ly93d3cuZG91eWluLmNvbS92aWRlby83NzI0ODk4OTkyMDE4MDMzOTYw&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "煎饼摊主认出20多年未见，患有孤独症的小学同学，悄悄帮扶了一年多 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=cb9f816f71083368a764adbf9ce74cab825c95a36f52a98837ff6aa1eabde83bJmltdHM9MTc5ODU4ODgwMA&ptn=3&ver=2&hsh=4&fclid=26584acf-b27b-619a-0780-52f0b3df602f&u=a1aHR0cHM6Ly93d3cuZG91eWluLmNvbS92aWRlby83NzIzMTczMTA0ODg0ODI5NDY2&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:52",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:52",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-53"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：投喂孤独症老同学的摊主涨粉40余万｜来源：百度热搜（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-7e721ecca46e",
+      "event_id": "ev-610ff8240762",
+      "group_id": "g-bd81d422",
+      "final_html_anchor": "#h03",
+      "title": "印度女摊主走红后频遭男子骚扰",
+      "source_type": "topic",
+      "evidence_status": "no_candidate",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "微博",
+          "source_type": "topic",
+          "url": "https://s.weibo.com/weibo?q=%23%E5%8D%B0%E5%BA%A6%E5%A5%B3%E6%91%8A%E4%B8%BB%E8%B5%B0%E7%BA%A2%E5%90%8E%E9%A2%91%E9%81%AD%E7%94%B7%E5%AD%90%E9%AA%9A%E6%89%B0%23",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:52",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:52",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-53"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：印度女摊主走红后频遭男子骚扰｜来源：微博（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-2bfd45fc1c99",
+      "event_id": "ev-0f4a250370eb",
+      "group_id": "g-bd81d422",
+      "final_html_anchor": "#h04",
+      "title": "小蛋糕才是糕手跨年硬通货",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "抖音",
+          "source_type": "topic",
+          "url": "https://www.douyin.com/hot/2843597",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "小蛋糕才是糕手跨年硬通货 - 抖音热榜 - 抖音",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=0be06386099f2c8de686fb495d56051fca91cb636af686b822338ae6b7d1a717JmltdHM9MTc5ODU4ODgwMA&ptn=3&ver=2&hsh=4&fclid=38ffb2aa-ba52-6f3c-03bb-aa95bb136e5f&u=a1aHR0cHM6Ly93d3cuZG91eWluLmNvbS9ob3QvMjg0MzU5Nw&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "小蛋糕才是糕手跨年硬通货 #抖音热点记忆2026 当你遇到一个强势的 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=7deb605cf5a10b25e07503d5995875a96e2f91a8c8df9622e46b5c84f6955c83JmltdHM9MTc5ODU4ODgwMA&ptn=3&ver=2&hsh=4&fclid=38ffb2aa-ba52-6f3c-03bb-aa95bb136e5f&u=a1aHR0cHM6Ly93d3cueW91dHViZS5jb20vc2hvcnRzLzZsaEtQU1FQdlZj&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "小蛋糕才是糕手跨年硬通货｜2026-12-29热搜追踪 · ranking.is · ranking.is",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=31d77f56bf4414094dde35359b85f59799dedeaea36f43a166105e98c15641e1JmltdHM9MTc5ODU4ODgwMA&ptn=3&ver=2&hsh=4&fclid=38ffb2aa-ba52-6f3c-03bb-aa95bb136e5f&u=a1aHR0cHM6Ly9yYW5raW5nLmlzL2NoaW5hLXB1bHNlL3RvcGljLzIwMjYtMTItMjktMTI0Y2VlNzFkMy8&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "小蛋糕才是糕手跨年硬通货 · 热点详情 · 耀具宝应有尽有",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=80d10ee2a75b868cd50947b22ad32487c5ac89a188f50b8bb4712c155e42eb99JmltdHM9MTc5ODU4ODgwMA&ptn=3&ver=2&hsh=4&fclid=38ffb2aa-ba52-6f3c-03bb-aa95bb136e5f&u=a1aHR0cHM6Ly93d3cueWFvYnVmZWkuY29tL3JhZGFyL2l0ZW0ucGhwP3BsYXRmb3JtPWRvdXlpbiZraW5kPWhvdCZpZD0yNjkxMzk&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "小蛋糕才是糕手跨年硬通货 的搜索结果 - X排行",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=4500c86481f31f1831e00e4544744d1aa971d7c7d1591aa91c95df6ddedd1cd3JmltdHM9MTc5ODU4ODgwMA&ptn=3&ver=2&hsh=4&fclid=38ffb2aa-ba52-6f3c-03bb-aa95bb136e5f&u=a1aHR0cHM6Ly94cGFpaGFuZy5jb20vc2VhcmNoP3NlYXJjaD0lRTUlQjAlOEYlRTglOUIlOEIlRTclQjMlOTUlRTYlODklOEQlRTYlOTglQUYlRTclQjMlOTUlRTYlODklOEIlRTglQjclQTglRTUlQjklQjQlRTclQTElQUMlRTklODAlOUElRTglQjQlQTc&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "跨年蛋糕_哔哩哔哩_bilibili",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=04e6e4cf17c94102cc735d5efe1b1bd5af2f747c210adbd187c6ee60019f05a4JmltdHM9MTc5ODU4ODgwMA&ptn=3&ver=2&hsh=4&fclid=38ffb2aa-ba52-6f3c-03bb-aa95bb136e5f&u=a1aHR0cHM6Ly93d3cuYmlsaWJpbGkuY29tL3ZpZGVvL0JWMXlmQmtCNEVrUi8&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:52",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:52",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-53"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：小蛋糕才是糕手跨年硬通货｜来源：抖音（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-ce5eea1ff4fb",
+      "event_id": "ev-09ede7a6601f",
+      "group_id": "g-4a7f0aa0",
+      "final_html_anchor": "#s02",
+      "title": "从“吃不起”到“吃不下”，美国餐饮破产潮持续扩散",
+      "source_type": "media",
+      "evidence_status": "verified",
+      "risk_flags": [
+        "食品安全"
+      ],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "凤凰网",
+          "source_type": "media",
+          "url": "https://news.ifeng.com/c/8zH1ovyagrK",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only",
+          "selected": true
+        },
+        {
+          "role": "evidence",
+          "source_name": "凤凰网",
+          "source_type": "media",
+          "url": "https://news.ifeng.com/c/8zH1ovyagrK",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "media_domain",
+          "body_fetched": true,
+          "source_verified": true,
+          "selected": true
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:52",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:52",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-53"
+      },
+      "key_facts": {
+        "cause": null,
+        "finding": null,
+        "penalty": null,
+        "rectification": null,
+        "result": {
+          "text": "餐厅的租金、管理人员工资和利息大多是刚性的，假设一家门店的净利润率是8%，一旦销售额下降5%，按每少1元收入损失0.6元利润计算，原来每100元销售对应的8元利润就会骤降至5元，利润缩水近四成。",
+          "source_span": "餐厅的租金、管理人员工资和利息大多是刚性的，假设一家门店的净利润率是8%，一旦销售额下降5%，按每少1元收入损失0.6元利润计算，原来每100元销售对应的8元利润就会骤降至5元，利润缩水近四成。",
+          "span_verified": true
+        },
+        "impact": {
+          "text": "从温蒂汉堡（Wendy’s）、Outback Steakhouse 到赛百味（Subway），众多知名品牌的加盟商相继进入破产程序，数百家门店受到波及。",
+          "source_span": "从温蒂汉堡（Wendy’s）、Outback Steakhouse 到赛百味（Subway），众多知名品牌的加盟商相继进入破产程序，数百家门店受到波及。",
+          "span_verified": true
+        },
+        "dates": [
+          {
+            "text": "12月9日",
+            "source_span": "12月9日",
+            "span_verified": true
+          },
+          {
+            "text": "2026年9月27日",
+            "source_span": "2026年9月27日",
+            "span_verified": true
+          }
+        ]
+      },
+      "brief": "餐厅的租金、管理人员工资和利息大多是刚性的，假设一家门店的净利润率是8%，一旦销售额下降5%，按每少1元收入损失0.6元利润计算，原来每100元销售对应的8元利润就会骤降至5元，利润缩水近四成。",
+      "full_text_len": 2876
+    },
+    {
+      "item_id": "it-21806bb276ee",
+      "event_id": "ev-ef4c3142346a",
+      "group_id": "g-4a7f0aa0",
+      "final_html_anchor": "#h05",
+      "title": "新人在海底捞花2.2万办40桌婚宴",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "今日头条",
+          "source_type": "topic",
+          "url": "https://www.toutiao.com/trending/7722079876047700518/",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "海底捞办40桌婚宴花费2.2万，新人：办完后升级黑海会员，还享商场V…",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=4d74b851f345721db56f640710c71261d34ea61d2c9cbdf804d32b2cb36d6f14JmltdHM9MTc5ODU4ODgwMA&ptn=3&ver=2&hsh=4&fclid=39c154e5-ab15-65d0-0665-4cdaaab164d8&u=a1aHR0cHM6Ly9uZXdzLnFxLmNvbS9yYWluL2EvMjAyNjEyMjlBMEcyTTEwMA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "新人在海底捞花2.2万办40桌婚宴 创新方式获认可",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=aca55b865df73c8a21594b8c27e96fe1addfed8aac4ab94d0c2f64a7bbf2b130JmltdHM9MTc5ODU4ODgwMA&ptn=3&ver=2&hsh=4&fclid=39c154e5-ab15-65d0-0665-4cdaaab164d8&u=a1aHR0cHM6Ly9uZXdzLmNoaW5hLmNvbS9zb2NpYWxnZC8xMDAwMDE2OS8yMDI2MTIzMC81MDEwMTgxMy5odG1s&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "40桌婚宴只花2.2万元！新人在海底捞办酒，还升级黑海会员和商场金卡",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=a6f556bb3da2e7b4f513f494d9119273862bd52003833e8806dfc41b4b2c3b03JmltdHM9MTc5ODU4ODgwMA&ptn=3&ver=2&hsh=4&fclid=39c154e5-ab15-65d0-0665-4cdaaab164d8&u=a1aHR0cHM6Ly9uZXdzLnFxLmNvbS9yYWluL2EvMjAyNjEyMzBWMDVORVQwMA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "新人在海底捞办40桌婚宴花2.2万元，火锅婚宴是新潮还是将就？你怎 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=35ea8f8f446cf74b529ca7ffee58bc8999571800971645afd329994b655e2d0dJmltdHM9MTc5ODU4ODgwMA&ptn=3&ver=2&hsh=4&fclid=39c154e5-ab15-65d0-0665-4cdaaab164d8&u=a1aHR0cHM6Ly9zaWNodWFuLnNjb2wuY29tLmNuL2dneHcvMjAyNjEyLzgzMzgzODEwLmh0bWw&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "山东临沂新人花2.2万在海底捞办40桌婚宴，209位宾客到场",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=3663b93616bc990f46cd40ca8dec2cbb6c0d9d8287401d623cf1ac5f7ac47258JmltdHM9MTc5ODU4ODgwMA&ptn=3&ver=2&hsh=4&fclid=39c154e5-ab15-65d0-0665-4cdaaab164d8&u=a1aHR0cHM6Ly93d3cuc29odS5jb20vYS8xMTIxODM2NzE1XzEyMDAwMTM0OQ&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "海底捞办40桌婚宴花费2.2万，新人：办完后升级黑海会员，还享商场V…",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=0a016e6b9813f3406acf6a1b5ac83c0364df1f1f06a2afd95d57a68805bac35cJmltdHM9MTc5ODU4ODgwMA&ptn=3&ver=2&hsh=4&fclid=39c154e5-ab15-65d0-0665-4cdaaab164d8&u=a1aHR0cHM6Ly93d3cuMTYzLmNvbS9keS9hcnRpY2xlL0xGQkdVVDhOMDU1NjFHMEQuaHRtbA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:52",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:52",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-53"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：新人在海底捞花2.2万办40桌婚宴｜来源：今日头条（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-24455a7325ca",
+      "event_id": "ev-84b0ec1a63f2",
+      "group_id": "g-4a7f0aa0",
+      "final_html_anchor": "#h06",
+      "title": "你能接受参加火锅婚宴吗",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "百度热搜",
+          "source_type": "topic",
+          "url": "https://www.baidu.com/s?wd=%E4%BD%A0%E8%83%BD%E6%8E%A5%E5%8F%97%E5%8F%82%E5%8A%A0%E7%81%AB%E9%94%85%E5%A9%9A%E5%AE%B4%E5%90%97",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "你能接受参加火锅婚宴吗？ - 知乎",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=0a05047329c9a9ab0c57f9ff86c335e3ab2569a67e7bddd3ef92dd098213bb89JmltdHM9MTc5ODU4ODgwMA&ptn=3&ver=2&hsh=4&fclid=39e178fc-75b1-6766-20de-60c374446641&u=a1aHR0cHM6Ly93d3cuemhpaHUuY29tL3F1ZXN0aW9uLzIxMjE2MDQ2NjE2MDIwMTM1OTM&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "新娘回应在海底捞花2万多办40桌婚宴，你能接受平价婚宴吗？",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=ae23a647d6e7451a9bdd21b7f7a31c8a24a45dbb7b3b62bb77cd85bb8ce46212JmltdHM9MTc5ODU4ODgwMA&ptn=3&ver=2&hsh=4&fclid=39e178fc-75b1-6766-20de-60c374446641&u=a1aHR0cHM6Ly93d3cuc29odS5jb20vYS8xMTIxNzQxOTM3XzEyMzA2MzE1MQ&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "你能接受参加火锅婚宴吗 近日，山东临沂一对新人在海底捞办婚宴，约40桌宴席接待209位客人，共计花费2.2万余元。你能接受参加火锅婚宴吗…",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=1b09274a264cb3158dce3d7e5c8010eca21116be61eb07224c546e94e0fdd94fJmltdHM9MTc5ODU4ODgwMA&ptn=3&ver=2&hsh=4&fclid=39e178fc-75b1-6766-20de-60c374446641&u=a1aHR0cHM6Ly93d3cuZG91eWluLmNvbS92aWRlby83NzI1MDAwNjI2NDkyNDQzOTMx&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "你能接受参加火锅婚宴吗｜2026-12-30热搜追踪 · ranking.is · ranking.is",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=1650d4934c00beb9d3c9329aa4df28ac8d8bd789a8a3794f1b5b81df164c3290JmltdHM9MTc5ODU4ODgwMA&ptn=3&ver=2&hsh=4&fclid=39e178fc-75b1-6766-20de-60c374446641&u=a1aHR0cHM6Ly9yYW5raW5nLmlzL2NoaW5hLXB1bHNlL3RvcGljLzIwMjYtMTItMzAtNTBlYjk0YmJmNC8&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "昆明一对新人花2万元在海底捞办“火锅婚礼” ，公交车接亲，200多宾 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=b4cab772a29e34a4571a72ed80fd46289eb47de9bfc816f9f8e9ec5f3d55a832JmltdHM9MTc5ODU4ODgwMA&ptn=3&ver=2&hsh=4&fclid=39e178fc-75b1-6766-20de-60c374446641&u=a1aHR0cHM6Ly93d3cudGhlcGFwZXIuY24vbmV3c0RldGFpbF9mb3J3YXJkXzM0NjY5MDE3&ntb=1",
+          "published_at": {
+            "value": "2026年12月10日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "你能接受参加火锅婚宴吗_手机新浪搜索",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=035844059e31bf1ec88796ecb1745ef1b568537afd3aee3a7d70d0d7f1afda09JmltdHM9MTc5ODU4ODgwMA&ptn=3&ver=2&hsh=4&fclid=39e178fc-75b1-6766-20de-60c374446641&u=a1aHR0cHM6Ly9zby5zaW5hLmNuL3NlYXJjaC9saXN0LmQuaHRtbD9rZXl3b3JkPSVFNCVCRCVBMCVFOCU4MyVCRCVFNiU4RSVBNSVFNSU4RiU5NyVFNSU4RiU4MiVFNSU4QSVBMCVFNyU4MSVBQiVFOSU5NCU4NSVFNSVBOSU5QSVFNSVBRSVCNCVFNSU5MCU5Nw&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:52",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:52",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-53"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：你能接受参加火锅婚宴吗｜来源：百度热搜（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-313e90b2fd26",
+      "event_id": "ev-bfdf947a79d9",
+      "group_id": "g-1aa9726f",
+      "final_html_anchor": "#s03",
+      "title": "因“拼好饭”“爆品团”业务违规，美团、淘宝闪购各被罚 200 万元",
+      "source_type": "media",
+      "evidence_status": "verified",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "IT之家",
+          "source_type": "media",
+          "url": "https://www.ithome.com/1/049/812.htm",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only",
+          "selected": true
+        },
+        {
+          "role": "evidence",
+          "source_name": "IT之家",
+          "source_type": "media",
+          "url": "https://www.ithome.com/1/049/812.htm",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "media_domain",
+          "body_fetched": true,
+          "source_verified": true,
+          "selected": true
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:52",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:52",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-53"
+      },
+      "key_facts": {
+        "cause": null,
+        "finding": null,
+        "penalty": {
+          "text": "IT之家注意到，处罚事由显示，当事人多次收到平台内商家被强制参加“拼好饭”活动的投诉举报，未对该情况予以核查处置，亦未建立系统性排查整改机制，且未经商户授权擅自开通“拼好饭”业务的情形持续存在。",
+          "source_span": "IT之家注意到，处罚事由显示，当事人多次收到平台内商家被强制参加“拼好饭”活动的投诉举报，未对该情况予以核查处置，亦未建立系统性排查整改机制，且未经商户授权擅自开通“拼好饭”业务的情形持续存在。",
+          "span_verified": true
+        },
+        "rectification": {
+          "text": "IT之家注意到，处罚事由显示，当事人多次收到平台内商家被强制参加“拼好饭”活动的投诉举报，未对该情况予以核查处置，亦未建立系统性排查整改机制，且未经商户授权擅自开通“拼好饭”业务的情形持续存在。",
+          "source_span": "IT之家注意到，处罚事由显示，当事人多次收到平台内商家被强制参加“拼好饭”活动的投诉举报，未对该情况予以核查处置，亦未建立系统性排查整改机制，且未经商户授权擅自开通“拼好饭”业务的情形持续存在。",
+          "span_verified": true
+        },
+        "result": null,
+        "impact": null,
+        "dates": []
+      },
+      "brief": "IT之家注意到，处罚事由显示，当事人多次收到平台内商家被强制参加“拼好饭”活动的投诉举报，未对该情况予以核查处置，亦未建立系统性排查整改机制，且未经商户授权擅自开通“拼好饭”业务的情形持续存在。",
+      "full_text_len": 561
+    },
+    {
+      "item_id": "it-2836cb560091",
+      "event_id": "ev-ebbe76a4d927",
+      "group_id": "g-5ef132a5",
+      "final_html_anchor": "#h07",
+      "title": "过年气氛组炒货已就位",
+      "source_type": "topic",
+      "evidence_status": "no_candidate",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "抖音",
+          "source_type": "topic",
+          "url": "https://www.douyin.com/hot/2845545",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:52",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:52",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-53"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：过年气氛组炒货已就位｜来源：抖音（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-21271c29de45",
+      "event_id": "ev-531e0cbbb0cf",
+      "group_id": "g-4f3de2ae",
+      "final_html_anchor": "#s04",
+      "title": "抖音电商：2026年智能眼镜成交额同比增长456% 耐消成交额中国货品牌贡献超过80%",
+      "source_type": "media",
+      "evidence_status": "verified",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "金十数据",
+          "source_type": "media",
+          "url": "https://flash.jin10.com/detail/20261230160958113800",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only",
+          "selected": true
+        },
+        {
+          "role": "evidence",
+          "source_name": "金十数据",
+          "source_type": "media",
+          "url": "https://flash.jin10.com/detail/20261230160958113800",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "media_domain",
+          "body_fetched": true,
+          "source_verified": true,
+          "selected": true
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "12月30日",
+          "source": "full_text",
+          "verification_status": "auto_extracted"
+        },
+        "published_at": {
+          "value": "12月30日",
+          "source": "full_text",
+          "verification_status": "auto_extracted"
+        },
+        "announced_at": {
+          "value": "12月30日",
+          "source": "full_text",
+          "verification_status": "auto_extracted"
+        },
+        "discovery_time": {
+          "value": "16:52",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:52",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-53"
+      },
+      "key_facts": {
+        "cause": null,
+        "finding": null,
+        "penalty": null,
+        "rectification": null,
+        "result": null,
+        "impact": null,
+        "dates": [
+          {
+            "text": "12月30日",
+            "source_span": "12月30日",
+            "span_verified": true
+          }
+        ]
+      },
+      "brief": "【抖音电商：2026年智能眼镜成交额同比增长456% 耐消成交额中国货品牌贡献超过80%】金十数据12月30日讯，抖音电商发布《2026抖音电商数据报告》。数据显示，2026年，粉丝量在100万以下的中小达人贡献了达人带货成交额的近85%。超过124万名达人的带货成交额同比增长100%，其中超97万名达人增幅达到200%以上。商家端，新老商家的成交规模均有所扩大。在耐用消费品成交额中，国货品牌贡献了超过80%的成交额，超460个国货耐消品牌成交额同比增长100%。",
+      "full_text_len": 234
+    },
+    {
+      "item_id": "it-e89036ff83e3",
+      "event_id": "ev-1ada55d49820",
+      "group_id": "g-4f3de2ae",
+      "final_html_anchor": "#h08",
+      "title": "明年哪些消费能享“国补”",
+      "source_type": "topic",
+      "evidence_status": "no_candidate",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "抖音",
+          "source_type": "topic",
+          "url": "https://www.douyin.com/hot/2844333",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:52",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:52",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-53"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：明年哪些消费能享“国补”｜来源：抖音（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-2a34683e4972",
+      "event_id": "ev-4fbb336b2440",
+      "group_id": "g-4f3de2ae",
+      "final_html_anchor": "#h09",
+      "title": "2027年手机国补正式退出",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "抖音",
+          "source_type": "topic",
+          "url": "https://www.douyin.com/hot/2845098",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "2027年手机国补正式退出：补贴接力棒交至厂商与地方",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=571c75b35a6a069b739ce041f2c058471a579fda587920e6f43d31ffcd0490e4JmltdHM9MTc5ODU4ODgwMA&ptn=3&ver=2&hsh=4&fclid=174c48a3-8017-685d-3fbc-509c81c769b6&u=a1aHR0cHM6Ly9uZXdzLnFxLmNvbS9yYWluL2EvMjAyNjEyMjlBMElESlgwMA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "手机国补退出全国统一支持范围，2027年手机市场承压",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=d0d0bcf254ba49ec6efeb9e5753c0a2875e0edbf73b7b16bc2e33ea99515f379JmltdHM9MTc5ODU4ODgwMA&ptn=3&ver=2&hsh=4&fclid=174c48a3-8017-685d-3fbc-509c81c769b6&u=a1aHR0cHM6Ly93d3cueWljYWkuY29tL25ld3MvMTAzNTEyNTI0Lmh0bWw&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "明年冰箱电视手机燃油车退出国补，2027年手机国补正式退出",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=48a3a04c23e0e3e7a57d8385fa9c2d399bf1a747389dc7eaad9c0050587146e3JmltdHM9MTc5ODU4ODgwMA&ptn=3&ver=2&hsh=4&fclid=174c48a3-8017-685d-3fbc-509c81c769b6&u=a1aHR0cHM6Ly9jai5zaW5hLmNvbS5jbi9hcnRpY2xlcy92aWV3LzE2NDIwODgyNzcvNjFlMDQ3NTUwNDAwMmFhamw&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "2027年手机国补正式退出：补贴接力棒交至厂商与地方",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=e0fde6d0efe0c1100f37ccf3fb2dfe3ff4cb296f4106ad88c11cf983d469b8e0JmltdHM9MTc5ODU4ODgwMA&ptn=3&ver=2&hsh=4&fclid=174c48a3-8017-685d-3fbc-509c81c769b6&u=a1aHR0cHM6Ly93d3cuc29odS5jb20vYS8xMTIxNTUyMDUwXzEyMTIwNzk2NQ&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "手机、家电为何退出2027年国补范围？相关人士回应：要把有限资金 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=b4fc87df04f65a61597b2dd435c248ff87dc877a929ee033b9fc9948bd6a1257JmltdHM9MTc5ODU4ODgwMA&ptn=3&ver=2&hsh=4&fclid=174c48a3-8017-685d-3fbc-509c81c769b6&u=a1aHR0cHM6Ly9maW5hbmNlLnNpbmEuY29tLmNuL3RlY2gvcm9sbC8yMDI2LTEyLTI5L2RvYy1pbmtmdm50ZTE3MTE5MTQuc2h0bWw&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "2027年手机国补退出！深圳继续发补贴：6000元以上手机补500元_新 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=6d7c824ba332b9a3f98e71361b9403ed260cbffde160acbfc63ccaa6470bf509JmltdHM9MTc5ODU4ODgwMA&ptn=3&ver=2&hsh=4&fclid=174c48a3-8017-685d-3fbc-509c81c769b6&u=a1aHR0cHM6Ly9maW5hbmNlLnNpbmEuY29tLmNuL3RlY2gvcm9sbC8yMDI2LTEyLTI5L2RvYy1pbmtmdm5zeTU0ODg2MjUuc2h0bWw&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "alt",
+          "source_name": "抖音",
+          "source_type": "topic",
+          "url": "https://www.douyin.com/hot/2845360",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:52",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:52",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-53"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：2027年手机国补正式退出｜来源：抖音（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-dd3a922bc0a3",
+      "event_id": "ev-295074544e08",
+      "group_id": "g-4f3de2ae",
+      "final_html_anchor": "#h10",
+      "title": "2027 年数码国补退出，会对数码消费市场产生怎样的影响？",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "知乎",
+          "source_type": "topic",
+          "url": "https://www.zhihu.com/question/2121358134929273312",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "2027年手机国补正式退出：补贴接力棒交至厂商与地方",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=d535705ce58a5493fcf67917d320edce9cba1efbe5bb4d203347f6ce35d0c3e8JmltdHM9MTc5ODU4ODgwMA&ptn=3&ver=2&hsh=4&fclid=1b76245e-3a8f-6dd8-28d6-3c613b2e6c36&u=a1aHR0cHM6Ly9uZXdzLnFxLmNvbS9yYWluL2EvMjAyNjEyMjlBMElESlgwMA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "消息称2027年国补将调整，家电数码换新补贴或年底结束",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=1942e704d68ed18731a7ad2236d697a640a2d694e87faf7aa80dd4073c2c3ec9JmltdHM9MTc5ODU4ODgwMA&ptn=3&ver=2&hsh=4&fclid=1b76245e-3a8f-6dd8-28d6-3c613b2e6c36&u=a1aHR0cHM6Ly9uZXdzLnFxLmNvbS9yYWluL2EvMjAyNjEyMDJBMDgzSlYwMA&ntb=1",
+          "published_at": {
+            "value": "2026年12月2日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "2027 年数码国补退出，会对数码消费市场产生怎样的影响？",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=75ef6f5bfab6a740d88f7e0fba40c0c845018f612cc9007be813c1fb83686bc7JmltdHM9MTc5ODU4ODgwMA&ptn=3&ver=2&hsh=4&fclid=1b76245e-3a8f-6dd8-28d6-3c613b2e6c36&u=a1aHR0cHM6Ly93d3cuemhpaHUuY29tL3F1ZXN0aW9uLzIxMjEzNTgxMzQ5MjkyNzMzMTI&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "手机国补退出全国统一支持范围，2027年手机市场承压",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=9ce2b19c5e42fbe4b5b19f6334f6e7596f25605f67f931ebc5c0b28054fed9d7JmltdHM9MTc5ODU4ODgwMA&ptn=3&ver=2&hsh=4&fclid=1b76245e-3a8f-6dd8-28d6-3c613b2e6c36&u=a1aHR0cHM6Ly9maW5hbmNlLnNpbmEuY29tLmNuL3JvbGwvMjAyNi0xMi0yOS9kb2MtaW5rZnZudGUxNjk0MTQ5LnNodG1s&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "2027年国补最全解读：买手机的抓紧，买车的再等等",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=b5460c80079ac4001df11ab33badca6caabb077426507e83975b96083790e916JmltdHM9MTc5ODU4ODgwMA&ptn=3&ver=2&hsh=4&fclid=1b76245e-3a8f-6dd8-28d6-3c613b2e6c36&u=a1aHR0cHM6Ly93d3cuaHV4aXUuY29tL2FydGljbGUvNDkxODIyNC5odG1s&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "2027年电脑数码国补将取消？多平台客服回应_新浪财经_新浪网",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=0b9db4b807049285065443df318957be9a1a29afb2363440ebb8ab90719d7fc0JmltdHM9MTc5ODU4ODgwMA&ptn=3&ver=2&hsh=4&fclid=1b76245e-3a8f-6dd8-28d6-3c613b2e6c36&u=a1aHR0cHM6Ly9maW5hbmNlLnNpbmEuY29tLmNuL3dtLzIwMjYtMTItMDIvZG9jLWlua2F0bWZrOTQyMzUwNC5zaHRtbA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:52",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:52",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-53"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：2027 年数码国补退出，会对数码消费市场产生怎样的影响？｜来源：知乎（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    }
+  ],
+  "qa": {
+    "passed": true,
+    "summary": "通过（含材料不足提示）",
+    "evidence": {
+      "high_risk_total": 1,
+      "high_risk_unverified": [],
+      "high_risk_candidate": [],
+      "fields": {
+        "total": 14,
+        "verified": 4,
+        "candidate_only": 0,
+        "no_candidate": 3,
+        "fetch_failed": 7,
+        "body_empty": 0,
+        "title_only": 0,
+        "with_full_text": 4,
+        "time_complete": 1,
+        "source_types": {
+          "media": 4,
+          "topic": 10
+        },
+        "key_facts_total": 5,
+        "key_facts_verified": 5,
+        "event_id_coverage": 14,
+        "with_evidence_sources": 14,
+        "with_candidates": 7,
+        "with_selected": 4,
+        "source_roles": {
+          "discovery": 14,
+          "evidence": 46,
+          "alt": 1
+        },
+        "time_auto_extracted": 4,
+        "time_verified": 28,
+        "time_unknown": 38
+      },
+      "fact_repeat": [
+        {
+          "index": 0,
+          "title": "谭秦东去世消息发出不久，鸿茅药酒多个线上店铺陆续下架商品链接",
+          "fact": "据蓝鲸新闻报道，谭秦东去世消息发出不久，鸿茅多个线上官方店铺紧急下架商品链接，抖音官方旗舰店原有鸿茅",
+          "overlap": 0.83
+        }
+      ],
+      "act_blacklist_hits": []
+    }
+  },
+  "insight_placeholder_titles": []
+}
