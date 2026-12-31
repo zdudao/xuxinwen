@@ -1,0 +1,631 @@
+{
+  "date": "2026-12-31",
+  "hh_mm": "16-54",
+  "period": 191,
+  "items": [
+    {
+      "item_id": "it-957e13fe67d2",
+      "event_id": "ev-44297378bc99",
+      "group_id": "g-6becfdb0",
+      "final_html_anchor": "#h01",
+      "title": "中高端机型调价 降价幅度部分达千元",
+      "source_type": "topic",
+      "evidence_status": "no_candidate",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "百度热搜",
+          "source_type": "topic",
+          "url": "https://www.baidu.com/s?wd=%E4%B8%AD%E9%AB%98%E7%AB%AF%E6%9C%BA%E5%9E%8B%E8%B0%83%E4%BB%B7+%E9%99%8D%E4%BB%B7%E5%B9%85%E5%BA%A6%E9%83%A8%E5%88%86%E8%BE%BE%E5%8D%83%E5%85%83",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:53",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:53",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-54"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：中高端机型调价 降价幅度部分达千元｜来源：百度热搜（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-e02555697083",
+      "event_id": "ev-e19bd65d2768",
+      "group_id": "g-48368cf4",
+      "final_html_anchor": "#h02",
+      "title": "赵丽颖浪琴九年合作到期",
+      "source_type": "topic",
+      "evidence_status": "no_candidate",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "微博",
+          "source_type": "topic",
+          "url": "https://s.weibo.com/weibo?q=%E8%B5%B5%E4%B8%BD%E9%A2%96%E6%B5%AA%E7%90%B4%E4%B9%9D%E5%B9%B4%E5%90%88%E4%BD%9C%E5%88%B0%E6%9C%9F",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:53",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:53",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-54"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：赵丽颖浪琴九年合作到期｜来源：微博（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-bf1dd61b5ede",
+      "event_id": "ev-e0c1f0c9f9e5",
+      "group_id": "g-48368cf4",
+      "final_html_anchor": "#h03",
+      "title": "浪琴客服回应赵丽颖代言到期",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "微博",
+          "source_type": "topic",
+          "url": "https://s.weibo.com/weibo?q=%23%E6%B5%AA%E7%90%B4%E5%AE%A2%E6%9C%8D%E5%9B%9E%E5%BA%94%E8%B5%B5%E4%B8%BD%E9%A2%96%E4%BB%A3%E8%A8%80%E5%88%B0%E6%9C%9F%23",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "浪琴客服回应赵丽颖代言到期：已于今天友好结束，为这段商业关系画 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=636c3b9ce9afa1431945da78bede58b26e1ec1c7597263335d859423dc65de09JmltdHM9MTc5ODY3NTIwMA&ptn=3&ver=2&hsh=4&fclid=052064fd-6edc-6d59-1efe-7cbd6f8e6c62&u=a1aHR0cHM6Ly9uZXdzLmNoaW5hLmNvbS9zb2NpYWxnZC8xMDAwMDE2OS8yMDI2MTIzMS81MDEwNzkwOS5odG1s&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "浪琴客服称赵丽颖目前仍是代言人：合作持续有效，正在积极处理舆情",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=004b10ffe4c5fad375632cd3a1b22f3bd400f317f2bd3c0494212c6ffee24aaaJmltdHM9MTc5ODY3NTIwMA&ptn=3&ver=2&hsh=4&fclid=052064fd-6edc-6d59-1efe-7cbd6f8e6c62&u=a1aHR0cHM6Ly9uZXdzLnFxLmNvbS9yYWluL2EvMjAyNjEyMDZBMEJKRlYwMA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "赵丽颖9年代言被传解约，浪琴称属员工个人，官媒批灾难性公关",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=0b74b789932789bb2930305334f92a814a7c1074155ce5ce03fefb7f87836e19JmltdHM9MTc5ODY3NTIwMA&ptn=3&ver=2&hsh=4&fclid=052064fd-6edc-6d59-1efe-7cbd6f8e6c62&u=a1aHR0cHM6Ly9uZXdzLnFxLmNvbS9yYWluL2EvMjAyNjEyMTBBMERRRjMwMA&ntb=1",
+          "published_at": {
+            "value": "2026年12月10日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "浪琴为何就赵丽颖相关争议致歉？事件关键进展梳理|浪琴 (Longines)|杨紫|浪琴 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=ce4f7934e24aa51b1e0768e3dfd0d75fc714d57c0476aaaadd7731420740134cJmltdHM9MTc5ODY3NTIwMA&ptn=3&ver=2&hsh=4&fclid=052064fd-6edc-6d59-1efe-7cbd6f8e6c62&u=a1aHR0cHM6Ly9lbnQuc2luYS5jbi8yMDI2LTEyLTA3L2RldGFpbC1pbmtjZnRtaDM2ODM2NDkuZC5odG1sP3Z0PTQ&ntb=1",
+          "published_at": {
+            "value": "2026年12月7日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "浪琴客服确认赵丽颖仍是代言人，门店风波后品牌致歉",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=15829ef678956daea74278d6cb33638fda90d0e4412dfc3e1c0458cf8ee27a69JmltdHM9MTc5ODY3NTIwMA&ptn=3&ver=2&hsh=4&fclid=052064fd-6edc-6d59-1efe-7cbd6f8e6c62&u=a1aHR0cHM6Ly9lbnQuc2luYS5jbi8yMDI2LTEyLTExL2RldGFpbC1pbmtjdHF6dDUwMzA5OTAuZC5odG1sP3Z0PTQ&ntb=1",
+          "published_at": {
+            "value": "2026年12月11日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "浪琴客服坚称赵丽颖仍是代言人，工作室为何称未获正式回应？",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=c4e3a733f462e1ad73ae063a683ec929150f57a4c223128ec5bc3da9d3619fccJmltdHM9MTc5ODY3NTIwMA&ptn=3&ver=2&hsh=4&fclid=052064fd-6edc-6d59-1efe-7cbd6f8e6c62&u=a1aHR0cHM6Ly9jai5zaW5hLmNvbS5jbi9hcnRpY2xlcy92aWV3Lzc4Nzk3NzYzMjgvMWQ1YWJkODQ4MDY4MDJrbDlj&ntb=1",
+          "published_at": {
+            "value": "2026年12月6日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:53",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:53",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-54"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：浪琴客服回应赵丽颖代言到期｜来源：微博（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-533624baa2cb",
+      "event_id": "ev-1be44e6a4520",
+      "group_id": "g-48368cf4",
+      "final_html_anchor": "#s01",
+      "title": "把客户当“奶牛挤”，古驰母公司CEO道歉了",
+      "source_type": "media",
+      "evidence_status": "verified",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "凤凰网",
+          "source_type": "media",
+          "url": "https://news.ifeng.com/c/8zIeRM4atuA",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only",
+          "selected": true
+        },
+        {
+          "role": "evidence",
+          "source_name": "凤凰网",
+          "source_type": "media",
+          "url": "https://news.ifeng.com/c/8zIeRM4atuA",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "media_domain",
+          "body_fetched": true,
+          "source_verified": true,
+          "selected": true
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "12月30日",
+          "source": "full_text",
+          "verification_status": "auto_extracted"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "12月30日",
+          "source": "full_text",
+          "verification_status": "auto_extracted"
+        },
+        "discovery_time": {
+          "value": "16:53",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:53",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-54"
+      },
+      "key_facts": {
+        "cause": {
+          "text": "引发更大争议的是随后出现的“奶牛”比喻。",
+          "source_span": "引发更大争议的是随后出现的“奶牛”比喻。",
+          "span_verified": true
+        },
+        "finding": null,
+        "penalty": null,
+        "rectification": null,
+        "result": {
+          "text": "12月30日，他在个人LinkedIn账号发布视频，为12月4日古驰（Gucci）内部会议上的发言致歉，承认自己谈到客户和团队时措辞不当，没有把握好分寸。",
+          "source_span": "12月30日，他在个人LinkedIn账号发布视频，为12月4日古驰（Gucci）内部会议上的发言致歉，承认自己谈到客户和团队时措辞不当，没有把握好分寸。",
+          "span_verified": true
+        },
+        "impact": {
+          "text": "2026年第三季度，古驰贡献了集团近四成收入，它的表现直接影响集团整体走向。",
+          "source_span": "2026年第三季度，古驰贡献了集团近四成收入，它的表现直接影响集团整体走向。",
+          "span_verified": true
+        },
+        "dates": [
+          {
+            "text": "12月30日",
+            "source_span": "12月30日",
+            "span_verified": true
+          },
+          {
+            "text": "12月4日",
+            "source_span": "12月4日",
+            "span_verified": true
+          },
+          {
+            "text": "12月30日",
+            "source_span": "12月30日",
+            "span_verified": true
+          },
+          {
+            "text": "2025年9月15日",
+            "source_span": "2025年9月15日",
+            "span_verified": true
+          }
+        ]
+      },
+      "brief": "引发更大争议的是随后出现的“奶牛”比喻。12月30日，他在个人LinkedIn账号发布视频，为12月4日古驰（Gucci）内部会议上的发言致歉，承认自己谈到客户和团队时措辞不当，没有把握好分寸。",
+      "full_text_len": 1927
+    },
+    {
+      "item_id": "it-70ed2648a0fa",
+      "event_id": "ev-1dfb42cdfab3",
+      "group_id": "g-4f5870fc",
+      "final_html_anchor": "#s02",
+      "title": "外卖补贴“十条”落地！禁止长期大额补贴，不得让商家骑手承担补贴成本",
+      "source_type": "media",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "华尔街见闻",
+          "source_type": "media",
+          "url": "https://wallstreetcn.com/articles/3789237",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "alt",
+          "source_name": "澎湃新闻",
+          "source_type": "media",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34816936",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:53",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:53",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-54"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：外卖补贴“十条”落地！禁止长期大额补贴，不得让商家骑手承担补贴成本｜来源：华尔街见闻（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-60089a98bcfb",
+      "event_id": "ev-6a5976c2ad38",
+      "group_id": "g-4f5870fc",
+      "final_html_anchor": "#s03",
+      "title": "鸿茅药酒在多个电商平台“下架”“售罄”，公司网站已无法打开",
+      "source_type": "media",
+      "evidence_status": "verified",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "澎湃新闻",
+          "source_type": "media",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34815715",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only",
+          "selected": true
+        },
+        {
+          "role": "evidence",
+          "source_name": "澎湃新闻",
+          "source_type": "media",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34815715",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "media_domain",
+          "body_fetched": true,
+          "source_verified": true,
+          "selected": true
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "12月30日",
+          "source": "full_text",
+          "verification_status": "auto_extracted"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "12月29日",
+          "source": "full_text",
+          "verification_status": "auto_extracted"
+        },
+        "discovery_time": {
+          "value": "16:53",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:53",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-54"
+      },
+      "key_facts": {
+        "cause": {
+          "text": "12月29日，谭秦东妻子刘璇通过“谭秦东医生”微博发布讣告称，2026年12月上旬，秦东因心衰引发全身多器官衰竭，在ICU重症监护室治疗了半个多月；",
+          "source_span": "12月29日，谭秦东妻子刘璇通过“谭秦东医生”微博发布讣告称，2026年12月上旬，秦东因心衰引发全身多器官衰竭，在ICU重症监护室治疗了半个多月；",
+          "span_verified": true
+        },
+        "finding": null,
+        "penalty": null,
+        "rectification": {
+          "text": "12月30日下午，澎湃新闻记者以“鸿茅药酒”为关键词，分别在多家电商平台、社交平台和即时零售平台上进行搜索，发现页面上鸿茅药酒产品均无法购买，有店铺产品页面显示“已售罄”，也有显示“商品已经下架啦”，个别店铺则不再显示任何产品。",
+          "source_span": "12月30日下午，澎湃新闻记者以“鸿茅药酒”为关键词，分别在多家电商平台、社交平台和即时零售平台上进行搜索，发现页面上鸿茅药酒产品均无法购买，有店铺产品页面显示“已售罄”，也有显示“商品已经下架啦”，个别店铺则不再显示任何产品。",
+          "span_verified": true
+        },
+        "result": {
+          "text": "30日，澎湃新闻记者致电鸿茅药酒官微所公布的联系方式，显示“坐席繁忙”。",
+          "source_span": "30日，澎湃新闻记者致电鸿茅药酒官微所公布的联系方式，显示“坐席繁忙”。",
+          "span_verified": true
+        },
+        "impact": null,
+        "dates": [
+          {
+            "text": "12月30日",
+            "source_span": "12月30日",
+            "span_verified": true
+          },
+          {
+            "text": "12月29日",
+            "source_span": "12月29日",
+            "span_verified": true
+          },
+          {
+            "text": "2026年12月28日",
+            "source_span": "2026年12月28日",
+            "span_verified": true
+          },
+          {
+            "text": "2026年12月28日",
+            "source_span": "2026年12月28日",
+            "span_verified": true
+          }
+        ]
+      },
+      "brief": "12月29日，谭秦东妻子刘璇通过“谭秦东医生”微博发布讣告称，2026年12月上旬，秦东因心衰引发全身多器官衰竭，在ICU重症监护室治疗了半个多月；30日，澎湃新闻记者致电鸿茅药酒官微所公布的联系方式，显示“坐席繁忙”。12月30日下午，澎湃新闻记者以“鸿茅药酒”为关键词，分别在多家电商平台、社交平台和即时零售平台上进行搜索，发现页面上鸿茅药酒产品均无法购买，有店铺产品页面显示“已售罄”，也有显示“商品已经下架啦”，个别店铺则不再显示任何产品。",
+      "full_text_len": 746
+    },
+    {
+      "item_id": "it-10635204515e",
+      "event_id": "ev-9695aab4f4e2",
+      "group_id": "g-f18b1292",
+      "final_html_anchor": "#h04",
+      "title": "节前消费市场热起来了",
+      "source_type": "topic",
+      "evidence_status": "no_candidate",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "抖音",
+          "source_type": "topic",
+          "url": "https://www.douyin.com/hot/2848771",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:53",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:53",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-54"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：节前消费市场热起来了｜来源：抖音（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    }
+  ],
+  "qa": {
+    "passed": true,
+    "summary": "通过（含材料不足提示）",
+    "evidence": {
+      "high_risk_total": 0,
+      "high_risk_unverified": [],
+      "high_risk_candidate": [],
+      "fields": {
+        "total": 7,
+        "verified": 2,
+        "candidate_only": 0,
+        "no_candidate": 3,
+        "fetch_failed": 2,
+        "body_empty": 0,
+        "title_only": 0,
+        "with_full_text": 2,
+        "time_complete": 0,
+        "source_types": {
+          "topic": 4,
+          "media": 3
+        },
+        "key_facts_total": 6,
+        "key_facts_verified": 6,
+        "event_id_coverage": 7,
+        "with_evidence_sources": 7,
+        "with_candidates": 1,
+        "with_selected": 2,
+        "source_roles": {
+          "discovery": 7,
+          "evidence": 8,
+          "alt": 1
+        },
+        "time_auto_extracted": 4,
+        "time_verified": 14,
+        "time_unknown": 17
+      },
+      "fact_repeat": [],
+      "act_blacklist_hits": []
+    }
+  },
+  "insight_placeholder_titles": []
+}
