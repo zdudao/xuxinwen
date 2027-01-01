@@ -1,0 +1,1028 @@
+{
+  "date": "2027-01-01",
+  "hh_mm": "17-05",
+  "period": 192,
+  "items": [
+    {
+      "item_id": "it-45c0f90efd3d",
+      "event_id": "ev-b53a1a44321f",
+      "group_id": "g-7348a69b",
+      "final_html_anchor": "#h01",
+      "title": "上海外滩跨年夜累计客流30万人次",
+      "source_type": "topic",
+      "evidence_status": "no_candidate",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "今日头条",
+          "source_type": "topic",
+          "url": "https://www.toutiao.com/trending/7725511096346526259/",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "17:04",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "17:04",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "17-05"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：上海外滩跨年夜累计客流30万人次｜来源：今日头条（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-8b9c371f0c9e",
+      "event_id": "ev-423c4a62a01c",
+      "group_id": "g-7348a69b",
+      "final_html_anchor": "#h02",
+      "title": "SIS INT&#x27;L(00529.HK)附属与Synergy Technologies签订观塘物业一年期租赁协议",
+      "source_type": "unverified",
+      "evidence_status": "candidate_only",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "格隆汇",
+          "source_type": "unverified",
+          "url": "https://www.gelonghui.com/news/5390016",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only",
+          "selected": true
+        },
+        {
+          "role": "evidence",
+          "source_name": "格隆汇",
+          "source_type": "unverified",
+          "url": "https://www.gelonghui.com/news/5390016",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain",
+          "body_fetched": true,
+          "source_verified": false,
+          "selected": true
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "12月31日",
+          "source": "full_text",
+          "verification_status": "auto_extracted"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "17:04",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "17:04",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "17-05"
+      },
+      "key_facts": {
+        "cause": null,
+        "finding": null,
+        "penalty": null,
+        "rectification": null,
+        "result": null,
+        "impact": null,
+        "dates": [
+          {
+            "text": "12月31日",
+            "source_span": "12月31日",
+            "span_verified": true
+          },
+          {
+            "text": "2026年12月31日",
+            "source_span": "2026年12月31日",
+            "span_verified": true
+          }
+        ]
+      },
+      "brief": "格隆汇12月31日丨SIS INT'L(00529.HK)宣布，监于两份旧租约于2026年12月31日届满，业主昌万企业有限公司(公司之间接全资附属公司)已与租户Synergy Technologies (Asia) Limited就位于香港观塘鸿图道一号31楼之物业签订2027年租赁协议，并租用额外仓储空间，租期为一年。违法与不良信息举报热线:0755-86533750-821 举报邮箱:service@gelonghui.com",
+      "full_text_len": 284
+    },
+    {
+      "item_id": "it-d789b85da0a6",
+      "event_id": "ev-f49076277dc6",
+      "group_id": "g-7348a69b",
+      "final_html_anchor": "#h03",
+      "title": "中聚投资(01959.HK)与中山创世纪重续三年期物业租赁框架协议",
+      "source_type": "unverified",
+      "evidence_status": "candidate_only",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "格隆汇",
+          "source_type": "unverified",
+          "url": "https://www.gelonghui.com/news/5390014",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only",
+          "selected": true
+        },
+        {
+          "role": "evidence",
+          "source_name": "格隆汇",
+          "source_type": "unverified",
+          "url": "https://www.gelonghui.com/news/5390014",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain",
+          "body_fetched": true,
+          "source_verified": false,
+          "selected": true
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "12月31日",
+          "source": "full_text",
+          "verification_status": "auto_extracted"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "17:04",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "17:04",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "17-05"
+      },
+      "key_facts": {
+        "cause": null,
+        "finding": null,
+        "penalty": null,
+        "rectification": null,
+        "result": null,
+        "impact": null,
+        "dates": [
+          {
+            "text": "12月31日",
+            "source_span": "12月31日",
+            "span_verified": true
+          },
+          {
+            "text": "2026年12月31日",
+            "source_span": "2026年12月31日",
+            "span_verified": true
+          },
+          {
+            "text": "2027年1月1日",
+            "source_span": "2027年1月1日",
+            "span_verified": true
+          },
+          {
+            "text": "2029年12月31日",
+            "source_span": "2029年12月31日",
+            "span_verified": true
+          }
+        ]
+      },
+      "brief": "格隆汇12月31日丨中聚投资(01959.HK)公告，于2026年12月31日，公司与中山创世纪订立物业租赁框架协议，以重续自2027年1月1日至2029年12月31日止三个年度的物业租赁安排，并设定其项下拟进行的交易的年度上限。租赁目标：中山创世纪集团已向及将不时向集团出租物业(包括将用作商铺、办公室、仓库及停车位的土地及楼宇)，以满足集团的日常营运需求。违法与不良信息举报热线:0755-86533750-821 举报邮箱:service@gelonghui.com",
+      "full_text_len": 302
+    },
+    {
+      "item_id": "it-2f9ca81c5df9",
+      "event_id": "ev-731cd2688f1a",
+      "group_id": "g-de864caf",
+      "final_html_anchor": "#s01",
+      "title": "“年入 500 万以内都是穷人”：7 万元“金字塔尖”直播课未达预期，学员跨省讨钱",
+      "source_type": "media",
+      "evidence_status": "verified",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "IT之家",
+          "source_type": "media",
+          "url": "https://www.ithome.com/1/050/772.htm",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only",
+          "selected": true
+        },
+        {
+          "role": "evidence",
+          "source_name": "IT之家",
+          "source_type": "media",
+          "url": "https://www.ithome.com/1/050/772.htm",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "media_domain",
+          "body_fetched": true,
+          "source_verified": true,
+          "selected": true
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "17:04",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "17:04",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "17-05"
+      },
+      "key_facts": {
+        "cause": {
+          "text": "这一说法连同“女子称花 7 万上金字塔尖课程没结果”等话题，在微博上引发讨论。",
+          "source_span": "这一说法连同“女子称花 7 万上金字塔尖课程没结果”等话题，在微博上引发讨论。",
+          "span_verified": true
+        },
+        "finding": null,
+        "penalty": null,
+        "rectification": null,
+        "result": null,
+        "impact": null,
+        "dates": []
+      },
+      "brief": "这一说法连同“女子称花 7 万上金字塔尖课程没结果”等话题，在微博上引发讨论。",
+      "full_text_len": 629
+    },
+    {
+      "item_id": "it-e63d52cd7326",
+      "event_id": "ev-f83913b30c7e",
+      "group_id": "g-4e34c2b5",
+      "final_html_anchor": "#h04",
+      "title": "跨年夜上海酒店188888元",
+      "source_type": "topic",
+      "evidence_status": "no_candidate",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "微博",
+          "source_type": "topic",
+          "url": "https://s.weibo.com/weibo?q=%E8%B7%A8%E5%B9%B4%E5%A4%9C%E4%B8%8A%E6%B5%B7%E9%85%92%E5%BA%97188888%E5%85%83",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "17:04",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "17:04",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "17-05"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：跨年夜上海酒店188888元｜来源：微博（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-2844e17ff8e7",
+      "event_id": "ev-0008690e1f5b",
+      "group_id": "g-c588b0d4",
+      "final_html_anchor": "#h05",
+      "title": "访日游客创新高 日本旅游业陷严重人手荒",
+      "source_type": "unverified",
+      "evidence_status": "candidate_only",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "联合早报",
+          "source_type": "unverified",
+          "url": "https://www.zaochenbao.com/news/politics/202701/0188108.html",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only",
+          "selected": true
+        },
+        {
+          "role": "evidence",
+          "source_name": "联合早报",
+          "source_type": "unverified",
+          "url": "https://www.zaochenbao.com/news/politics/202701/0188108.html",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain",
+          "body_fetched": true,
+          "source_verified": false,
+          "selected": true
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "17:04",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "17:04",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "17-05"
+      },
+      "key_facts": {
+        "cause": null,
+        "finding": null,
+        "penalty": null,
+        "rectification": null,
+        "result": null,
+        "impact": null,
+        "dates": []
+      },
+      "brief": "�����籨������ ����ʱ�� �����οʹ��¸� �ձ�����ҵ���������ֻ� ������2027-01-01 07:35 | ����ʱ�� ��Դ�������籨������ --> ��������������Ԫ��ֵ�������ο�����������ӣ�����Ϊ��������ҵ30�����ѵ�һ����ʢ����Ȼ�������ٱ���ȴ�����Ͼ����������⡣������ʾ�������仯�������˲Ŷ�ȱӰ�죬�",
+      "full_text_len": 1974
+    },
+    {
+      "item_id": "it-523a412d4bbf",
+      "event_id": "ev-575e2c5b3f8c",
+      "group_id": "g-478ac4e1",
+      "final_html_anchor": "#s02",
+      "title": "美国的橱柜和浴室柜关税将提高一倍至50%",
+      "source_type": "media",
+      "evidence_status": "verified",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "金十数据",
+          "source_type": "media",
+          "url": "https://flash.jin10.com/detail/20270101152948005800",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only",
+          "selected": true
+        },
+        {
+          "role": "evidence",
+          "source_name": "金十数据",
+          "source_type": "media",
+          "url": "https://flash.jin10.com/detail/20270101152948005800",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "media_domain",
+          "body_fetched": true,
+          "source_verified": true,
+          "selected": true
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "1月1日",
+          "source": "full_text",
+          "verification_status": "auto_extracted"
+        },
+        "published_at": {
+          "value": "1月1日",
+          "source": "full_text",
+          "verification_status": "auto_extracted"
+        },
+        "announced_at": {
+          "value": "2026年1月1日",
+          "source": "full_text",
+          "verification_status": "auto_extracted"
+        },
+        "discovery_time": {
+          "value": "17:04",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "17:04",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "17-05"
+      },
+      "key_facts": {
+        "cause": null,
+        "finding": {
+          "text": "美国商务部于2025年7月认定，木材、木料及其衍生产品的进口可能损害国家安全。",
+          "source_span": "美国商务部于2025年7月认定，木材、木料及其衍生产品的进口可能损害国家安全。",
+          "span_verified": true
+        },
+        "penalty": null,
+        "rectification": null,
+        "result": null,
+        "impact": null,
+        "dates": [
+          {
+            "text": "1月1日",
+            "source_span": "1月1日",
+            "span_verified": true
+          },
+          {
+            "text": "1月1日",
+            "source_span": "1月1日",
+            "span_verified": true
+          },
+          {
+            "text": "2026年1月1日",
+            "source_span": "2026年1月1日",
+            "span_verified": true
+          }
+        ]
+      },
+      "brief": "美国商务部于2025年7月认定，木材、木料及其衍生产品的进口可能损害国家安全。",
+      "full_text_len": 240
+    },
+    {
+      "item_id": "it-c818eb2d108b",
+      "event_id": "ev-91f9c5284b39",
+      "group_id": "g-f18b1292",
+      "final_html_anchor": "#h06",
+      "title": "胖东来2026年销售额292亿元",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "百度热搜",
+          "source_type": "topic",
+          "url": "https://www.baidu.com/s?wd=%E8%83%96%E4%B8%9C%E6%9D%A52026%E5%B9%B4%E9%94%80%E5%94%AE%E9%A2%9D292%E4%BA%BF%E5%85%83",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "胖东来2026年经营数据公布：年销售额292亿，同比增长24%",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=44dbc1bebf5318c46747ac572f276b09457c575ebf8cb712b762a953b1714606JmltdHM9MTc5ODc2MTYwMA&ptn=3&ver=2&hsh=4&fclid=30c3b13d-1929-61ef-0deb-a97c18c160f4&u=a1aHR0cHM6Ly9uZXdzLnFxLmNvbS9yYWluL2EvMjAyNzAxMDFBMEFIMUMwMA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "于东来：胖东来2026年销售额292亿元_新浪科技_新浪网",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=71a427d4efa7b1bc67ea7d16c6e4c6d7f5ea39854635a3cec1f1cd03e0998165JmltdHM9MTc5ODc2MTYwMA&ptn=3&ver=2&hsh=4&fclid=30c3b13d-1929-61ef-0deb-a97c18c160f4&u=a1aHR0cHM6Ly9maW5hbmNlLnNpbmEuY29tLmNuL3RlY2gvcm9sbC8yMDI3LTAxLTAxL2RvYy1pbmtoY2hzbjA0NzIxNDMuc2h0bWw&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "胖东来2026年销售额292亿元 业绩再创新高_新闻频道_中华网",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=4f80b5201dffb622ff45c4ed40747bcc18cfd64296e3fb6bf1dc17a800c1a933JmltdHM9MTc5ODc2MTYwMA&ptn=3&ver=2&hsh=4&fclid=30c3b13d-1929-61ef-0deb-a97c18c160f4&u=a1aHR0cHM6Ly9uZXdzLmNoaW5hLmNvbS9zb2NpYWxnZC8xMDAwMDE2OS8yMDI3MDEwMS81MDExMDMyNS5odG1s&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "胖东来2026年经营数据公布：年销售额292亿，同比增长24%！零售界‘ …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=bf4731a2755b42e4de9008dba04d937d5af49da5a5233df7a4bd37ce8cf0c20fJmltdHM9MTc5ODc2MTYwMA&ptn=3&ver=2&hsh=4&fclid=30c3b13d-1929-61ef-0deb-a97c18c160f4&u=a1aHR0cHM6Ly93d3cuc29odS5jb20vYS8xMTIyNzQyNjE1XzEyMjA2NjY3OQ&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "胖东来2026年销售额292亿元 业绩再创新高 - 中华网",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=df1c329f1f966e8b64704d0629273eb549bd80e201b636edd8e96b86b9542732JmltdHM9MTc5ODc2MTYwMA&ptn=3&ver=2&hsh=4&fclid=30c3b13d-1929-61ef-0deb-a97c18c160f4&u=a1aHR0cHM6Ly8zZy5jaGluYS5jb20vYWN0L25ld3MvMTAwMDAxNjkvMjAyNzAxMDEvNTAxMTAzMjUuaHRtbA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "胖东来2026年销售额292亿元，同比增长24％ _ 东方财富网",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=e590ef68b7618f4368f3ec9ae07b57c7222b73e473d83a6cc0dada499e4d4a80JmltdHM9MTc5ODc2MTYwMA&ptn=3&ver=2&hsh=4&fclid=30c3b13d-1929-61ef-0deb-a97c18c160f4&u=a1aHR0cHM6Ly9maW5hbmNlLmVhc3Rtb25leS5jb20vYS8yMDI3MDEwMTM5Njk4MzY3MTQuaHRtbA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "alt",
+          "source_name": "今日头条",
+          "source_type": "topic",
+          "url": "https://www.toutiao.com/trending/7724847179126292516/",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "17:04",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "17:04",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "17-05"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：胖东来2026年销售额292亿元｜来源：百度热搜（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-e50447822879",
+      "event_id": "ev-c5f294af5ad0",
+      "group_id": "g-f18b1292",
+      "final_html_anchor": "#h07",
+      "title": "青岛保时捷女销售连续4年夺销冠",
+      "source_type": "topic",
+      "evidence_status": "no_candidate",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "微博",
+          "source_type": "topic",
+          "url": "https://s.weibo.com/weibo?q=%23%E9%9D%92%E5%B2%9B%E4%BF%9D%E6%97%B6%E6%8D%B7%E5%A5%B3%E9%94%80%E5%94%AE%E8%BF%9E%E7%BB%AD4%E5%B9%B4%E5%A4%BA%E9%94%80%E5%86%A0%23",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "17:04",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "17:04",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "17-05"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：青岛保时捷女销售连续4年夺销冠｜来源：微博（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-ebd043ca41d5",
+      "event_id": "ev-c5c22bb52337",
+      "group_id": "g-f18b1292",
+      "final_html_anchor": "#h08",
+      "title": "法院裁定恒大地产集团破产，哪些信息值得关注？那些欠下的债款该怎么办？",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "知乎",
+          "source_type": "topic",
+          "url": "https://www.zhihu.com/question/2122256564686025614",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "法院裁定：恒大地产集团破产_腾讯新闻",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=802c7b1dfec13fd62b4da1cc565b7917808af71adc8335698a3501cad9a90d67JmltdHM9MTc5ODc2MTYwMA&ptn=3&ver=2&hsh=4&fclid=357364a1-e09d-6c0e-0f66-7ce0e19e6d5f&u=a1aHR0cHM6Ly9uZXdzLnFxLmNvbS9yYWluL2EvMjAyNzAxMDFBMDdDWUcwMA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "法院裁定：恒大地产集团破产_澎湃号·媒体_澎湃新闻-The Paper",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=7c4ba8ef11ba53e2ef136313f857f87d779cf238c0a112deded615d523ed666aJmltdHM9MTc5ODc2MTYwMA&ptn=3&ver=2&hsh=4&fclid=357364a1-e09d-6c0e-0f66-7ce0e19e6d5f&u=a1aHR0cHM6Ly93d3cudGhlcGFwZXIuY24vbmV3c0RldGFpbF9mb3J3YXJkXzM0ODMxNDI5&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "恒大地产集团有限公司破产清算案债权申报指引",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=c30c734d6858dc2ad32953373dc68f16020c061d1b9a5203b5ee1e2bf67fdc76JmltdHM9MTc5ODc2MTYwMA&ptn=3&ver=2&hsh=4&fclid=357364a1-e09d-6c0e-0f66-7ce0e19e6d5f&u=a1aHR0cHM6Ly9wY2N6LmNvdXJ0Lmdvdi5jbi9wY2FqeHh3L3BjZ2cvZ2d4cT9pZD05NjJhMGI3ZTg3YjM0OTA4YTJiZjRlNDQyMjg2Mzc1Mg&ntb=1",
+          "published_at": {
+            "value": "2026年8月21日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "恒大地产集团广东房地产开发有限公司等三家公司实质合并破产清算案 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=c6dd9f8975f57e3105bf9da0abd362a9baaadf92874942a721c08f90698b0f5eJmltdHM9MTc5ODc2MTYwMA&ptn=3&ver=2&hsh=4&fclid=357364a1-e09d-6c0e-0f66-7ce0e19e6d5f&u=a1aHR0cHM6Ly9wY2N6LmNvdXJ0Lmdvdi5jbi9wY2FqeHh3L3BjZ2cvZ2d4cT9pZD03MTA3NzFCQjc3QjQ3REIzQkE1REZFNTI1RkUzNjExOQ&ntb=1",
+          "published_at": {
+            "value": "2025年10月23日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "法院裁定恒大地产集团破产，哪些信息值得关注？那些欠下的债款该怎么办…",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=153031076663d614446bab3f6fab9e089de04804f5ab3f51f1d0c99974f0d50bJmltdHM9MTc5ODc2MTYwMA&ptn=3&ver=2&hsh=4&fclid=357364a1-e09d-6c0e-0f66-7ce0e19e6d5f&u=a1aHR0cHM6Ly93d3cuemhpaHUuY29tL3F1ZXN0aW9uLzIxMjIyNTY1NjQ2ODYwMjU2MTQ&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "恒大地产破产案完成初步核查 总负债超1万亿元货币资金不足4亿元 (含 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=5672f1567ba8056dbb4a92ce7f480c6117e8ad28597354356d9dcaed91d5627eJmltdHM9MTc5ODc2MTYwMA&ptn=3&ver=2&hsh=4&fclid=357364a1-e09d-6c0e-0f66-7ce0e19e6d5f&u=a1aHR0cHM6Ly93d3cuY2FpeGluLmNvbS8yMDI2LTEyLTA5LzEwMjUxMzc0My5odG1s&ntb=1",
+          "published_at": {
+            "value": "2026年12月9日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "alt",
+          "source_name": "抖音",
+          "source_type": "topic",
+          "url": "https://www.douyin.com/hot/2850647",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "17:04",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "17:04",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "17-05"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：法院裁定恒大地产集团破产，哪些信息值得关注？那些欠下的债款该怎么办？｜来源：知乎（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-9794a5530001",
+      "event_id": "ev-9acea7121577",
+      "group_id": "g-f18b1292",
+      "final_html_anchor": "#s03",
+      "title": "2026年访港旅客超5500万人次",
+      "source_type": "media",
+      "evidence_status": "verified",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "金十数据",
+          "source_type": "media",
+          "url": "https://flash.jin10.com/detail/20270101162714535800",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only",
+          "selected": true
+        },
+        {
+          "role": "evidence",
+          "source_name": "金十数据",
+          "source_type": "media",
+          "url": "https://flash.jin10.com/detail/20270101162714535800",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "media_domain",
+          "body_fetched": true,
+          "source_verified": true,
+          "selected": true
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "1月1日",
+          "source": "full_text",
+          "verification_status": "auto_extracted"
+        },
+        "published_at": {
+          "value": "1月1日",
+          "source": "full_text",
+          "verification_status": "auto_extracted"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "17:04",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "17:04",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "17-05"
+      },
+      "key_facts": {
+        "cause": null,
+        "finding": null,
+        "penalty": null,
+        "rectification": null,
+        "result": null,
+        "impact": null,
+        "dates": [
+          {
+            "text": "1月1日",
+            "source_span": "1月1日",
+            "span_verified": true
+          }
+        ]
+      },
+      "brief": "【2026年访港旅客超5500万人次】金十数据1月1日讯，香港特区政府入境事务处1日表示，2026年全年访港旅客超过5500万人次。全年香港海、陆、空各管制站合共录得超过3.6亿人次出入境，较2025年升逾9%，再创历史新高。入境事务处表示，全年各口岸人流持续高企，今年会继续全力以赴，善用科技，为香港居民和访港旅客提供高效、便捷出入境服务。",
+      "full_text_len": 171
+    }
+  ],
+  "qa": {
+    "passed": true,
+    "summary": "通过（含材料不足提示）",
+    "evidence": {
+      "high_risk_total": 0,
+      "high_risk_unverified": [],
+      "high_risk_candidate": [],
+      "fields": {
+        "total": 11,
+        "verified": 3,
+        "candidate_only": 3,
+        "no_candidate": 3,
+        "fetch_failed": 2,
+        "body_empty": 0,
+        "title_only": 0,
+        "with_full_text": 6,
+        "time_complete": 1,
+        "source_types": {
+          "topic": 5,
+          "unverified": 3,
+          "media": 3
+        },
+        "key_facts_total": 2,
+        "key_facts_verified": 2,
+        "event_id_coverage": 11,
+        "with_evidence_sources": 11,
+        "with_candidates": 2,
+        "with_selected": 6,
+        "source_roles": {
+          "discovery": 11,
+          "evidence": 18,
+          "alt": 2
+        },
+        "time_auto_extracted": 7,
+        "time_verified": 22,
+        "time_unknown": 26
+      },
+      "fact_repeat": [],
+      "act_blacklist_hits": []
+    }
+  },
+  "insight_placeholder_titles": []
+}
