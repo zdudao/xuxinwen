@@ -1,0 +1,1386 @@
+{
+  "date": "2027-01-02",
+  "hh_mm": "16-43",
+  "period": 193,
+  "items": [
+    {
+      "item_id": "it-b112a01a0915",
+      "event_id": "ev-c558e0080917",
+      "group_id": "g-cdc0bde1",
+      "final_html_anchor": "#h01",
+      "title": "元旦假期人流实况",
+      "source_type": "topic",
+      "evidence_status": "no_candidate",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "贴吧",
+          "source_type": "topic",
+          "url": "https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E5%85%83%E6%97%A6%E5%81%87%E6%9C%9F%E4%BA%BA%E6%B5%81%E5%AE%9E%E5%86%B5&amp;topic_id=28390069",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:43",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:43",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-43"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：元旦假期人流实况｜来源：贴吧（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-7f8a697b50dd",
+      "event_id": "ev-32bb409ff597",
+      "group_id": "g-cdc0bde1",
+      "final_html_anchor": "#h02",
+      "title": "中国去年百城新房价格微涨 二手房价下跌逾6%",
+      "source_type": "unverified",
+      "evidence_status": "candidate_only",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "联合早报",
+          "source_type": "unverified",
+          "url": "https://www.zaochenbao.com/news/china/202701/0288170.html",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only",
+          "selected": true
+        },
+        {
+          "role": "evidence",
+          "source_name": "联合早报",
+          "source_type": "unverified",
+          "url": "https://www.zaochenbao.com/news/china/202701/0288170.html",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain",
+          "body_fetched": true,
+          "source_verified": false,
+          "selected": true
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:43",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:43",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-43"
+      },
+      "key_facts": {
+        "cause": null,
+        "finding": null,
+        "penalty": null,
+        "rectification": null,
+        "result": null,
+        "impact": null,
+        "dates": []
+      },
+      "brief": "�����籨������ ���� �й�ȥ��ٳ��·��۸�΢�� ���ַ����µ���6% ������2027-01-02 10:20 | ���� ��Դ�������籨������ --> �й��ٳ��·�����ַ��۸����Ƴ����ֻ���2026���·��۸��ۼ�����1.69%�����ַ��۸����ۼ��µ�6.12%�������ǵ�������ǰ����խ�� ��ָ�о�Ժ�����壨1��1�գ���΢�Ź��ںŷ�������",
+      "full_text_len": 1674
+    },
+    {
+      "item_id": "it-070be023e09e",
+      "event_id": "ev-2b10a66d03a2",
+      "group_id": "g-64ae8b5e",
+      "final_html_anchor": "#s01",
+      "title": "比亚迪 2026 年销量破 460 万夺冠，王传福新年向经销商发近 10 亿元红包",
+      "source_type": "media",
+      "evidence_status": "verified",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "IT之家",
+          "source_type": "media",
+          "url": "https://www.ithome.com/1/050/937.htm",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only",
+          "selected": true
+        },
+        {
+          "role": "evidence",
+          "source_name": "IT之家",
+          "source_type": "media",
+          "url": "https://www.ithome.com/1/050/937.htm",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "media_domain",
+          "body_fetched": true,
+          "source_verified": true,
+          "selected": true
+        },
+        {
+          "role": "alt",
+          "source_name": "今日头条",
+          "source_type": "topic",
+          "url": "https://www.toutiao.com/trending/7725444155925250082/",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:43",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:43",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-43"
+      },
+      "key_facts": {
+        "cause": null,
+        "finding": null,
+        "penalty": null,
+        "rectification": null,
+        "result": null,
+        "impact": null,
+        "dates": []
+      },
+      "brief": "IT之家 1 月 2 日消息，比亚迪 2026 年全年销售 4,605,774 辆汽车创新高，昨日（1 日）官宣成为中国汽车市场车企 / 品牌销量冠军以及全球新能源车市场销量冠军。比亚迪集团品牌及公关处总经理李云飞今日发文，称在开年第一天的首场线上会议上，王总（比亚迪集团董事长兼总裁王传福）现场向全国经销商发了近 10 亿元红包，有近 400 名主要经销商参会。Copyright © RuanMei.com, All Rights Reserved.",
+      "full_text_len": 765
+    },
+    {
+      "item_id": "it-5af97b2e0d7e",
+      "event_id": "ev-b8836f947af4",
+      "group_id": "g-64ae8b5e",
+      "final_html_anchor": "#h03",
+      "title": "华宝股份(300741.SZ)：印尼华宝食品科技综合基地预计2027年上半年投产，海外业务将迈入本土化产能落地新阶段",
+      "source_type": "unverified",
+      "evidence_status": "candidate_only",
+      "risk_flags": [
+        "食品安全"
+      ],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "格隆汇",
+          "source_type": "unverified",
+          "url": "https://www.gelonghui.com/news/5390023",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only",
+          "selected": true
+        },
+        {
+          "role": "evidence",
+          "source_name": "格隆汇",
+          "source_type": "unverified",
+          "url": "https://www.gelonghui.com/news/5390023",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain",
+          "body_fetched": true,
+          "source_verified": false,
+          "selected": true
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "12月31日",
+          "source": "full_text",
+          "verification_status": "auto_extracted"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:43",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:43",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-43"
+      },
+      "key_facts": {
+        "cause": null,
+        "finding": null,
+        "penalty": null,
+        "rectification": null,
+        "result": null,
+        "impact": null,
+        "dates": [
+          {
+            "text": "12月31日",
+            "source_span": "12月31日",
+            "span_verified": true
+          }
+        ]
+      },
+      "brief": "格隆汇12月31日丨华宝股份(300741.SZ)在投资者关系中表示，有被问到：公司出海业务进展如何？答：2026年前三季度，公司海外业务实现营业收入1.53亿元，同比增长168.45%，占营业收入13.3%，尤其海外烟用业务收入突破1亿元。印尼华宝食品科技综合基地预计2027年上半年投产，海外业务将迈入本土化产能落地新阶段。违法与不良信息举报热线:0755-86533750-821 举报邮箱:service@gelonghui.com",
+      "full_text_len": 397
+    },
+    {
+      "item_id": "it-b02f200fa21c",
+      "event_id": "ev-c9dec5a5a566",
+      "group_id": "g-6becfdb0",
+      "final_html_anchor": "#h04",
+      "title": "国补取消后的第一波新机",
+      "source_type": "topic",
+      "evidence_status": "no_candidate",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "贴吧",
+          "source_type": "topic",
+          "url": "https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E5%9B%BD%E8%A1%A5%E5%8F%96%E6%B6%88%E5%90%8E%E7%9A%84%E7%AC%AC%E4%B8%80%E6%B3%A2%E6%96%B0%E6%9C%BA&amp;topic_id=28389743",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:43",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:43",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-43"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：国补取消后的第一波新机｜来源：贴吧（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-61ae47b5044d",
+      "event_id": "ev-5312b40b3410",
+      "group_id": "g-bd81d422",
+      "final_html_anchor": "#h05",
+      "title": "年轻人为何喜欢在酒店跨年",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "今日头条",
+          "source_type": "topic",
+          "url": "https://www.toutiao.com/trending/7725526776093458995/",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "酒店跨年为什么突然这么火 年轻人的假期新选择_中华网",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=9666689c277884f98c8aefe73136f567ca35c1597f09bf4328e66329bb5a4861JmltdHM9MTc5ODg0ODAwMA&ptn=3&ver=2&hsh=4&fclid=27e348c7-8975-6f36-10b5-508588936ebd&u=a1aHR0cHM6Ly8zZy5jaGluYS5jb20vYWN0L25ld3MvMTAwMDAxNjkvMjAyNzAxMDEvNTAxMTEwMTYuaHRtbA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "元旦酒店订单中超八成来自年轻人，年轻人为什么越来越爱在酒店跨年？他们究竟在 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=c6ebbc7fd6b0fe02b9a4e679e93b839922b758ef191d5a7946c198b66e0a7924JmltdHM9MTc5ODg0ODAwMA&ptn=3&ver=2&hsh=4&fclid=27e348c7-8975-6f36-10b5-508588936ebd&u=a1aHR0cHM6Ly93d3cuemhpaHUuY29tL3F1ZXN0aW9uLzIxMjI0NjAxNjA0ODQ1NjY2NzA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "酒店跨年火爆，年轻人转向和谁怎么过，预订热度增幅超2倍",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=dabe4dc9a680e46990b4f408cdbe8b191a7540d2c7a7b812f37611b85320f5ccJmltdHM9MTc5ODg0ODAwMA&ptn=3&ver=2&hsh=4&fclid=27e348c7-8975-6f36-10b5-508588936ebd&u=a1aHR0cHM6Ly9jai5zaW5hLmNvbS5jbi9hcnRpY2xlcy92aWV3LzcwOTYwMjA0MzMvMWE2ZjRhZGQxMDY4MDF1M2ww&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "酒店订单超八成来自年轻人、烟花景观房走俏 跨年酒店成“仪式感主场”专家：酒店正成为年轻 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=2c38eb37daa48d07a7c02998f88d8d9c2beed8ec01ccdf04c6fd5993488dce16JmltdHM9MTc5ODg0ODAwMA&ptn=3&ver=2&hsh=4&fclid=27e348c7-8975-6f36-10b5-508588936ebd&u=a1aHR0cHM6Ly9mZW5nLmlmZW5nLmNvbS9jLzh6S1ZPOGk4VElY&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "年轻人主导跨年市场：住宿、演出拉动元旦文旅预订走高",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=9cb90c1a26b9f05901bbc9b8c760f7d09b32555409b9b5318ef66fe9b30f24c6JmltdHM9MTc5ODg0ODAwMA&ptn=3&ver=2&hsh=4&fclid=27e348c7-8975-6f36-10b5-508588936ebd&u=a1aHR0cHM6Ly9uZXdzLnFxLmNvbS9yYWluL2EvMjAyNjEyMjRBMERETEcwMA&ntb=1",
+          "published_at": {
+            "value": "2026年12月24日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "年轻人把跨年过成了“出发的理由” 仪式感引领新风尚 (2)",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=e1bee194355d0edc3914830838951f075f4a06036835e83d4e66a39c940e3d80JmltdHM9MTc5ODg0ODAwMA&ptn=3&ver=2&hsh=4&fclid=27e348c7-8975-6f36-10b5-508588936ebd&u=a1aHR0cHM6Ly9uZXdzLmNoaW5hLmNvbS9zb2NpYWxnZC8xMDAwMDE2OS8yMDI2MTIzMS81MDEwNzgwMF8xLmh0bWw&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:43",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:43",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-43"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：年轻人为何喜欢在酒店跨年｜来源：今日头条（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-973e5a64b1e0",
+      "event_id": "ev-17713ac02814",
+      "group_id": "g-bd81d422",
+      "final_html_anchor": "#h06",
+      "title": "8200元始祖鸟冲锋衣被炒至1万6",
+      "source_type": "topic",
+      "evidence_status": "no_candidate",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "百度热搜",
+          "source_type": "topic",
+          "url": "https://www.baidu.com/s?wd=8200%E5%85%83%E5%A7%8B%E7%A5%96%E9%B8%9F%E5%86%B2%E9%94%8B%E8%A1%A3%E8%A2%AB%E7%82%92%E8%87%B31%E4%B8%876",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:43",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:43",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-43"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：8200元始祖鸟冲锋衣被炒至1万6｜来源：百度热搜（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-6e4d11d86a80",
+      "event_id": "ev-bddd00484249",
+      "group_id": "g-bd81d422",
+      "final_html_anchor": "#h07",
+      "title": "手机国补退出后，部分机型降价千元，如何看待这一现象?",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "知乎",
+          "source_type": "topic",
+          "url": "https://www.zhihu.com/question/2122291834911208614",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "国补退出后，华为、小米、OPPO等手机厂商集体调价，部分手机降价达千元…",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=d74428b8503785f5ab8d9bbefadc676297ad74e7122b98ac0552956a26ee8453JmltdHM9MTc5ODg0ODAwMA&ptn=3&ver=2&hsh=4&fclid=01ce9660-9e9a-6301-009a-8e229f87622e&u=a1aHR0cHM6Ly9uZXdzLnFxLmNvbS9yYWluL2EvMjAyNzAxMDFBMDhNNTgwMA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "手机国补退出后部分机型降价千元，华为Mate90下调500元",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=e6c0641b0cdaa248dab813bbe99295a93bc3e6ac0120a240bf3ef735e34179ccJmltdHM9MTc5ODg0ODAwMA&ptn=3&ver=2&hsh=4&fclid=01ce9660-9e9a-6301-009a-8e229f87622e&u=a1aHR0cHM6Ly93d3cuc29odS5jb20vYS8xMTIzMDEzMjQyXzEyMTg5Mzk4OQ&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "手机国补退出后，部分机型降价千元，如何看待这一现象? - 知乎",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=3bcaa71711e2783e7372b88b403634e00a60983801cd3b2aefde0f1c8ab062a3JmltdHM9MTc5ODg0ODAwMA&ptn=3&ver=2&hsh=4&fclid=01ce9660-9e9a-6301-009a-8e229f87622e&u=a1aHR0cHM6Ly93d3cuemhpaHUuY29tL3F1ZXN0aW9uLzIxMjIyOTE4MzQ5MTEyMDg2MTQ&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "国补退出后部分手机降价千元 厂商促销迎新年_新闻频道_中华网",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=bc9fdea76d32af3bff8473b91bff228b9a9d88053529eda83425d3dd42297eddJmltdHM9MTc5ODg0ODAwMA&ptn=3&ver=2&hsh=4&fclid=01ce9660-9e9a-6301-009a-8e229f87622e&u=a1aHR0cHM6Ly9uZXdzLmNoaW5hLmNvbS9zb2NpYWxnZC8xMDAwMDE2OS8yMDI3MDEwMi81MDExMTYyOC5odG1s&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "如何看待2027年手机国补退出，华为、OPPO、小米却集体降价？",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=0525346bf66ecbb62935972361f4b0ce498340e42d4a5ba1596393e4342d46cfJmltdHM9MTc5ODg0ODAwMA&ptn=3&ver=2&hsh=4&fclid=01ce9660-9e9a-6301-009a-8e229f87622e&u=a1aHR0cHM6Ly96aHVhbmxhbi56aGlodS5jb20vcC8yMTIyMjI0MTExMjQxOTI2MzE1&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "国补退了手机反而降价，厂商到底在打什么如意算盘？_新浪财经",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=158c3b580df0c147ae095a636b0e5d8ef4573fd674f6eb9c5f5a23a1e7e6029dJmltdHM9MTc5ODg0ODAwMA&ptn=3&ver=2&hsh=4&fclid=01ce9660-9e9a-6301-009a-8e229f87622e&u=a1aHR0cHM6Ly9jai5zaW5hLmNvbS5jbi9hcnRpY2xlcy92aWV3LzgzMjQ0NDcyMzIvMWYwMmNmYzAwMDcyMDFyaDFq&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "alt",
+          "source_name": "百度热搜",
+          "source_type": "topic",
+          "url": "https://www.baidu.com/s?wd=%E5%9B%BD%E8%A1%A5%E9%80%80%E5%87%BA%E5%90%8E%E9%83%A8%E5%88%86%E6%89%8B%E6%9C%BA%E9%99%8D%E4%BB%B7%E5%8D%83%E5%85%83",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:43",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:43",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-43"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：手机国补退出后，部分机型降价千元，如何看待这一现象?｜来源：知乎（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-0d4f27bad298",
+      "event_id": "ev-5c4605b13786",
+      "group_id": "g-4a7f0aa0",
+      "final_html_anchor": "#h08",
+      "title": "韩国人在海底捞0元吃番茄锅",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "微博",
+          "source_type": "topic",
+          "url": "https://s.weibo.com/weibo?q=%23%E9%9F%A9%E5%9B%BD%E4%BA%BA%E5%9C%A8%E6%B5%B7%E5%BA%95%E6%8D%9E0%E5%85%83%E5%90%83%E7%95%AA%E8%8C%84%E9%94%85%23",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "韩国人花 0 元吃番茄锅，被店员直接倒高汤，尴尬到不行|海底捞|韩国人|番茄锅…",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=c7fb87dc230edf1ae437b0e196edc8ab6300661aa69d46b82db5907905647cdcJmltdHM9MTc5ODg0ODAwMA&ptn=3&ver=2&hsh=4&fclid=14807f03-6e2a-65e4-0c4c-67416f0a64b3&u=a1aHR0cHM6Ly9zaW5hLmNuL25ld3MvZGV0YWlsLzUzODI3NjMwMzQ0NDQ5NTIuaHRtbA&ntb=1",
+          "published_at": {
+            "value": "2002年1月27日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "韩国人海底捞0元吃番茄锅 被店员送高汤当场尴尬-爱奇艺",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=6ba0397691957dce829d252aa883ca417e9a94305c34ec47b4826a01bd2a776fJmltdHM9MTc5ODg0ODAwMA&ptn=3&ver=2&hsh=4&fclid=14807f03-6e2a-65e4-0c4c-67416f0a64b3&u=a1aHR0cHM6Ly93d3cuaXFpeWkuY29tL3ZfeWZ5NWQwYXd6Yy5odG1s&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "免签之后原形毕露？韩国游客扎堆上海，海底捞免费西瓜被吃的精光_ …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=69ef6f1a328a86050ad8f2fb33119b52df142136404dee877bda8a0fa34a0596JmltdHM9MTc5ODg0ODAwMA&ptn=3&ver=2&hsh=4&fclid=14807f03-6e2a-65e4-0c4c-67416f0a64b3&u=a1aHR0cHM6Ly93d3cuc29odS5jb20vYS84NDQ1NzEzOTBfMTIyMTMyMjA2&ntb=1",
+          "published_at": {
+            "value": "2025年1月2日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "熊熊熊先生 on X: \"韩国人把海底捞吃明白了。 番茄锅0元。 小料台的小番茄免费， 拿一堆回来， 四宫格点个清水锅， 番茄 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=efdb2c833dd11fa51e314d51ef968ba31814648d3968d549735c6d63bce4836eJmltdHM9MTc5ODg0ODAwMA&ptn=3&ver=2&hsh=4&fclid=14807f03-6e2a-65e4-0c4c-67416f0a64b3&u=a1aHR0cHM6Ly94LmNvbS9XYXlHdWFyZGlhbi9zdGF0dXMvMjEzOTIyMDEwNjgxMTIyNDM1MA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "韩国人去中国海底捞惊呆了！ 原来中国的海底捞那么便宜，吃免费的东西已经吃 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=0bd45a23db9db620eb31afe604d66804c0ac4afd72532f8c5ed8d56900da7916JmltdHM9MTc5ODg0ODAwMA&ptn=3&ver=2&hsh=4&fclid=14807f03-6e2a-65e4-0c4c-67416f0a64b3&u=a1aHR0cHM6Ly93d3cuYmlsaWJpbGkuY29tL3ZpZGVvL0JWMXk4MjNCc0Vway8&ntb=1",
+          "published_at": {
+            "value": "2025年11月7日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "韩国人在海底捞0元吃番茄锅 · 热点详情 · 耀具宝应有尽有",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=88d71644d406c92476a1f4d9220965c8b2e0368822a398bcc446be7f651f166bJmltdHM9MTc5ODg0ODAwMA&ptn=3&ver=2&hsh=4&fclid=14807f03-6e2a-65e4-0c4c-67416f0a64b3&u=a1aHR0cHM6Ly93d3cueWFvYnVmZWkuY29tL3JhZGFyL2l0ZW0ucGhwP3BsYXRmb3JtPXdlaWJvJmtpbmQ9aG90JmlkPTMwMDAyOTE5ODg&ntb=1",
+          "published_at": {
+            "value": "2002年1月27日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:43",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:43",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-43"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：韩国人在海底捞0元吃番茄锅｜来源：微博（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-381c8bb92db5",
+      "event_id": "ev-383c21b43296",
+      "group_id": "g-1aa9726f",
+      "final_html_anchor": "#s02",
+      "title": "言短意长｜商家秒退“检察院”订单，“幽灵外卖”最怕监督者较真",
+      "source_type": "media",
+      "evidence_status": "verified",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "澎湃新闻",
+          "source_type": "media",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34833616",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only",
+          "selected": true
+        },
+        {
+          "role": "evidence",
+          "source_name": "澎湃新闻",
+          "source_type": "media",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34833616",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "media_domain",
+          "body_fetched": true,
+          "source_verified": true,
+          "selected": true
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "2026年12月31日",
+          "source": "full_text",
+          "verification_status": "auto_extracted"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:43",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:43",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-43"
+      },
+      "key_facts": {
+        "cause": null,
+        "finding": null,
+        "penalty": {
+          "text": "涉案民房小店一度被责令停业整改，但很快又换个“马甲”重新上线。",
+          "source_span": "涉案民房小店一度被责令停业整改，但很快又换个“马甲”重新上线。",
+          "span_verified": true
+        },
+        "rectification": {
+          "text": "涉案民房小店一度被责令停业整改，但很快又换个“马甲”重新上线。",
+          "source_span": "涉案民房小店一度被责令停业整改，但很快又换个“马甲”重新上线。",
+          "span_verified": true
+        },
+        "result": null,
+        "impact": null,
+        "dates": [
+          {
+            "text": "2026年12月31日",
+            "source_span": "2026年12月31日",
+            "span_verified": true
+          }
+        ]
+      },
+      "brief": "涉案民房小店一度被责令停业整改，但很快又换个“马甲”重新上线。",
+      "full_text_len": 793
+    },
+    {
+      "item_id": "it-d0f7b5ca90f9",
+      "event_id": "ev-b4b1a7affcd9",
+      "group_id": "g-478ac4e1",
+      "final_html_anchor": "#h09",
+      "title": "羽绒成本持续走高，为什么市面上一直没有出现「鸡绒服」？",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "知乎",
+          "source_type": "topic",
+          "url": "https://www.zhihu.com/question/2118745710321522460",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "羽绒服有鸭绒服、鹅绒服，为什么没有“鸡绒服”？_腾讯新闻",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=ee6318238897eb14b3dc559df7181866114a55d990de87bc99bb16712bd3032eJmltdHM9MTc5ODg0ODAwMA&ptn=3&ver=2&hsh=4&fclid=0489eb21-caab-6620-2274-f363cbf56751&u=a1aHR0cHM6Ly9uZXdzLnFxLmNvbS9yYWluL2EvMjAyNjEyMjJBMDRGWUkwMA&ntb=1",
+          "published_at": {
+            "value": "2026年12月22日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "羽绒成本持续走高，为什么市面上一直没有出现「鸡绒服」？",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=1037044c0513ec2b71b5975c8e027aa7da1514cb7ffb6ad76dab7d378f0d35a1JmltdHM9MTc5ODg0ODAwMA&ptn=3&ver=2&hsh=4&fclid=0489eb21-caab-6620-2274-f363cbf56751&u=a1aHR0cHM6Ly93d3cuemhpaHUuY29tL3F1ZXN0aW9uLzIxMTg3NDU3MTAzMjE1MjI0NjA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "羽绒服有鸭绒服、鹅绒服，为什么没有“鸡绒服”？_腾讯新闻",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=e9cfd2f20f991004bfbf47229df1a6e6e85f8b7c157b0715b92b83268bfdedabJmltdHM9MTc5ODg0ODAwMA&ptn=3&ver=2&hsh=4&fclid=0489eb21-caab-6620-2274-f363cbf56751&u=a1aHR0cHM6Ly9uZXdzLnFxLmNvbS9yYWluL2EvMjAyNjEyMjFBMENQVDIwMA&ntb=1",
+          "published_at": {
+            "value": "2026年12月21日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "羽绒服有鸭绒鹅绒，为什么没有鸡绒服？专家：不保暖、成本高",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=e5149ab47ee9cbef7871b820fd7f84085f11906db9e26f90377b864f55775db8JmltdHM9MTc5ODg0ODAwMA&ptn=3&ver=2&hsh=4&fclid=0489eb21-caab-6620-2274-f363cbf56751&u=a1aHR0cHM6Ly93d3cuc29odS5jb20vYS8xMTE3ODI2ODI3XzEyMTkxMjY0MQ&ntb=1",
+          "published_at": {
+            "value": "2026年12月21日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "羽绒涨价为何没带火鸡绒服，一只鸡出绒不到5克 - 搜狐",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=81d7ec1981efc083e6efd259e1c575a7be83d1d8b7749e087c67d3aa205d6549JmltdHM9MTc5ODg0ODAwMA&ptn=3&ver=2&hsh=4&fclid=0489eb21-caab-6620-2274-f363cbf56751&u=a1aHR0cHM6Ly93d3cuc29odS5jb20vYS8xMTIzMDEyOTkzXzEyMTg5Mzk4OQ&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "有鸭绒服、鹅绒服，为什么没有“鸡绒服”？_澎湃号·政务_澎湃新闻 …",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=9ba1ec0adbb8d03bd480509e2fe4fda932c85ad62736f4af0fded4b6c445d619JmltdHM9MTc5ODg0ODAwMA&ptn=3&ver=2&hsh=4&fclid=0489eb21-caab-6620-2274-f363cbf56751&u=a1aHR0cHM6Ly93d3cudGhlcGFwZXIuY24vbmV3c0RldGFpbF9mb3J3YXJkXzM0Nzc1OTY5&ntb=1",
+          "published_at": {
+            "value": "2026年12月24日",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:43",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:43",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-43"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：羽绒成本持续走高，为什么市面上一直没有出现「鸡绒服」？｜来源：知乎（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-3acb5c1141d3",
+      "event_id": "ev-5a7d6803c823",
+      "group_id": "g-4f3de2ae",
+      "final_html_anchor": "#h10",
+      "title": "比亚迪 2026 年销量突破 460 万辆，海外销量首次超过 180 万辆，同比增长 76.5%，如何评价这一成绩？",
+      "source_type": "topic",
+      "evidence_status": "fetch_failed",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "知乎",
+          "source_type": "topic",
+          "url": "https://www.zhihu.com/question/2122410158831825050",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only"
+        },
+        {
+          "role": "evidence",
+          "source_name": "比亚迪销量公布：460.58万全年销量、出口185.25万_腾讯新闻",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=372b5ebe104272fba378ea1ba61b93f65fd475de687c9bb0f31472b7ff21c5c2JmltdHM9MTc5ODg0ODAwMA&ptn=3&ver=2&hsh=4&fclid=3ca645e0-ac7b-655d-1317-5da2adba64b0&u=a1aHR0cHM6Ly9uZXdzLnFxLmNvbS9yYWluL2EvMjAyNzAxMDFBMEUzTlowMA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "海外占比升至40.2%：比亚迪2026年把增长重心放到了全球市场",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=2b946f69711b40f77fc3693dec9b2a8eef32c542d79322dc224d4056ffa0f63eJmltdHM9MTc5ODg0ODAwMA&ptn=3&ver=2&hsh=4&fclid=3ca645e0-ac7b-655d-1317-5da2adba64b0&u=a1aHR0cHM6Ly9uZXdzLnFxLmNvbS9yYWluL2EvMjAyNzAxMDFBMEg3SUowMA&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "比亚迪年销再破460万，对新能源汽车产业发展有何深远影响？",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=ad39ef30c6ae914796b9b813c638fd2b467738001fdc64c87ef42a3dd3a19621JmltdHM9MTc5ODg0ODAwMA&ptn=3&ver=2&hsh=4&fclid=3ca645e0-ac7b-655d-1317-5da2adba64b0&u=a1aHR0cHM6Ly9rLnNpbmEuY24vYXJ0aWNsZV8xMjE5MzIzNzAyXzQ4YWQ2NzM2MDI3MDRkZXdqLmh0bWw&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "比亚迪销量公布：460.58万年销量、出口185.25万_易车",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=6838dbef1fe45398ab074ebc1007a52ac6eb01c5157d875d6c8df7689f6ee2a4JmltdHM9MTc5ODg0ODAwMA&ptn=3&ver=2&hsh=4&fclid=3ca645e0-ac7b-655d-1317-5da2adba64b0&u=a1aHR0cHM6Ly9uZXdzLnlpY2hlLmNvbS9oYW8vd2VuemhhbmcvMTE1OTE0MzI4Lw&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "比亚迪销量公布：460.58万全年销量、出口185.25万 - 知乎",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=671319f318a7fc425134732d52b2f24292f7efde401daaf8a81a87b6e1d3c483JmltdHM9MTc5ODg0ODAwMA&ptn=3&ver=2&hsh=4&fclid=3ca645e0-ac7b-655d-1317-5da2adba64b0&u=a1aHR0cHM6Ly96aHVhbmxhbi56aGlodS5jb20vcC8yMTIyMzk0NDAwMjk5MDAxMTMw&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        },
+        {
+          "role": "evidence",
+          "source_name": "全球冠军：比亚迪汽车 2026 年销售超 460 万辆，海外年销量首次突破 180 万辆同比增长 76.5%",
+          "source_type": "topic",
+          "url": "https://www.bing.com/ck/a?!&&p=5b05373c8a8dcf6cee8831299a36e6e15af3f652175a8cbb443e4fa55392819cJmltdHM9MTc5ODg0ODAwMA&ptn=3&ver=2&hsh=4&fclid=3ca645e0-ac7b-655d-1317-5da2adba64b0&u=a1aHR0cHM6Ly9maW5hbmNlLnNpbmEuY29tLmNuL3RlY2gvZGlnaS8yMDI3LTAxLTAxL2RvYy1pbmtoY3RoaDAzODQ1NjUuc2h0bWw&ntb=1",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain"
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:43",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:43",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-43"
+      },
+      "key_facts": {},
+      "brief": "【仅标题线索·无正文】标题：比亚迪 2026 年销量突破 460 万辆，海外销量首次超过 180 万辆，同比增长 76.5%，如何评价这一成绩？｜来源：知乎（该条未取得可核实正文，不得扩写标题外的事实与数字。）",
+      "full_text_len": 0
+    },
+    {
+      "item_id": "it-e8121ce50426",
+      "event_id": "ev-385928da78c7",
+      "group_id": "g-4f3de2ae",
+      "final_html_anchor": "#h11",
+      "title": "2026年吉利汽车集团销量超312万辆，再创三大历史新高，2027年年度销量目标350万辆，向Al科技型企业转变！",
+      "source_type": "unverified",
+      "evidence_status": "candidate_only",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "格隆汇",
+          "source_type": "unverified",
+          "url": "https://www.gelonghui.com/news/5390055",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only",
+          "selected": true
+        },
+        {
+          "role": "evidence",
+          "source_name": "格隆汇",
+          "source_type": "unverified",
+          "url": "https://www.gelonghui.com/news/5390055",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain",
+          "body_fetched": true,
+          "source_verified": false,
+          "selected": true
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:43",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:43",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-43"
+      },
+      "key_facts": {
+        "cause": null,
+        "finding": null,
+        "penalty": null,
+        "rectification": null,
+        "result": null,
+        "impact": null,
+        "dates": []
+      },
+      "brief": "吉利汽车集团公布最新销量数据：2026年全年，吉利汽车集团累计销量3120533辆，同比增长3%，创历史新高。新能源产品销量（含吉利、领克、极氪）1959603辆，同比增长16%，创历史新高，新能源销量占比63%；吉利中国星i-HEV智擎混动车型年内累计销量超11万辆。2026年海外出口销量1080242辆，同比增长157%，创历史新高，超额完成年度目标。其中，新能源产品出口销量700937辆，同比激增464%，新能源出口销量占比65%。",
+      "full_text_len": 453
+    },
+    {
+      "item_id": "it-a10c46788b8b",
+      "event_id": "ev-702a4e6a4949",
+      "group_id": "g-4f3de2ae",
+      "final_html_anchor": "#h12",
+      "title": "极氪2026全年交付超38万辆，同比增长70.4%，2027年高端出口占比或将达50%",
+      "source_type": "unverified",
+      "evidence_status": "candidate_only",
+      "risk_flags": [],
+      "evidence_sources": [
+        {
+          "role": "discovery",
+          "source_name": "格隆汇",
+          "source_type": "unverified",
+          "url": "https://www.gelonghui.com/news/5390054",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "discovery_only",
+          "selected": true
+        },
+        {
+          "role": "evidence",
+          "source_name": "格隆汇",
+          "source_type": "unverified",
+          "url": "https://www.gelonghui.com/news/5390054",
+          "published_at": {
+            "value": "",
+            "source": "",
+            "verification_status": "unknown"
+          },
+          "verification_status": "unverified_domain",
+          "body_fetched": true,
+          "source_verified": false,
+          "selected": true
+        }
+      ],
+      "times": {
+        "event_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "published_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "announced_at": {
+          "value": "",
+          "source": "",
+          "verification_status": "unknown"
+        },
+        "discovery_time": {
+          "value": "16:43",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "trend_time": {
+          "value": "16:43",
+          "source": "trendradar_html",
+          "verification_status": "verified"
+        },
+        "retrieved_at": "16-43"
+      },
+      "key_facts": {
+        "cause": null,
+        "finding": null,
+        "penalty": null,
+        "rectification": null,
+        "result": null,
+        "impact": {
+          "text": "全球范围内的高端化突破正大幅提升其国际影响力，报道显示，在杰兰路、《财富》、福布斯等权威机构调研中，极氪品牌档次已接近保时捷，稳居豪华阵营。",
+          "source_span": "全球范围内的高端化突破正大幅提升其国际影响力，报道显示，在杰兰路、《财富》、福布斯等权威机构调研中，极氪品牌档次已接近保时捷，稳居豪华阵营。",
+          "span_verified": true
+        },
+        "dates": []
+      },
+      "brief": "极氪发布2026年销量数据：1-12月共交付381927辆，同比增长70.4%，年度目标达成率127.3%，是唯一超额完成年度目标的豪华新能源品牌，其中海外市场量价齐升势头强劲，全年海外销量超12万辆，位居中国高端汽车出口第一，成为高价值出海标杆。值得关注的是，极氪全球平均客单价超43.5万元，超过BBA。随着全球化效益显现，行业预计极氪将持续加大海外布局，2027年出口占比有望接近50%。旗舰SUV极氪9X已规模化登陆中东、欧洲，售价超过卡宴，被海外媒体称为“最贵中国车”。",
+      "full_text_len": 586
+    }
+  ],
+  "qa": {
+    "passed": false,
+    "summary": "待人工确认",
+    "evidence": {
+      "high_risk_total": 1,
+      "high_risk_unverified": [],
+      "high_risk_candidate": [
+        {
+          "item_id": "it-5af97b2e0d7e",
+          "title": "华宝股份(300741.SZ)：印尼华宝食品科技综合基地预计2027年上半年投产，海外业务将迈入本土化产能落地新阶段",
+          "risk_flags": [
+            "食品安全"
+          ],
+          "evidence_status": "candidate_only",
+          "candidates": 0,
+          "original_link": "",
+          "resolved_link": "https://www.gelonghui.com/news/5390023",
+          "full_text_len": 397
+        }
+      ],
+      "fields": {
+        "total": 14,
+        "verified": 2,
+        "candidate_only": 4,
+        "no_candidate": 3,
+        "fetch_failed": 5,
+        "body_empty": 0,
+        "title_only": 0,
+        "with_full_text": 6,
+        "time_complete": 0,
+        "source_types": {
+          "topic": 8,
+          "unverified": 4,
+          "media": 2
+        },
+        "key_facts_total": 3,
+        "key_facts_verified": 3,
+        "event_id_coverage": 14,
+        "with_evidence_sources": 14,
+        "with_candidates": 5,
+        "with_selected": 6,
+        "source_roles": {
+          "discovery": 14,
+          "evidence": 36,
+          "alt": 2
+        },
+        "time_auto_extracted": 2,
+        "time_verified": 28,
+        "time_unknown": 40
+      },
+      "fact_repeat": [],
+      "act_blacklist_hits": []
+    }
+  },
+  "insight_placeholder_titles": []
+}
